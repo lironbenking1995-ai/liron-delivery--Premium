@@ -535,7 +535,7 @@ const CUST_RE = /^C\d{3,7}$/;
 const CUST_MAX = 10;                                     // עד 10 כרטיסים בשעה מאותה כתובת
 
 // ---------- משלוח VIP: מחיר קבוע להזמנה (לפני מע"מ) ----------
-const VIP_LOCAL = 150, VIP_OUT = 150; // מחיר אחיד לכל יעד: 150₪ לפני מע"מ (177₪ כולל מע"מ 18%)
+const VIP_LOCAL = 70, VIP_OUT = 150; // לפני מע"מ: בתוך אשקלון 70₪ (82.60₪ כולל מע"מ) · מחוץ לאשקלון 150₪ (177₪ כולל מע"מ)
 function vipQuote(fromCity, toCity) {
   const fc = canon(fromCity), tc = canon(toCity);
   if (!fc || !tc) return null;
