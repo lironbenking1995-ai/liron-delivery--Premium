@@ -9,7 +9,8 @@ async function markPaid(ref, t) {
   try {
     const s = getStore({ name: 'liron-orders', consistency: 'strong' });
     const o = await s.get('o:' + ref, { type: 'json' });
-    if (!o || o.pay.paid) return;
+    if (!o) return null;
+    if (o.pay.paid) return o;
     const amount = Number(t.Amount);
     const due = o.price && o.price.total != null && !o.price.byCustomer ? Number(o.price.total) : null;
     // בודקים שהסכום ששולם תואם למחיר ההזמנה
@@ -24,7 +25,8 @@ async function markPaid(ref, t) {
     await s.setJSON('o:' + ref, o);
     if (o.pay.paid) await notifyPaid(o, s).catch(e => console.error('notify', e));
     else if (o.pay.underpaid) await notifyPaid({ ...o, notes: '⚠️ שולם פחות מהמחיר! שולם ' + amount + '₪ במקום ' + due + '₪. ' + (o.notes || '') }, s).catch(e => console.error('notify', e));
-  } catch (e) { console.error('markPaid', e); }
+    return o;
+  } catch (e) { console.error('markPaid', e); return null; }
 }
 
 // הודעה למנהל בוואטסאפ על הזמנה ששולמה, עם סיכום העסקה ופרטי ההפצה המלאים.
@@ -62,8 +64,10 @@ export default async (req) => {
     const t = d.TranzactionInfo || {};
     const ok = d.ResponseCode === 0 && t.ResponseCode === 0;
     console.log('Cardcom result', id, d.ReturnValue, ok, t.Amount, t.TranzactionId);
-    if (ok) await markPaid(d.ReturnValue, t);
-    return json(200, { ok, amount: t.Amount ?? null, ref: d.ReturnValue ?? null, deal: t.TranzactionId ?? null, last4: t.Last4CardDigitsString ?? null });
+    const o = ok ? await markPaid(d.ReturnValue, t) : null;
+    // אחרי תשלום מוצלח הלקוח מקבל את מספר ההזמנה וקישור מעקב חי
+    const track = o && o.token && req.method === 'GET' ? 'https://www.liron-delivery.com/app.html#/track/' + o.id + '.' + o.token : null;
+    return json(200, { ok, amount: t.Amount ?? null, ref: d.ReturnValue ?? null, deal: t.TranzactionId ?? null, last4: t.Last4CardDigitsString ?? null, orderId: o ? o.id : null, token: track ? o.token : null, track, shop: o ? o.kind === 'SHOP' : false });
   } catch (e) {
     console.error(e);
     return json(502, { ok: false });

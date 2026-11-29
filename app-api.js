@@ -476,6 +476,43 @@ async function readIdx(s) { return (await s.get('idx', { type: 'json' })) || [];
 async function readOrders(s, n) { const idx = await readIdx(s); return (await Promise.all(idx.slice(0, n).map(id => s.get('o:' + id, { type: 'json' })))).filter(Boolean); }
 async function locOf(s, cid) { return (await s.get('loc:' + (cid || 'main'), { type: 'json' })) || (cid === 'main' || !cid ? await s.get('courier', { type: 'json' }) : null); }
 
+// ---- זמן הגעה משוער ----
+// מחשבים מתי צפוי איסוף ומתי המשלוח יגיע ליעד. כשהשליח משתף מיקום, החישוב לפי המיקום שלו בזמן אמת.
+const ilMs = (date, hm) => { // תאריך + שעה בשעון ישראל → זמן
+  const [h, m] = String(hm || '00:00').split(':').map(Number); const guess = Date.parse(date + 'T' + String(h).padStart(2, '0') + ':' + String(m || 0).padStart(2, '0') + ':00Z');
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(guess)).map(x => [x.type, x.value]));
+  const shown = Date.parse(p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute + ':00Z'); return guess - (shown - guess);
+};
+// שעות פעילות (שעון ישראל): א׳–ה׳ 09–19, ו׳ 09–13, שבת 19–24
+const OPEN_H = { 0: [9, 19], 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 13], 6: [19, 24] };
+function nextOpen(ms) {
+  for (let i = 0; i < 8; i++) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+    const date = p.year + '-' + p.month + '-' + p.day, mins = (+p.hour) * 60 + (+p.minute), [o, c] = OPEN_H[dayOf(date)];
+    if (mins < o * 60) return ilMs(date, String(o).padStart(2, '0') + ':00');
+    if (mins < c * 60) return ms;
+    ms = ilMs(addDays(date, 1), '00:00');
+  }
+  return ms;
+}
+const driveMin = (a, b) => (a && b && a.lat && b.lat) ? Math.round(kmBetween(a, b) * 1.3 / 45 * 60) + 8 : 40;
+function etaFor(o, loc, showLoc) {
+  if (!o || o.status === 'delivered' || o.status === 'cancelled') return null;
+  const now = Date.now(), kind = String((o.pkg && o.pkg.kind) || ''), leg = driveMin(o.from, o.to);
+  const at = s => { const h = (o.history || []).filter(x => x.s === s).pop(); return h ? h.at : null; };
+  if (showLoc && loc) {
+    if (o.status === 'assigned') { const pickupAt = now + driveMin(loc, o.from) * 60e3; return { pickupAt, deliverAt: pickupAt + (5 + leg) * 60e3, live: true }; }
+    return { pickupAt: at('picked'), deliverAt: now + driveMin(loc, o.to) * 60e3, live: true };
+  }
+  let pickupAt = at('picked');
+  if (!pickupAt) {
+    const sch = o.schedule && o.schedule.date && o.schedule.slot ? ilMs(o.schedule.date, o.schedule.slot) : null;
+    const base = Math.max(now, o.createdAt || now);
+    pickupAt = sch && sch > now ? sch : nextOpen(base) + (/מיידי|ספיישל|VIP/.test(kind) ? 30 : 60) * 60e3;
+  }
+  if (/למחר/.test(kind)) return { pickupAt, deliverAt: null, text: 'ביום העסקים הבא', live: false };
+  return { pickupAt, deliverAt: Math.max(pickupAt, now) + leg * 60e3, live: false };
+}
 function publicView(o, loc) {
   const showLoc = LIVE.has(o.status) && loc && Date.now() - loc.at < 10 * 60 * 1000;
   return {
@@ -485,7 +522,9 @@ function publicView(o, loc) {
     pkg: o.pkg, price: o.price, pay: { method: o.pay.method, paid: o.pay.paid }, schedule: o.schedule,
     courier: showLoc ? { lat: loc.lat, lng: loc.lng, acc: loc.acc, spd: loc.spd, at: loc.at } : null,
     courierName: o.courierName || null,
-    courierPhone: o.courierPhone || process.env.COURIER_PHONE || '0525068475'
+    courierPhone: o.courierPhone || process.env.COURIER_PHONE || '0525068475',
+    eta: etaFor(o, loc, showLoc),
+    deliveredAt: o.status === 'delivered' ? ((o.history || []).filter(x => x.s === 'delivered').pop() || {}).at || null : null
   };
 }
 

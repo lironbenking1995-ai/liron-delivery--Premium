@@ -890,7 +890,7 @@ function openTrack(code){
   load();timers.push(setInterval(load,8000));
 }
 function renderTrack(o){
-  $('tTitle').textContent='משלוח '+o.id;var b=$('tBadge');b.className='badge '+o.status;b.textContent=ST[o.status]||o.status;
+  $('tTitle').textContent='הזמנה מס׳ '+o.id;var b=$('tBadge');b.className='badge '+o.status;b.textContent=ST[o.status]||o.status;
   $('tSub').textContent=(o.from.city||'')+' ← '+(o.to.city||'')+' · הוזמן '+fmtTime(o.createdAt);
   var mine=myOrders();mine.forEach(function(m){if(m.id===o.id){m.from=o.from.city;m.to=o.to.city;}});LS.set('myOrders',mine);
   // steps
@@ -912,10 +912,15 @@ function renderTrack(o){
   else if(o.status==='cancelled'){$('tHead').textContent='המשלוח בוטל';}
   else if(C){var target=(o.status==='assigned')?o.from:o.to;var cn=o.courierName?o.courierName:'השליח';$('tHead').textContent=o.status==='assigned'?cn+' בדרך לאיסוף':cn+' בדרך אליכם';
     if(target&&target.lat){var d=km({lat:C[0],lng:C[1]},target)*1.3;var mins=Math.max(2,Math.round(d/42*60));
-      eta.innerHTML='<div><small>מרחק משוער</small><b>'+(d<1?Math.round(d*1000)+' מ\'':d.toFixed(1)+' ק"מ')+'</b></div><div><small>זמן הגעה משוער</small><b>'+(mins<60?mins+' דק\'':Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0')+' ש\'')+'</b></div>';}
+      eta.innerHTML='<div><small>מרחק משוער</small><b>'+(d<1?Math.round(d*1000)+' מ\'':d.toFixed(1)+' ק"מ')+'</b></div><div><small>'+(o.status==='assigned'?'יגיע לאיסוף בעוד':'יגיע אליכם בעוד')+'</small><b>'+(mins<60?mins+' דק\'':Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0')+' ש\'')+'</b></div>';}
     note='המיקום עודכן '+ago(o.courier.at)+'. מתעדכן לבד כל כמה שניות.';}
   else if(o.status==='new'){$('tHead').textContent='מחכים לשליח';note='כשהשליח יתחיל לטפל במשלוח, תראו כאן את המיקום שלו בזמן אמת.';}
   else{$('tHead').textContent='המשלוח בטיפול';note='המיקום החי יופיע כשהשליח ישתף מיקום.';}
+  if(o.eta&&o.status!=='delivered'&&o.status!=='cancelled'){var e=o.eta,tmF=function(ms){if(!ms)return '';var f=function(x){return new Intl.DateTimeFormat('he-IL',Object.assign({timeZone:'Asia/Jerusalem'},x)).format(new Date(ms))},dd={year:'numeric',month:'2-digit',day:'2-digit'},n=Date.now(),pre=f(dd)===new Intl.DateTimeFormat('he-IL',Object.assign({timeZone:'Asia/Jerusalem'},dd)).format(new Date(n))?'היום ':f(dd)===new Intl.DateTimeFormat('he-IL',Object.assign({timeZone:'Asia/Jerusalem'},dd)).format(new Date(n+864e5))?'מחר ':'';return pre+f({hour:'2-digit',minute:'2-digit',hour12:false});};
+    var picked=o.status==='picked'||o.status==='transit';var rows=[[picked?'נאסף':'איסוף משוער',picked?'✓':(tmF(e.pickupAt)||'בתיאום')],['הגעה משוערת ליעד',e.deliverAt?tmF(e.deliverAt):(e.text||'בתיאום')]];
+    rows.forEach(function(r){var d=document.createElement('div');d.innerHTML='<small>'+esc(r[0])+'</small><b>'+esc(r[1])+'</b>';eta.appendChild(d);});
+    if(!e.live)note=(note?note+' ':'')+'הזמנים משוערים ומתעדכנים לבד.';}
+  else if(o.status==='delivered'&&o.deliveredAt){var dv=document.createElement('div');dv.innerHTML='<small>נמסר</small><b>'+esc(new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(o.deliveredAt)))+'</b>';eta.appendChild(dv);}
   $('tLocNote').textContent=note;
 }
 
