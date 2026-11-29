@@ -335,7 +335,7 @@ function calc(){
   if(!n||!fc||!tc||!S.kind){if(n&&val('fromCity').length>1&&val('toCity').length>1&&(!fc||!tc))r.state='coord',r.why='יישוב מחוץ למחירון';return r}
   var KX={'מהיום למחר':0,'מהיום להיום':30,'ספיישל / שליחות מיידית':50},rush=KX[S.kind];
   if(S.pk.l>0){r.state='coord';r.why='חבילה גדולה: המחיר נקבע בתיאום';return r}
-  var far=Math.max(P.CITIES[fc],P.CITIES[tc]),rl=RL[fc]||RL[tc],local=fc==='אשקלון'&&tc==='אשקלון',unit=local?25:rl?P.RL_BASE:(P.TIERS.filter(function(t){return far<=t[0]})[0]||[])[1];
+  var far=Math.max(P.CITIES[fc],P.CITIES[tc]),rl=RL[fc]||RL[tc],local=fc==='אשקלון'&&tc==='אשקלון',unit=local?30:rl?P.RL_BASE:(P.TIERS.filter(function(t){return far<=t[0]})[0]||[])[1];
   if(!unit){r.state='coord';r.why='מרחק מחוץ למחירון';return r}
   var extra=rl?extraFor(S.pk.s,S.pk.m):0;
   r.state='ok';r.unit=unit;r.qty=n;r.extra=extra;r.rush=rush;r.net=unit*n+extra+rush;r.vat=r2(r.net*VAT/100);r.total=r2(r.net+r.vat);
