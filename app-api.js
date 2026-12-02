@@ -434,7 +434,10 @@ function envCouriers() {
 }
 // שליחים קבועים (מ-Netlify) שהמנהל השבית מהניהול
 async function envOff(s) { return (await s.get('env-cour-off', { type: 'json' })) || []; }
-async function envCouriersLive(s) { const off = await envOff(s); return envCouriers().map(e => ({ ...e, active: !off.includes(e.id) })); }
+// קוד חדש שהמנהל קבע לשליח קבוע (במקום הקוד שב-Netlify). נשמר מוצפן
+async function envCodes(s) { return (await s.get('env-cour-code', { type: 'json' })) || {}; }
+async function envCouriersLive(s) { const off = await envOff(s), ov = await envCodes(s); return envCouriers().map(e => ({ ...e, active: !off.includes(e.id), ovr: ov[e.id] || null })); }
+async function envMatch(e, code) { return e.ovr ? (await sha(e.ovr.salt + ':' + code)) === e.ovr.hash : same(e.code, code); }
 async function findCourier(s, id) { if (id === 'main') return MAIN(); const e = (await envCouriersLive(s)).find(x => x.id === id); if (e) return e; return (await getCouriers(s)).find(x => x.id === id) || null; }
 // בודק אם קוד כבר בשימוש אצל מישהו (מפתח, מנהל, שליח)
 async function codeTaken(s, code, exceptId) {
@@ -442,6 +445,7 @@ async function codeTaken(s, code, exceptId) {
   if (envManagers().some(m => same(m.code, code)) || envCouriers().some(c => same(c.code, code))) return true;
   for (const m of ((await s.get('managers', { type: 'json' })) || [])) { const h = m.salt ? await sha(m.salt + ':' + code) : ''; if ((m.hash && h === m.hash) || (m.reset && h === m.reset.hash)) return true; }
   for (const c of await getCouriers(s)) { if (c.id === exceptId) continue; const h = c.salt ? await sha(c.salt + ':' + code) : ''; if ((c.hash && h === c.hash) || (c.reset && h === c.reset.hash)) return true; }
+  for (const o of Object.values(await envCodes(s))) { if (o && o.salt && (await sha(o.salt + ':' + code)) === o.hash) return true; }
   return false;
 }
 async function genCode(s) {
@@ -452,7 +456,7 @@ const pubCourier = c => ({ id: c.id, name: c.name, phone: c.phone || process.env
 
 async function courierFp(c) {
   if (c.id === 'main') return process.env.COURIER_PIN ? (await sha('fp:' + process.env.COURIER_PIN)).slice(0, 20) : null;
-  if (c.env) return (await sha('fp:' + c.code)).slice(0, 20);
+  if (c.env) return c.ovr ? c.ovr.hash.slice(0, 20) : (await sha('fp:' + c.code)).slice(0, 20);
   return c.hash ? c.hash.slice(0, 20) : null;
 }
 // מזהה מי מבצע את הבקשה: מפתח, שליח עם סשן, או השליח הראשי עם קוד
@@ -957,7 +961,7 @@ export default async (req, context) => {
     let cid = null, me = null, fp = null, rawPhone = '';
     if (code.length >= 4) {
       if (same(process.env.COURIER_PIN, code)) { cid = 'main'; me = MAIN(); fp = await courierFp(MAIN()); rawPhone = MAIN().phone; }
-      if (!me) { const e = (await envCouriersLive(s)).find(c => same(c.code, code)); if (e) { if (!e.active) { await sleep(700); return json(403, { error: 'החשבון שלך מושבת. פנה למנהל.' }); } cid = e.id; me = pubCourier(e); fp = await courierFp(e); rawPhone = e.phone; } }
+      if (!me) { let e = null; for (const x of await envCouriersLive(s)) { if (await envMatch(x, code)) { e = x; break; } } if (e) { if (!e.active) { await sleep(700); return json(403, { error: 'החשבון שלך מושבת. פנה למנהל.' }); } cid = e.id; me = pubCourier(e); fp = await courierFp(e); rawPhone = e.phone; } }
       if (!me) { const list = await getCouriers(s); for (const c of list) {
         if (!c.salt) continue;
         const h = await sha(c.salt + ':' + code);
@@ -1239,6 +1243,23 @@ export default async (req, context) => {
         courierPin: !!process.env.COURIER_PIN, adminPin: true, site: process.env.URL || url.origin, now: Date.now()
       };
       return json(200, { orders, couriers, sys });
+    }
+    if (a === 'admin-courier-reset' && req.method === 'POST') {
+      // איפוס קוד כניסה לשליח: רק המנהל הראשי. נוצר קוד חדש, הישן מפסיק לעבוד והשליח מתנתק מכל המכשירים
+      if (role.role !== 'dev') return json(403, { error: 'רק המנהל הראשי יכול לאפס קודים' });
+      const id = str(body.id, 20);
+      if (id === 'main') return json(400, { error: 'את הקוד שלך משנים ב-Netlify (COURIER_PIN)' });
+      const code = await genCode(s), salt = rnd(8), hash = await sha(salt + ':' + code);
+      let c = null;
+      if (/^e\d+$/.test(id)) {
+        c = envCouriers().find(e => e.id === id); if (!c) return json(404, { error: 'השליח לא נמצא' });
+        const ov = await envCodes(s); ov[id] = { salt, hash, at: Date.now() }; await s.setJSON('env-cour-code', ov);
+      } else {
+        const list = await getCouriers(s); c = list.find(x => x.id === id); if (!c) return json(404, { error: 'השליח לא נמצא' });
+        c.salt = salt; c.hash = hash; delete c.reset; c.codeAt = Date.now(); await s.setJSON('couriers', list);
+      }
+      console.warn('[security] courier code reset by admin', id);
+      return json(200, { ok: true, id, name: c.name, phone: c.phone || '', code });
     }
     if (a === 'admin-courier-active' && req.method === 'POST') {
       // הפעלה / השבתה של שליח. בהשבתה: משלוחים שעוד לא נאספו חוזרים לחדשים (או משובצים לשליח אחר אם השיבוץ האוטומטי פועל)
