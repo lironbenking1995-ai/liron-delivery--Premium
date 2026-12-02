@@ -287,6 +287,50 @@ html.cxm #exitHome,html.cxm footer,html.cxm .foot{display:none!important}
 .cx-nav em{position:absolute;top:2px;inset-inline-end:22%;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ef4444;color:#fff;font:800 .66rem/17px system-ui;font-style:normal}
 @media (min-width:700px){.cx-nav{left:50%;right:auto;width:620px;transform:translateX(-50%);border-radius:24px 24px 0 0;border-inline:1px solid var(--ln)}}
 @media (prefers-reduced-motion:reduce){.cx-pane{animation:none}}
+</style><style id="hxCss">
+body:has(section[data-view=home]:not([hidden])){background:#fff!important}
+.hx{--y:#ffd93b;--ink:#111114;--mut:#6e6e76;--ln:#ececf1;max-width:620px;margin:0 auto}
+.hx-hero{position:relative;overflow:hidden;border-radius:30px;padding:26px 22px 84px;background:radial-gradient(120% 90% at 100% 0%,#2a2410 0%,#111114 55%);color:#fff;box-shadow:0 30px 60px -34px #000000b3;isolation:isolate}
+.hx-glow{position:absolute;inset:auto -30% -60% auto;width:120%;height:120%;background:radial-gradient(closest-side,#ffd93b55,transparent 70%);filter:blur(10px);animation:hxG 6s ease-in-out infinite alternate;z-index:-1}
+@keyframes hxG{from{transform:translate(0,0) scale(1)}to{transform:translate(-18%,-8%) scale(1.12)}}
+.hx-road{position:absolute;inset:auto 0 0 0;height:84px;opacity:.95;pointer-events:none;z-index:-1}.hx-road svg{width:100%;height:100%}
+.hx-moto{position:absolute;top:0;left:0;font-size:1.6rem;offset-path:path("M-10 70 C 60 20, 120 95, 190 50 S 320 10, 380 40");offset-rotate:0deg;animation:hxM 7s linear infinite;filter:drop-shadow(0 4px 8px #ffd93b88)}
+@keyframes hxM{from{offset-distance:0%}to{offset-distance:100%}}
+.hx-hi{margin:0 0 4px;color:#ffe680;font-weight:800;font-size:.98rem}
+.hx-hero h1{margin:0;font-size:clamp(2.1rem,9vw,2.9rem);line-height:1.05;font-weight:900;letter-spacing:-.02em;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff}
+.hx-hero h1 span{background:linear-gradient(90deg,#ffe56b,#ffb800)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
+.hx-sub{margin:10px 0 18px;color:#d6d6dc;font-size:.98rem;max-width:30ch}
+.hx-cta{display:flex;align-items:center;gap:10px;justify-content:center;padding:17px 18px;border-radius:20px;background:linear-gradient(180deg,#ffe25a,#ffcd1c);color:#111114!important;font-weight:900;font-size:1.12rem;text-decoration:none;box-shadow:0 14px 30px -12px #ffcd1cb3,inset 0 1px 0 #fff8;position:relative;overflow:hidden}
+.hx-cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:hxS 3.6s ease-in-out infinite}
+@keyframes hxS{0%,60%{left:-60%}100%{left:130%}}
+.hx-cta i{font-style:normal;margin-inline-start:auto;font-size:1.2rem}
+.hx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.hx-chips span{font-size:.8rem;font-weight:700;color:#f4f4f6;padding:6px 11px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22}
+.hx-live{margin:16px 0 0;padding:16px;border-radius:24px;background:#fff;border:1.5px solid #ffe27a;box-shadow:0 16px 34px -26px #c99a0088;display:block;text-decoration:none;color:var(--ink)}
+.hx-live .t{display:flex;align-items:center;justify-content:space-between;gap:8px}.hx-live .t b{font-size:1rem}.hx-live .t span{font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:99px;background:#fff6c7;color:#6b5200}
+.hx-live .d{color:var(--mut);font-size:.86rem;margin:6px 0 10px}
+.hx-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.hx-bar i{height:6px;border-radius:99px;background:#ececf1}.hx-bar i.on{background:linear-gradient(90deg,#ffd93b,#ffb800)}
+.hx-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.hx-quick a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.86rem}
+.hx-quick .b{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;font-size:1.9rem;background:#f4f4f7;box-shadow:inset 0 -3px 0 #0000000d;transition:transform .15s}
+.hx-quick .b.y{background:linear-gradient(180deg,#ffe25a,#ffcd1c);box-shadow:0 10px 20px -10px #e0a800}
+.hx-quick a:active .b{transform:scale(.94)}
+.hx .hx-coupon{display:flex;flex-direction:column;gap:10px;margin:16px 0 0;border-style:dashed!important}.hx-cl{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.hx-cl .awc-h{position:static}.hx-cr{display:flex;flex-direction:column;gap:8px}
+header.top{background:#ffffffee!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#tabbar{background:#fffffff5!important;border-top:1px solid #ececf1!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important}
+#tabbar a{border-radius:18px!important;font-weight:800!important;color:#77777f!important;margin:0 4px}
+#tabbar a.on{background:#ffd93b!important;color:#111114!important;box-shadow:0 8px 18px -10px #d9a800}
+#tabbar a.on svg{stroke:#111114!important}
+.hx-h{display:flex;align-items:baseline;gap:8px;margin:24px 4px 10px;font-size:1.3rem;font-weight:900;color:var(--ink)}.hx-h small{font-size:.8rem;color:var(--mut);font-weight:600}
+.hx-prices{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -4px;scrollbar-width:none}.hx-prices::-webkit-scrollbar{display:none}
+.hx-prices a{flex:0 0 150px;scroll-snap-align:start;border-radius:22px;padding:14px;text-decoration:none;color:var(--ink);border:1px solid var(--ln);background:#fff;box-shadow:0 10px 24px -22px #0006}
+.hx-prices small{display:block;font-weight:800;color:var(--mut);font-size:.8rem}.hx-prices b{display:block;font-size:1.7rem;font-weight:900;margin:4px 0}.hx-prices span{font-size:.74rem;color:var(--mut);line-height:1.4;display:block}
+.hx-prices .p1{background:linear-gradient(160deg,#fff6c7,#fff 70%);border-color:#f6dd6b}.hx-prices .p4{background:#111114;color:#fff;border-color:#111114}.hx-prices .p4 small,.hx-prices .p4 span{color:#cfcfd6}.hx-prices .p4 b{color:#ffd93b}
+.hx-join{display:flex;align-items:center;gap:12px;margin:8px 0 0;padding:14px 16px;border-radius:22px;border:1px solid var(--ln);background:#fff;text-decoration:none;color:var(--ink)}.hx-ji{width:46px;height:46px;border-radius:16px;background:#f4f4f7;display:grid;place-items:center;font-size:1.4rem;flex:none}.hx-join b{display:block}.hx-join small{color:var(--mut);font-size:.82rem}.hx-join .go{margin-inline-start:auto;font-size:1.2rem;color:#9a9aa2}
+.hx-why{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}.hx-why div{border-radius:20px;padding:12px 8px;text-align:center;background:#fafafa;border:1px solid var(--ln)}.hx-why span{font-size:1.5rem;display:block}.hx-why b{display:block;font-size:.86rem;margin-top:4px;color:var(--ink)}.hx-why small{font-size:.72rem;color:var(--mut);line-height:1.35;display:block}
+.hx-help{display:flex;align-items:center;gap:10px;margin:14px 0 6px;padding:14px 16px;border-radius:20px;background:#f4f4f7;color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}.hx-help i{margin-inline-start:auto;font-style:normal;color:#9a9aa2}
+.hx .card.gold#installCard{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.hx-glow,.hx-moto,.hx-cta::after{animation:none}.hx-moto{display:none}}
+@supports not (offset-path:path("M0 0")){.hx-moto{display:none}}
 </style></head>
 <body>
 <header class="top">
@@ -296,39 +340,42 @@ html.cxm #exitHome,html.cxm footer,html.cxm .foot{display:none!important}
 
 <main>
   <!-- ===== בית ===== -->
-  <section data-view="home" hidden>
-    <h1>שלום! מה נשלח היום?</h1>
-    <p class="muted">הזמנה, מעקב חי אחרי השליח ומחירון, הכול במקום אחד.</p>
-      <div class="awc" id="appWc"><span class="awc-tag">🎁 מתנת הצטרפות</span><b class="awc-h">5% הנחה על המשלוח הראשון</b>
-        <button type="button" class="awc-chip" id="awcCopy" aria-label="העתקת קוד ההנחה VIP120"><bdi>VIP120</bdi><span class="awc-cp" aria-hidden="true">העתקה</span></button>
-        <p class="awc-n"><b>ניתן לנצל פעם אחת בלבד, בהצטרפות כלקוח חדש</b> (פעם אחת לכל מספר טלפון). בהזמנה מ־150&nbsp;₪, בתוקף עד 31.5.2028.</p>
-        <a class="awc-go" href="/order.html?coupon=VIP120">להזמנה עם הקוד ←</a><span class="awc-ok" id="awcOk" role="status"></span></div>
-    <div class="grid2" style="margin-top:14px">
-      <a class="tile hero" href="/index.html#order">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
-        <b>הזמנת משלוח חדש</b><small>מחיר מיידי לפי הערים, תשלום באשראי עד 24 תשלומים או ב-bit</small>
-      </a>
-      <a class="tile join" href="#/login" id="joinTile">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/><path d="M19 8v6M16 11h6"/></svg>
-        <span class="tx"><b id="joinT">👤 כניסת לקוח</b><small id="joinS">הזמנה ותשלום מהכרטיס האישי, במחיר שסוכם איתך</small></span><span class="go" aria-hidden="true">←</span>
-      </a>
-      <a class="tile" href="#/my">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <b>המשלוחים שלי</b><small>מעקב חי איפה השליח עכשיו</small>
-      </a>
-      <a class="tile" href="/index.html#pricing">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-        <b>מחירון</b><small>מחירים, תוספות, המתנה וביטול</small>
-      </a>
-      <a class="tile" href="https://wa.me/972525068475" target="_blank" rel="noopener">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
-        <b>וואטסאפ</b><small>שאלה, תיאום מחיר או שינוי</small>
-      </a>
-      <a class="tile" href="#/help">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
-        <b>הסברים</b><small>איך זה עובד ואיך מתקינים</small>
-      </a>
+  <section data-view="home" hidden class="hx">
+    <div class="hx-hero">
+      <div class="hx-glow" aria-hidden="true"></div>
+      <div class="hx-road" aria-hidden="true"><svg viewBox="0 0 360 90" preserveAspectRatio="none"><path id="hxPath" d="M-10 70 C 60 20, 120 95, 190 50 S 320 10, 380 40" fill="none" stroke="#ffd93b" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg><span class="hx-moto">🛵</span></div>
+      <p class="hx-hi" id="hxHi">שלום 👋</p>
+      <h1>מה שולחים <span>היום?</span></h1>
+      <p class="hx-sub">מחיר מיידי, תשלום באתר ומעקב חי אחרי השליח</p>
+      <a class="hx-cta" href="/index.html#order"><span aria-hidden="true">📦</span>הזמנת משלוח עכשיו<i aria-hidden="true">←</i></a>
+      <div class="hx-chips"><span>⚡ מהיום להיום</span><span>📍 מעקב חי</span><span>💳 עד 24 תשלומים</span></div>
     </div>
+
+    <div id="hxLive"></div>
+
+    <div class="hx-quick">
+      <a href="/index.html#order"><span class="b y" aria-hidden="true">📦</span>הזמנה</a>
+      <a href="#/my"><span class="b" aria-hidden="true">🛵</span>מעקב</a>
+      <a href="/index.html#pricing"><span class="b" aria-hidden="true">💰</span>מחירון</a>
+      <a href="https://wa.me/972525068475" target="_blank" rel="noopener"><span class="b" aria-hidden="true">💬</span>וואטסאפ</a>
+    </div>
+
+    <div class="awc hx-coupon" id="appWc"><div class="hx-cl"><span class="awc-tag">🎁 מתנת הצטרפות</span><b class="awc-h">5% הנחה על המשלוח הראשון</b><p class="awc-n"><b>ניתן לנצל פעם אחת בלבד, בהצטרפות כלקוח חדש</b> (פעם אחת לכל מספר טלפון). בהזמנה מ־150&nbsp;₪, בתוקף עד 31.5.2028.</p></div>
+      <div class="hx-cr"><button type="button" class="awc-chip" id="awcCopy" aria-label="העתקת קוד ההנחה VIP120"><bdi>VIP120</bdi><span class="awc-cp" aria-hidden="true">העתקה</span></button><a class="awc-go" href="/order.html?coupon=VIP120">להזמנה עם הקוד ←</a><span class="awc-ok" id="awcOk" role="status"></span></div></div>
+
+    <h2 class="hx-h">מחירים <small>כולל מע״מ</small></h2>
+    <div class="hx-prices" role="list">
+      <a role="listitem" href="/index.html#pricing" class="p1"><small>בתוך אשקלון</small><b>50₪</b><span>מהרגע להרגע 70₪</span></a>
+      <a role="listitem" href="/index.html#pricing" class="p2"><small>עד 40 ק״מ</small><b>100₪</b><span>אשדוד · קריית גת · גדרה</span></a>
+      <a role="listitem" href="/index.html#pricing" class="p3"><small>40–50 ק״מ</small><b>130₪</b><span>רחובות · ראשון לציון</span></a>
+      <a role="listitem" href="/index.html#vip" class="p4"><small>👑 VIP</small><b>82.60₪</b><span>בתוך אשקלון · 177₪ מחוצה לה</span></a>
+    </div>
+
+    <a class="hx-join" href="#/login" id="joinTile"><span class="hx-ji" aria-hidden="true">👤</span><span class="tx"><b id="joinT">כניסת לקוח</b><small id="joinS">הזמנה ותשלום מהכרטיס האישי, במחיר שסוכם איתך</small></span><span class="go" aria-hidden="true">←</span></a>
+
+    <div class="hx-why"><div><span aria-hidden="true">🛡️</span><b>אחריות אישית</b><small>שליח אחד מהאיסוף ועד המסירה</small></div><div><span aria-hidden="true">⏱️</span><b>עד 3 שעות</b><small>מהיום להיום בכל האזור</small></div><div><span aria-hidden="true">⭐</span><b>שירות VIP</b><small>יחס אישי לכל חבילה</small></div></div>
+
+    <a class="hx-help" href="#/help"><span aria-hidden="true">❓</span>איך זה עובד ואיך מתקינים את האפליקציה<i aria-hidden="true">←</i></a>
     <div class="card gold" id="installCard" hidden>
       <div class="install"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7e6200" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
       <div><b>להתקין את האפליקציה בטלפון</b><div class="muted small" id="installTxt">כך היא תופיע במסך הבית כמו כל אפליקציה.</div></div></div>
@@ -867,6 +914,18 @@ function route(){
   window.cxRender=cxRender;
   var _rc=renderCourier;renderCourier=function(){_rc();cxRender();};
   var _show=show;show=function(v){document.documentElement.classList.toggle('cxm',v==='courier');_show(v);if(v==='courier'){var s='home';try{s=sessionStorage.getItem('cxTab')||'home'}catch(e){}cxGo(s);}};
+})();
+
+/* ---------- מסך הבית: ברכה לפי השעה + המשלוח האחרון חי ---------- */
+(function(){
+  function hi(){var h=+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',hour:'numeric',hour12:false}).format(new Date());var g=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';var c=myCard&&myCard();$('hxHi').textContent=g+(c&&c.name?', '+c.name.split(' ')[0]:'')+' 👋';}
+  function live(){var box=$('hxLive');if(!box)return;var list=(typeof myOrders==='function'?myOrders():[])||[];if(!list.length){box.textContent='';return;}
+    var o=list[0];api('a=track&id='+o.id+'&t='+o.token).then(function(t){if(!t||t.status==='cancelled'||(t.status==='delivered'&&Date.now()-(t.deliveredAt||0)>6*3600e3)){box.textContent='';return;}
+      var si={new:0,assigned:1,picked:2,transit:3,delivered:4}[t.status]||0;var a=document.createElement('a');a.className='hx-live';a.href='#/track/'+o.id+'.'+o.token;
+      var e=t.eta||{},tm=function(ms){return ms?new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms)):''};
+      a.innerHTML='<div class="t"><b>📍 המשלוח שלך · '+esc(o.id)+'</b><span>'+esc(ST[t.status]||t.status)+'</span></div><div class="d">'+esc((o.from||'')+' ← '+(o.to||''))+(e.deliverAt?' · הגעה משוערת '+tm(e.deliverAt):'')+' · לחצו למעקב חי</div><div class="hx-bar">'+[1,2,3,4].map(function(k){return '<i class="'+(k<=si?'on':'')+'"></i>'}).join('')+'</div>';
+      box.textContent='';box.appendChild(a);}).catch(function(){});}
+  var _show2=show;show=function(v){_show2(v);if(v==='home'){hi();live();}};
 })();
 window.addEventListener('hashchange',route);
 
