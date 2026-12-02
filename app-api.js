@@ -21,9 +21,20 @@ const RL = new Set(['רמלה', 'לוד', 'גני הדר', 'כרמי יוסף', 
   'גינתון', 'בן שמן', 'כפר דניאל', 'גמזו', 'מצליח', 'יציץ', 'סתריה', 'כפר בן נון']);
 const EXTRA_STEP = 10, EXTRA_MAX = 100;
 const ALIAS = { 'קרית עקרון': 'קריית עקרון', 'ראשל"צ': 'ראשון לציון', 'ראשלצ': 'ראשון לציון', 'נס-ציונה': 'נס ציונה', 'יד רמבם': 'יד רמב"ם', 'קרית מלאכי': 'קריית מלאכי', 'קרית גת': 'קריית גת', 'בני עיש': 'בני עי"ש', 'אשקלון העיר': 'אשקלון' };
-const TIERS = [[20, 50], [30, 65], [40, 80], [50, 95]];
-const RL_BASE = 110; // מחיר בסיס לאזור רמלה-לוד, לפני התוספת
-const LOCAL_CITY = 'אשקלון', LOCAL_UNIT = 30; // משלוח בתוך אשקלון (איסוף ומסירה בעיר): 30 ₪ לכל חבילה לפני מע"מ (35.40 ₪ כולל מע"מ)
+// מחירון לפי מחירי השוק באשקלון והסביבה (12/2026). כל הסכומים כאן כוללים מע"מ 18%.
+// לפי חבילה: עד 20/30/40 ק"מ 100₪, 40–50 ק"מ 130₪. בתוך אשקלון 50₪. רמלה-לוד 130₪ + תוספת לפי החבילות.
+const TIERS = [[20, 100], [30, 100], [40, 100], [50, 130]];
+const RL_BASE = 130; // מחיר בסיס לאזור רמלה-לוד, לפני התוספת (כולל מע"מ)
+const LOCAL_CITY = 'אשקלון', LOCAL_UNIT = 50; // משלוח בתוך אשקלון: 50₪ לחבילה כולל מע"מ
+// תוספת לפי סוג המשלוח, פעם אחת להזמנה (כולל מע"מ):
+// מהיום להיום: בתוך אשקלון בלי תוספת, מחוץ לעיר +20₪. שליחות מיידית: +70₪ (עד 40 ק"מ ובתוך העיר), +80₪ (40–50 ק"מ ורמלה-לוד)
+function rushFor(kind, local, far, rl) {
+  kind = String(kind || '').trim();
+  if (kind === 'מהיום למחר') return 0;
+  if (kind === 'מהיום להיום') return local ? 0 : 20;
+  if (kind === 'ספיישל / שליחות מיידית' || kind === 'שליחות מיידית') return (local || (!rl && far <= 40)) ? 70 : 80;
+  return undefined;
+}
 const MAX_AMOUNT = 10000;      // סכום מקסימלי לחיוב באתר (₪)
 const MAX_PAYMENTS = 24;       // מספר תשלומים מקסימלי
 const VAT_RATE = 18;             // אחוז מע"מ. כל המחירים בטבלאות הם לפני מע"מ, והלקוח משלם כולל מע"מ
@@ -46,13 +57,11 @@ function isRL(raw) { const c = canon(raw); return c !== null && RL.has(c); }
 function price(o) {
   const a = km(o.fromCity), b = km(o.toCity);
   if (a === null || b === null) return null;
-  // תוספת לפי סוג המשלוח, פעם אחת להזמנה
-  const KIND_EXTRA = { 'מהיום למחר': 0, 'מהיום להיום': 30, 'ספיישל / שליחות מיידית': 50, 'שליחות מיידית': 50 };
-  const rush = KIND_EXTRA[String(o.kind || '').trim()];
-  if (rush === undefined || o.size === 'גדולה') return null;
   const far = Math.max(a, b);
   const rl = isRL(o.fromCity) || isRL(o.toCity);
   const local = canon(o.fromCity) === LOCAL_CITY && canon(o.toCity) === LOCAL_CITY;
+  const rush = rushFor(o.kind, local, far, rl);
+  if (rush === undefined || o.size === 'גדולה') return null;
   const unit = local ? LOCAL_UNIT : rl ? RL_BASE : (TIERS.find(t => far <= t[0]) || [])[1];
   if (!unit) return null;
   const qty = Math.min(100, Math.max(1, parseInt(o.qty, 10) || 1));
@@ -61,7 +70,9 @@ function price(o) {
     extra = Number(o.extra);
     if (!(extra >= EXTRA_STEP && extra <= EXTRA_MAX && extra % EXTRA_STEP === 0)) return { needExtra: true };
   }
-  return { unit, qty, extra, rush, ...withVat(unit * qty + extra + rush) };
+  // המחירון כולל מע"מ: מחשבים את הסכום הסופי, ומפרקים ממנו את המע"מ. תוספת רמלה-לוד (extra) מוגדרת לפני מע"מ
+  const total = r2(unit * qty + extra * (1 + VAT_RATE / 100) + rush), net = r2(total / (1 + VAT_RATE / 100));
+  return { unit, qty, extra, rush, net, vatRate: VAT_RATE, vat: r2(total - net), total };
 }
 
 const EXTRA_TXT = {10:'מעטפה או מסמכים',20:'חבילה קטנה אחת',30:'2–3 חבילות קטנות, או בינונית אחת',40:'בינונית + קטנה, או 4–5 קטנות',50:'2 חבילות בינוניות',60:'חבילה גדולה אחת',70:'גדולה + קטנה או בינונית',80:'2 גדולות, או 3–4 בינוניות',90:'כמה חבילות גדולות',100:'משלוח מלא'};
@@ -97,9 +108,9 @@ function chatSystem() {
 - לירון משלוחים · מהיום למחר. שירות משלוחים אישי מאשקלון ועד ראשון לציון, כולל אשדוד, יבנה, גן יבנה, רחובות, נס ציונה, אזור רמלה-לוד והמושבים. יעדים אחרים: בתיאום בוואטסאפ.
 - טלפון ווואטסאפ: 052-5068475 (קישור: https://wa.me/972525068475).
 - גדלים: קטנה עד 40×30×30 ס"מ, בינונית עד 50×40×40, גדולה עד 70×50×50. חבילה עד 15 ק"ג.
-- סוגי משלוח: מהיום למחר (איסוף היום, מסירה עד 24 שעות). מהיום להיום (מסירה תוך עד 3 שעות, תוספת 30 ₪ להזמנה). שליחות מיידית (תוספת 50 ₪ להזמנה).
-- חבילה גדולה: מחיר בתיאום. בתוך אשקלון: 30 ₪ לחבילה לפני מע"מ (35.40 ₪ כולל מע"מ). לאזור רמלה-לוד יש תוספת לפי כמות וגודל החבילות.
-- תשלום: אשראי באתר (עד 24 תשלומים), bit, קישור תשלום, או מזומן לשליח. המחירים כוללים מע"מ.
+- סוגי משלוח: מהיום למחר (איסוף היום, מסירה עד 24 שעות). מהיום להיום (מסירה תוך עד 3 שעות; בתוך אשקלון בלי תוספת, מחוץ לעיר תוספת 20 ₪ להזמנה). שליחות מיידית (תוספת 70 ₪ להזמנה, 80 ₪ מעל 40 ק"מ ולרמלה-לוד).
+- מחירון לחבילה (כולל מע"מ): בתוך אשקלון 50 ₪, עד 40 ק"מ 100 ₪, 40–50 ק"מ 130 ₪, רמלה-לוד 130 ₪ ועוד תוספת לפי כמות וגודל החבילות. חבילה גדולה: מחיר בתיאום. תמיד עדיף לחשב מחיר מדויק עם הכלי.
+- תשלום: אשראי באתר (עד 24 תשלומים), bit או קישור תשלום. לא מקבלים מזומן. המחירים כוללים מע"מ.
 - הזמנה: בטופס https://www.liron-delivery.com/order.html. מעקב אחרי משלוח: באפליקציה https://www.liron-delivery.com/app.html עם הקישור שנשלח אחרי ההזמנה.
 - רשימת היישובים במחירון: ${Object.keys(CITIES).join(', ')}.
 
@@ -578,13 +589,15 @@ function quoteFor(i, rate) {
   const extra = isRL(fc) || isRL(tc) ? extraFor(ps, pm) : 0;
   const p = price({ fromCity: fc, toCity: tc, qty, size: pm ? 'בינונית' : 'קטנה', kind, extra });
   if (!p || p.needExtra) return { state: 'coord', why: 'מחוץ למחירון' };
-  const lines = [[qty + ' ' + (qty === 1 ? 'חבילה' : 'חבילות') + ' × ' + p.unit + '₪', p.unit * qty]];
-  if (p.extra) lines.push(['תוספת אזור רמלה-לוד', p.extra]); if (p.rush) lines.push(['תוספת ' + (p.rush === 30 ? 'מהיום להיום' : 'שליחות מיידית'), p.rush]);
+  // השורות מוצגות לפני מע"מ (המחירון עצמו כולל מע"מ)
+  const exV = x => r2(x / (1 + VAT_RATE / 100)), uN = exV(p.unit);
+  const lines = [[qty + ' ' + (qty === 1 ? 'חבילה' : 'חבילות') + ' × ' + uN + '₪' + (fc === LOCAL_CITY && tc === LOCAL_CITY ? ' (בתוך אשקלון)' : ''), r2(uN * qty)]];
+  if (p.extra) lines.push(['תוספת אזור רמלה-לוד', p.extra]); if (p.rush) lines.push(['תוספת ' + (kind === 'מהיום להיום' ? 'מהיום להיום' : 'שליחות מיידית'), exV(p.rush)]);
   if (custom && rate.mode === 'percent') {
     const off = r2(p.net * rate.pct / 100); lines.push(['הנחה אישית ' + rate.pct + '%', -off]);
     return { state: 'ok', fc, tc, lines, extra: p.extra, custom: true, rateTxt: rateTxt(rate), ...withVat(p.net - off) };
   }
-  return { state: 'ok', fc, tc, lines, extra: p.extra, ...withVat(p.net) };
+  return { state: 'ok', fc, tc, lines, extra: p.extra, net: p.net, vatRate: p.vatRate, vat: p.vat, total: p.total };
 }
 function custFields(b) {
   const name = str(b.name, 60), phone = ilPhone(b.phone);
