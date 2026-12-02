@@ -331,6 +331,31 @@ header.top{background:#ffffffee!important;-webkit-backdrop-filter:blur(12px);bac
 .hx .card.gold#installCard{margin-top:12px}
 @media (prefers-reduced-motion:reduce){.hx-glow,.hx-moto,.hx-cta::after{animation:none}.hx-moto{display:none}}
 @supports not (offset-path:path("M0 0")){.hx-moto{display:none}}
+</style><style id="cxSheetCss">
+.cx-mapw{position:relative;height:42vh;min-height:250px;margin:-14px -16px 0;background:#e9eef2}
+#cxMap{position:absolute;inset:0}.cx-nomap{display:grid;place-items:center;height:100%;color:#6e6e76;font-weight:700}
+.cx-pin{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:.95rem;box-shadow:0 6px 14px -4px #0007;border:2.5px solid #fff}.cx-pin.a{background:#ffd93b;color:#111}.cx-pin.b{background:#111114;color:#ffd93b}.cx-pin.me{background:#fff;font-size:1.2rem;border-radius:50%}
+.cx-navfab{position:absolute;z-index:500;top:14px;inset-inline-start:14px;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:99px;background:#111114;color:#ffd93b!important;font-weight:900;text-decoration:none;box-shadow:0 10px 24px -10px #000a}
+.cx-sh{position:relative;z-index:2;margin:-30px -16px 0;padding:10px 20px 150px;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 30px -18px #0005}
+.cx-grip{display:block;width:56px;height:6px;border-radius:99px;background:#d2d2d8;margin:4px auto 16px}
+.cx-sk{margin:0;font-weight:800;color:#111114;font-size:1.05rem}.cx-who{margin:2px 0;font-size:2rem;font-weight:900;color:#2f7d32;line-height:1.15}.cx-adr{margin:0 0 14px;font-weight:800;color:#111114;font-size:1.08rem}
+.cx-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ececf1;margin:0 -20px 4px;padding:0 20px}.cx-tabs button{border:0;background:none;font:inherit;font-weight:800;font-size:1rem;color:#77777f;padding:14px 4px;border-bottom:3px solid transparent;cursor:pointer}.cx-tabs button[aria-selected=true]{color:#111114;border-bottom-color:#ffd93b}
+.cx-tp h3{margin:22px 0 10px;font-size:1.3rem;font-weight:900;color:#111114}
+.cx-f{padding:10px 0;border-bottom:1px solid #f0f0f3}.cx-f small{display:block;color:#77777f;font-size:.86rem}.cx-f b{font-size:1.08rem;color:#111114}.cx-f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cx-ord{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid #f0f0f3}.cx-ord span{font-size:1.6rem}.cx-ord small{display:block;color:#77777f;font-size:.82rem}.cx-ord b{font-size:1rem}.cx-ord em{margin-inline-start:auto;font-style:normal;color:#77777f;font-weight:700}
+.cx-prob{display:flex;gap:10px}.cx-call{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff6c7;font-size:1.5rem;text-decoration:none}.cx-msg{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;background:#fff6c7;color:#111114!important;font-weight:800;text-decoration:none;font-size:1.02rem}
+.cx-sup{display:block;text-align:center;margin:14px 0 0;color:#45454d!important;font-weight:700;text-decoration:none}
+.cx-tl{list-style:none;margin:0;padding:0}.cx-tl li{display:grid;grid-template-columns:54px 28px 1fr;align-items:center;gap:8px;padding:9px 0;position:relative}.cx-tl time{font-weight:800;color:#111114;font-size:.98rem}.cx-tl i{width:22px;height:22px;border-radius:50%;border:2.5px solid #b9dfc0;background:#fff;justify-self:center;position:relative;z-index:1}.cx-tl li.ok i{background:#22c55e;border-color:#22c55e;box-shadow:inset 0 0 0 4px #fff}
+.cx-tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(54px + 8px + 13px);top:34px;height:calc(100% - 18px);width:2px;background:#e4e4ea}.cx-tl span{color:#45454d;font-size:.95rem}.cx-tl li:last-child span{font-weight:900;color:#111114}
+.cx-swipe{position:fixed;z-index:45;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));padding:0 14px 10px;background:linear-gradient(0deg,#fff 60%,#fff0)}
+.cx-track{--p:0;position:relative;height:72px;border-radius:99px;background:linear-gradient(90deg,#ffe25a,#ffcd1c);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 14px 30px -14px #c99a00;touch-action:none;max-width:620px;margin:0 auto}
+.cx-lbl{font-weight:900;font-size:1.12rem;color:#111114;opacity:calc(1 - var(--p));padding-inline-start:60px}
+.cx-knob{position:absolute;top:6px;inset-inline-start:6px;width:60px;height:60px;border-radius:50%;border:0;background:#111114;color:#ffd93b;font-size:2.2rem;font-weight:900;display:grid;place-items:center;cursor:grab;touch-action:none;transition:transform .25s ease}
+.cx-track.drag .cx-knob{transition:none;cursor:grabbing}.cx-track.ok{background:#22c55e}.cx-track.ok .cx-lbl{opacity:0}
+.cx-knob span{animation:cxNudge 1.6s ease-in-out infinite}@keyframes cxNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){.cx-knob span{animation:none}}
+html:not(.cxa) .cx-swipe{display:none}
+html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
 </style></head>
 <body>
 <header class="top">
@@ -857,7 +882,7 @@ function route(){
 /* ---------- מסך השליח החדש: לשוניות, ראשי, משלוח פעיל, פרופיל ---------- */
 (function(){
   var CX='home';
-  function cxGo(p){CX=p;document.querySelectorAll('.cx-pane').forEach(function(x){x.hidden=x.getAttribute('data-p')!==p});document.querySelectorAll('.cx-nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cx')===p)});window.scrollTo(0,0);try{sessionStorage.setItem('cxTab',p)}catch(e){}cxRender();}
+  function cxGo(p){CX=p;document.querySelectorAll('.cx-pane').forEach(function(x){x.hidden=x.getAttribute('data-p')!==p});document.querySelectorAll('.cx-nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cx')===p)});window.scrollTo(0,0);try{sessionStorage.setItem('cxTab',p)}catch(e){}document.documentElement.classList.remove('cxa');cxRender();}
   window.cxGo=cxGo;
   document.querySelectorAll('.cx-nav button').forEach(function(b){b.addEventListener('click',function(){cxGo(b.getAttribute('data-cx'))})});
   $('cxBell').addEventListener('click',function(){cxGo('list');var nb=document.querySelector('.cx-seg [data-f="new"]');if(nb)nb.click();});
@@ -893,23 +918,65 @@ function route(){
     if(!recent.length)rec.innerHTML='<div class="cx-empty"><span class="cx-emo" aria-hidden="true">📦</span>עדיין אין משלוחים<small>כשיגיע משלוח חדש תשמעו צליל ותראו אותו כאן</small></div>';
     recent.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='cx-mini';b.innerHTML='<span class="st" aria-hidden="true">'+(ICON[o.status]||'📦')+'</span><span><b>'+esc(ST[o.status]||o.status)+' · '+esc(o.id)+'</b><small>'+esc((o.from.city||'')+' ← '+(o.to.city||''))+'</small></span><span class="pr">'+(amt(o)?money(amt(o)):'')+'</span>';
       b.addEventListener('click',function(){if(['assigned','picked','transit'].indexOf(o.status)>=0){cxGo('active');}else{cxGo('list');var f=o.status==='new'?'new':'done';var sb=document.querySelector('.cx-seg [data-f="'+f+'"]');if(sb)sb.click();}});rec.appendChild(b);});
-    // משלוח פעיל
-    var box=$('cxActive');box.textContent='';
-    if(!act.length){box.innerHTML='<div class="cx-empty" style="margin-top:40px;padding:60px 18px;background:#fff;border:0"><span class="cx-emo" aria-hidden="true">📦</span>אין משלוחים פעילים כרגע<small>'+(nw.length?'יש '+nw.length+' משלוחים ממתינים בלשונית "משלוחים"':'משלוח שתיקחו יופיע כאן עם כל הפרטים')+'</small></div>';return;}
-    var o=act[0],pickup=o.status==='assigned',target=pickup?o.from:o.to,lv=cLevels(o.status),si=stepIdx(o.status);
-    var c=document.createElement('div');c.className='cx-act';
-    c.innerHTML='<div class="hd"><b>משלוח '+esc(o.id)+'</b><span>'+esc(ST[o.status])+'</span></div>'+
-      '<div class="cx-steps">'+['שובץ','נאסף','בדרך','נמסר'].map(function(s,k){return '<div class="'+(k<=si?'on':'')+'">'+s+'</div>'}).join('')+'</div>'+
-      '<div class="cx-rt"><div><i class="a">א</i><div><small>איסוף</small><span>'+esc(cAddr(o.from,lv.from))+'</span></div></div><div><i class="b">מ</i><div><small>מסירה</small><span>'+esc(cAddr(o.to,lv.to))+'</span></div></div></div>'+
-      '<div class="cx-kv"><span>לקוח: <b>'+esc(o.customer.name)+'</b></span><span>חבילה: <b>'+esc(o.pkg.mix||((o.pkg.qty||1)+' · '+(o.pkg.size||'')))+'</b></span><span>מחיר: <b>'+esc(o.price&&o.price.text||'בתיאום')+'</b></span><span>'+(o.pay.paid?'✅ שולם':'⏳ לא שולם')+'</span>'+(o.notes?'<span>הערות: <b>'+esc(o.notes)+'</b></span>':'')+'</div>';
-    if(NEXT[o.status]){var nb=document.createElement('button');nb.type='button';nb.className='cx-big';nb.textContent=NEXT[o.status][1];nb.addEventListener('click',function(){setStatus(o,NEXT[o.status][0],nb)});c.appendChild(nb);}
-    var ac=document.createElement('div');ac.className='cx-acts';
-    var nv=document.createElement('a');nv.href=navUrl(addr(target));nv.target='_blank';nv.rel='noopener';nv.innerHTML='<span aria-hidden="true">🧭</span>'+(pickup?'ניווט לאיסוף':'ניווט למסירה');ac.appendChild(nv);
-    var cl=document.createElement('a');cl.href='tel:'+String(o.customer.phone).replace(/[^\d+]/g,'');cl.innerHTML='<span aria-hidden="true">📞</span>חיוג ללקוח';ac.appendChild(cl);
-    var wa=document.createElement('a');wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/'+waNum(o.customer.phone)+'?text='+encodeURIComponent('שלום '+o.customer.name+', כאן לירון משלוחים. אפשר לעקוב אחרי המשלוח שלך בזמן אמת כאן: '+location.origin+'/app.html#/track/'+o.id+'.'+o.token);wa.innerHTML='<span aria-hidden="true">💬</span>קישור מעקב';ac.appendChild(wa);
-    c.appendChild(ac);box.appendChild(c);
-    if(act.length>1){var m=document.createElement('div');m.className='cx-more';var h=document.createElement('h3');h.className='cx-h';h.textContent='עוד '+(act.length-1)+' משלוחים פעילים';m.appendChild(h);
-      act.slice(1).forEach(function(x){var b=document.createElement('button');b.type='button';b.className='cx-mini';b.innerHTML='<span class="st" aria-hidden="true">'+(ICON[x.status]||'📦')+'</span><span><b>'+esc(ST[x.status])+' · '+esc(x.id)+'</b><small>'+esc((x.from.city||'')+' ← '+(x.to.city||''))+'</small></span>';b.addEventListener('click',function(){var k=orders.indexOf(x);orders.splice(k,1);orders.unshift(x);cxRender();window.scrollTo(0,0);});m.appendChild(b);});box.appendChild(m);}
+    // משלוח פעיל: מפה + גיליון פרטים + החלקה לאישור
+    cxActive(act,nw);
+  }
+  var cxMap=null,cxLayer=null,cxFitId='',cxTab='info',cxPrevAct=null;
+  function hm(ms){return ms?new Date(ms).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false}):'';}
+  function cxActive(act,nw){
+    var box=$('cxActive');
+    // קפיצה אוטומטית למסך המשלוח כשנוסף משלוח פעיל חדש
+    var ids=act.map(function(o){return o.id});if(cxPrevAct&&ids.some(function(id){return cxPrevAct.indexOf(id)<0})&&CX!=='active'){cxPrevAct=ids;cxGo('active');return;}cxPrevAct=ids;
+    document.documentElement.classList.toggle('cxa',CX==='active'&&act.length>0);
+    if(!act.length){if(cxMap){cxMap.remove();cxMap=null;}box.innerHTML='<div class="cx-empty" style="margin-top:40px;padding:60px 18px;background:#fff;border:0"><span class="cx-emo" aria-hidden="true">📦</span>אין משלוחים פעילים כרגע<small>'+(nw.length?'יש '+nw.length+' משלוחים ממתינים בלשונית "משלוחים"':'משלוח שתיקחו יופיע כאן עם כל הפרטים')+'</small></div>';return;}
+    var o=act[0],pickup=o.status==='assigned',lv=cLevels(o.status),tgt=pickup?o.from:o.to,lvT=pickup?lv.from:lv.to;
+    var who=pickup?o.customer.name:(o.customer.receiver||o.customer.name);
+    if(!box.querySelector('#cxMap')){box.innerHTML='<div class="cx-mapw"><div id="cxMap" role="img" aria-label="מפת המשלוח"></div><a class="cx-navfab" id="cxNavFab" target="_blank" rel="noopener"><span aria-hidden="true">🧭</span>ניווט</a></div><div class="cx-sh" id="cxSh"></div><div class="cx-swipe" id="cxSwipe"></div>';}
+    $('cxNavFab').href=navUrl(addr(tgt));
+    // מפה
+    if(window.L){try{
+      if(!cxMap){cxMap=L.map('cxMap',{zoomControl:false,attributionControl:true});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(cxMap);cxLayer=L.layerGroup().addTo(cxMap);}
+      cxLayer.clearLayers();var pts=[];var pin=function(p,txt,cls){if(!p||!p.lat)return;var m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="cx-pin '+cls+'">'+txt+'</div>',iconSize:[34,34],iconAnchor:[17,17]})});m.addTo(cxLayer);pts.push([p.lat,p.lng]);};
+      pin(o.from,'א','a');pin(o.to,'מ','b');if(typeof lastPos!=='undefined'&&lastPos&&lastPos.coords)pin({lat:lastPos.coords.latitude,lng:lastPos.coords.longitude},'🛵','me');
+      if(o.from&&o.from.lat&&o.to&&o.to.lat)L.polyline([[o.from.lat,o.from.lng],[o.to.lat,o.to.lng]],{color:'#111114',weight:3,opacity:.5,dashArray:'6 8'}).addTo(cxLayer);
+      setTimeout(function(){cxMap.invalidateSize();if(cxFitId!==o.id+o.status&&pts.length){cxFitId=o.id+o.status;pts.length>1?cxMap.fitBounds(pts,{padding:[40,40],maxZoom:16}):cxMap.setView(pts[0],15);}},60);
+    }catch(e){}}else{$('cxMap').innerHTML='<div class="cx-nomap">🗺️ המפה תופיע כשיש חיבור</div>';}
+    // גיליון הפרטים
+    var full=lvT==='full',tl=[];var hs=o.history||[];var at=function(s){var h=hs.filter(function(x){return x.s===s}).pop();return h?h.at:null;};
+    tl.push([hm(o.createdAt),'ההזמנה התקבלה',1]);tl.push([hm(at('assigned')),'שובצת למשלוח',!!at('assigned')]);tl.push([hm(at('picked')),'איסוף · '+cAddr(o.from,lv.from),!!at('picked')]);tl.push([hm(at('delivered')),'מסירה ל'+(o.customer.receiver||o.customer.name),!!at('delivered')]);
+    var sh=$('cxSh'),key=o.id+'|'+o.status+'|'+(o.pay.paid?1:0);
+    if(sh.dataset.k===key)return;sh.dataset.k=key;
+    sh.innerHTML='<i class="cx-grip" aria-hidden="true"></i>'+
+      '<p class="cx-sk">'+(pickup?'איסוף ההזמנה של':'מסירת ההזמנה של')+'</p><h2 class="cx-who">'+esc(who)+'</h2><p class="cx-adr">'+esc(cAddr(tgt,lvT))+'</p>'+
+      '<div class="cx-tabs" role="tablist"><button type="button" role="tab" data-t="info" aria-selected="'+(cxTab==='info')+'">מידע נוסף</button><button type="button" role="tab" data-t="pkg" aria-selected="'+(cxTab==='pkg')+'">חבילה ותשלום</button></div>'+
+      '<div class="cx-tp" data-t="info"'+(cxTab==='info'?'':' hidden')+'>'+
+        '<h3>פרטי הכתובת</h3><div class="cx-f"><small>רחוב ומספר</small><b>'+esc(full?(tgt.street||'—'):(streetOnly(tgt.street)||'—')+' · 🔒')+'</b></div>'+
+        '<div class="cx-f2"><div class="cx-f"><small>קומה</small><b>'+esc(full?(tgt.floor||'—'):'🔒')+'</b></div><div class="cx-f"><small>דירה</small><b>'+esc(full?(tgt.apt||'—'):'🔒')+'</b></div></div>'+
+        (o.notes?'<div class="cx-f"><small>הערות</small><b>'+esc(o.notes)+'</b></div>':'')+
+        '<h3>פרטי ההזמנה</h3><div class="cx-ord"><span aria-hidden="true">🏪</span><div><small>'+(pickup?'מסירה אל':'מאת')+'</small><b>'+esc(pickup?cAddr(o.to,lv.to):cAddr(o.from,lv.from))+'</b></div><em>#'+esc(o.id)+'</em></div>'+
+        '<h3>בעיות עם המשלוח?</h3><div class="cx-prob"><a class="cx-call" href="tel:'+esc(String(o.customer.phone).replace(/[^\d+]/g,''))+'" aria-label="חיוג ללקוח">📞</a><a class="cx-msg" target="_blank" rel="noopener" href="https://wa.me/'+waNum(o.customer.phone)+'?text='+encodeURIComponent('שלום '+o.customer.name+', כאן לירון משלוחים. אפשר לעקוב אחרי המשלוח בזמן אמת: '+location.origin+'/app.html#/track/'+o.id+'.'+o.token)+'">💬 הודעה ללקוח</a></div>'+
+        '<a class="cx-sup" target="_blank" rel="noopener" href="https://wa.me/972525068475?text='+encodeURIComponent('היי לירון, בעיה במשלוח '+o.id)+'">🛟 צ׳אט עם לירון</a>'+
+        '<h3>לו״ז משלוח</h3><ol class="cx-tl">'+tl.map(function(r){return '<li class="'+(r[2]?'ok':'')+'"><time>'+esc(r[0]||'')+'</time><i aria-hidden="true"></i><span>'+esc(r[1])+'</span></li>'}).join('')+'</ol>'+
+      '</div>'+
+      '<div class="cx-tp" data-t="pkg"'+(cxTab==='pkg'?'':' hidden')+'>'+
+        '<div class="cx-f"><small>חבילה</small><b>'+esc((o.pkg.mix||((o.pkg.qty||1)+' · '+(o.pkg.size||'')))+(o.pkg.care&&o.pkg.care!=='רגיל'?' · '+o.pkg.care:''))+'</b></div>'+
+        '<div class="cx-f"><small>מחיר</small><b>'+esc(o.price&&o.price.text||'בתיאום')+'</b></div>'+
+        '<div class="cx-f"><small>תשלום</small><b>'+(o.pay.paid?'✅ שולם':'⏳ עוד לא שולם')+'</b></div>'+
+        '<div class="cx-f"><small>לקוח</small><b>'+esc(o.customer.name)+' · <bdi dir="ltr">'+esc(maskPhone(o.customer.phone))+'</bdi></b></div>'+
+        (act.length>1?'<div class="cx-f"><small>עוד משלוחים פעילים</small><b>'+act.slice(1).map(function(x){return esc(x.id)}).join(' · ')+'</b></div>':'')+
+      '</div>';
+    sh.querySelectorAll('.cx-tabs button').forEach(function(bt){bt.addEventListener('click',function(){cxTab=bt.getAttribute('data-t');sh.querySelectorAll('.cx-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===bt)});sh.querySelectorAll('.cx-tp').forEach(function(p){p.hidden=p.getAttribute('data-t')!==cxTab});});});
+    // החלקה לאישור השלב הבא
+    var sw=$('cxSwipe');var nx=NEXT[o.status];
+    if(!nx){sw.innerHTML='';return;}
+    var lbl={picked:'החליקו: החבילה נאספה',transit:'החליקו: יצאתי ליעד',delivered:'החליקו: המשלוח נמסר!'}[nx[0]]||nx[1];
+    sw.innerHTML='<div class="cx-track"><span class="cx-lbl">'+esc(lbl)+'</span><button type="button" class="cx-knob" aria-label="'+esc(nx[1])+' (לחיצה כפולה לאישור)"><span aria-hidden="true" dir="ltr">‹</span></button></div>';
+    var tr=sw.querySelector('.cx-track'),kn=sw.querySelector('.cx-knob'),x0=null,dx=0,max=0,busy=false;
+    function done(){if(busy)return;busy=true;kn.style.transform='translateX('+(-max)+'px)';tr.classList.add('ok');setStatus(o,nx[0],kn);setTimeout(function(){busy=false},1500);}
+    kn.addEventListener('pointerdown',function(e){x0=e.clientX;max=tr.clientWidth-kn.offsetWidth-12;kn.setPointerCapture(e.pointerId);tr.classList.add('drag');});
+    kn.addEventListener('pointermove',function(e){if(x0===null)return;dx=Math.max(0,Math.min(max,x0-e.clientX));kn.style.transform='translateX('+(-dx)+'px)';tr.style.setProperty('--p',(dx/max));});
+    kn.addEventListener('pointerup',function(){if(x0===null)return;x0=null;tr.classList.remove('drag');if(dx>max*0.82)done();else{kn.style.transform='';tr.style.setProperty('--p',0);}dx=0;});
+    kn.addEventListener('dblclick',done);kn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done();}});
   }
   window.cxRender=cxRender;
   var _rc=renderCourier;renderCourier=function(){_rc();cxRender();};
