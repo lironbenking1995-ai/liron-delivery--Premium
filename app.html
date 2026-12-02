@@ -356,6 +356,26 @@ header.top{background:#ffffffee!important;-webkit-backdrop-filter:blur(12px);bac
 @media (prefers-reduced-motion:reduce){.cx-knob span{animation:none}}
 html:not(.cxa) .cx-swipe{display:none}
 html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
+</style><style id="cxHomeCss">
+.cx-home{position:relative;height:calc(100dvh - 77px - 76px - env(safe-area-inset-bottom));min-height:460px;margin:-14px -16px 0;overflow:hidden}
+#cxHMap{position:absolute;inset:0;background:#eef1f4}
+#cxHMap .leaflet-tile-pane{filter:grayscale(.9) brightness(1.06) contrast(.88)}
+.cx-fab{position:absolute;z-index:500;width:58px;height:58px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 22px -8px #0006;display:grid;place-items:center;font-size:1.6rem;cursor:pointer;text-decoration:none;color:#111114}
+.cx-fab.nav{top:14px;inset-inline-end:14px;background:#5bc8f5}.cx-fab.menu{top:14px;inset-inline-start:14px;font-size:1.5rem}
+.cx-fab.me{bottom:calc(var(--shh,190px) + 14px);inset-inline-start:14px;transition:bottom .25s}
+.cx-hs{position:absolute;z-index:600;left:0;right:0;bottom:0;max-height:var(--shh,190px);overflow:hidden;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -12px 30px -16px #0006;padding:4px 18px 16px;transition:max-height .3s ease}
+.cx-hs.open{--shh:72%;max-height:72%;overflow:auto}
+.cx-home:has(.cx-hs.open) .cx-fab.me{bottom:calc(72% + 14px)}
+.cx-grip2{display:block;width:100%;border:0;background:none;padding:8px 0 10px;cursor:pointer}.cx-grip2 i{display:block;width:56px;height:6px;border-radius:99px;background:#cfcfd6;margin:0 auto}
+.cx-task{display:block;text-decoration:none;color:#111114;width:100%;border:0;background:none;font:inherit;text-align:start;padding:0;cursor:pointer}
+.cx-task small{display:block;font-weight:800;font-size:1rem;color:#111114}.cx-task b{display:block;font-size:1.75rem;font-weight:900;color:#1f3b4d;line-height:1.2;margin:2px 0}.cx-task span{display:block;font-weight:700;font-size:1rem;color:#111114}
+.cx-task em{display:inline-block;margin-top:8px;font-style:normal;font-size:.8rem;font-weight:800;padding:5px 12px;border-radius:99px;background:#fff6c7;color:#6b5200}
+.cx-avrow{padding:14px 0;border-bottom:1px solid #ececf1;margin-bottom:6px}
+.cx-hs .cx-stats{margin-top:10px}
+.cx-car{width:44px;height:44px;border-radius:50%;background:#111114;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 0 6px #1111141f,0 6px 14px -4px #0008}
+.cx-bub{display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:5px 14px 5px 5px;box-shadow:0 8px 20px -8px #0006;font-weight:800;font-size:.9rem;color:#111114;white-space:nowrap;transform:translate(-50%,-100%);position:absolute;left:50%;top:-8px}
+.cx-bub i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1rem;background:#7cc8ee}.cx-bub.new i{background:#ffd93b}
+.cx-dot{width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid #7cc8ee;box-shadow:0 4px 10px -3px #0006;position:relative}.cx-dot.new{border-color:#ffd93b}.cx-dot.b{border-color:#22c55e}
 </style></head>
 <body>
 <header class="top">
@@ -600,12 +620,20 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
       <div class="cx-tr"><button type="button" class="cx-bell" id="cxBell" aria-label="משלוחים חדשים"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><em id="cxBellN" hidden></em></button><img src="/liron-logo.webp" width="44" height="44" alt="לירון משלוחים" class="cx-logo"></div>
     </div>
 
-    <div class="cx-pane" data-p="home">
-      <div class="cx-card cx-av-card"><div class="cx-row"><div><b><i class="cx-gd" id="cxAvDot"></i>זמין למשלוחים</b><small id="shareTxt">כבוי · הלקוחות לא רואים איפה אתה</small></div><button type="button" class="switch cx-sw" id="shareSw" role="switch" aria-checked="false" aria-label="זמין למשלוחים ושיתוף מיקום"></button></div>
-        <p class="cx-note">כשאתה זמין, המיקום שלך משותף, הלקוחות רואים אותך במעקב, ומשלוחים חדשים משובצים אליך קודם. השאירו את האפליקציה פתוחה בזמן הנסיעה.</p></div>
-      <h3 class="cx-h">משלוחים אחרונים</h3>
-      <div id="cxRecent"></div>
-      <div class="cx-stats"><div><b id="cxSToday">0</b><span>משלוחים היום</span></div><div><b class="g" id="cxSInc">0₪</b><span>סכום היום</span></div><div><b id="cxSAct">0</b><span>פעילים עכשיו</span></div></div>
+    <div class="cx-pane cx-home" data-p="home">
+      <div id="cxHMap" role="img" aria-label="מפה: המיקום שלך והמשלוחים"></div>
+      <a class="cx-fab nav" id="cxHNav" target="_blank" rel="noopener" hidden aria-label="ניווט ליעד הבא"><span aria-hidden="true">🧭</span></a>
+      <button type="button" class="cx-fab menu" id="cxHMenu" aria-label="פרופיל והגדרות"><span aria-hidden="true">☰</span></button>
+      <button type="button" class="cx-fab me" id="cxHMe" aria-label="מרכוז למיקום שלי"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="#1f3b4d"/></svg></button>
+      <div class="cx-hs" id="cxHS">
+        <button type="button" class="cx-grip2" id="cxHGrip" aria-label="הרחבה או כיווץ"><i aria-hidden="true"></i></button>
+        <div id="cxHTask"></div>
+        <div class="cx-row cx-avrow"><div><b><i class="cx-gd" id="cxAvDot"></i>זמין למשלוחים</b><small id="shareTxt">כבוי · הלקוחות לא רואים איפה אתה</small></div><button type="button" class="switch cx-sw" id="shareSw" role="switch" aria-checked="false" aria-label="זמין למשלוחים ושיתוף מיקום"></button></div>
+        <div class="cx-stats"><div><b id="cxSToday">0</b><span>משלוחים היום</span></div><div><b class="g" id="cxSInc">0₪</b><span>סכום היום</span></div><div><b id="cxSAct">0</b><span>פעילים עכשיו</span></div></div>
+        <h3 class="cx-h">משלוחים אחרונים</h3>
+        <div id="cxRecent"></div>
+        <p class="cx-note">כשאתה זמין, המיקום שלך משותף, הלקוחות רואים אותך במעקב, ומשלוחים חדשים משובצים אליך קודם. השאירו את האפליקציה פתוחה בזמן הנסיעה.</p>
+      </div>
     </div>
 
     <div class="cx-pane" data-p="list" hidden>
@@ -918,9 +946,40 @@ function route(){
     if(!recent.length)rec.innerHTML='<div class="cx-empty"><span class="cx-emo" aria-hidden="true">📦</span>עדיין אין משלוחים<small>כשיגיע משלוח חדש תשמעו צליל ותראו אותו כאן</small></div>';
     recent.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='cx-mini';b.innerHTML='<span class="st" aria-hidden="true">'+(ICON[o.status]||'📦')+'</span><span><b>'+esc(ST[o.status]||o.status)+' · '+esc(o.id)+'</b><small>'+esc((o.from.city||'')+' ← '+(o.to.city||''))+'</small></span><span class="pr">'+(amt(o)?money(amt(o)):'')+'</span>';
       b.addEventListener('click',function(){if(['assigned','picked','transit'].indexOf(o.status)>=0){cxGo('active');}else{cxGo('list');var f=o.status==='new'?'new':'done';var sb=document.querySelector('.cx-seg [data-f="'+f+'"]');if(sb)sb.click();}});rec.appendChild(b);});
+    cxHome(act,nw);
     // משלוח פעיל: מפה + גיליון פרטים + החלקה לאישור
     cxActive(act,nw);
   }
+
+  var cxHM=null,cxHL=null,cxHKey='';
+  function cxHome(act,nw){
+    var o=act[0],task=$('cxHTask'),nav=$('cxHNav');
+    if(o){var pickup=o.status==='assigned',lv=cLevels(o.status),tg=pickup?o.from:o.to,lvT=pickup?lv.from:lv.to;
+      task.innerHTML='<button type="button" class="cx-task"><small>'+(pickup?'איסוף מ-':'מסירה ל-')+'</small><b>'+esc(pickup?o.customer.name:(o.customer.receiver||o.customer.name))+'</b><span>'+esc(cAddr(tg,lvT))+'</span><em>'+esc(ST[o.status])+' · לפרטים ולאישור ←</em></button>';
+      task.firstChild.addEventListener('click',function(){cxGo('active')});nav.hidden=false;nav.href=navUrl(addr(tg));}
+    else{task.innerHTML=nw.length?'<button type="button" class="cx-task"><small>משלוחים ממתינים</small><b>'+nw.length+' משלוחים חדשים</b><span>לחצו כדי לראות ולקחת משלוח</span></button>':'<div class="cx-task"><small>'+(sharing?'אתה זמין 🟢':'אתה לא זמין')+'</small><b>'+(sharing?'מחכים למשלוח הבא':'הדליקו זמינות כדי לקבל משלוחים')+'</b></div>';
+      var tb=task.querySelector('button');if(tb)tb.addEventListener('click',function(){cxGo('list');var nb=document.querySelector('.cx-seg [data-f="new"]');if(nb)nb.click();});nav.hidden=true;}
+    if(CX!=='home'||!window.L)return;
+    try{
+      if(!cxHM){cxHM=L.map('cxHMap',{zoomControl:false,attributionControl:true}).setView([31.668,34.574],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(cxHM);cxHL=L.layerGroup().addTo(cxHM);}
+      cxHL.clearLayers();var pts=[];
+      var me=(typeof lastPos!=='undefined'&&lastPos&&lastPos.coords)?[lastPos.coords.latitude,lastPos.coords.longitude]:null;
+      if(me){L.marker(me,{icon:L.divIcon({className:'',html:'<div class="cx-car">🛵</div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(cxHL);pts.push(me);}
+      var pin=function(p,label,cls,emo){if(!p||!p.lat)return;L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:'<div class="cx-dot '+cls+'">'+(label?'<div class="cx-bub '+cls+'"><i>'+emo+'</i>'+esc(label)+'</div>':'')+'</div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(cxHL);pts.push([p.lat,p.lng]);};
+      if(o){var pk=o.status==='assigned';pin(pk?o.from:o.to,pk?'איסוף':'מסירה',pk?'':'b',pk?'🏪':'🏠');}
+      nw.slice(0,15).forEach(function(x){pin(x.from,'חדש'+(x.price&&x.price.total?' · '+x.price.total+'₪':''),'new','📦');});
+      var key=(o?o.id+o.status:'')+'|'+nw.map(function(x){return x.id}).join(',')+'|'+(me?1:0);
+      setTimeout(function(){cxHM.invalidateSize();if(key!==cxHKey){cxHKey=key;if(pts.length>1)cxHM.fitBounds(pts,{padding:[70,70],maxZoom:16});else if(pts.length)cxHM.setView(pts[0],15);}},60);
+    }catch(e){}
+  }
+  $('cxHMenu').addEventListener('click',function(){cxGo('me')});
+  $('cxHGrip').addEventListener('click',function(){$('cxHS').classList.toggle('open')});
+  $('cxHMe').addEventListener('click',function(){
+    var go=function(lat,lng){if(cxHM)cxHM.setView([lat,lng],16);};
+    if(typeof lastPos!=='undefined'&&lastPos&&lastPos.coords){go(lastPos.coords.latitude,lastPos.coords.longitude);return;}
+    if(!navigator.geolocation){toast('הטלפון לא תומך במיקום');return;}
+    navigator.geolocation.getCurrentPosition(function(p){lastPos=p;cxHKey='';cxRender();go(p.coords.latitude,p.coords.longitude);},function(){toast('אין הרשאת מיקום');},{enableHighAccuracy:true,timeout:15000});
+  });
   var cxMap=null,cxLayer=null,cxFitId='',cxTab='info',cxPrevAct=null;
   function hm(ms){return ms?new Date(ms).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',hour12:false}):'';}
   function cxActive(act,nw){
