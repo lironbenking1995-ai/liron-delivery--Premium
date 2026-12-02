@@ -230,8 +230,8 @@ section.hero,.stage{overflow-x:clip}
     <h2><span class="n">6</span>סוג המשלוח</h2>
     <div role="radiogroup" aria-label="סוג המשלוח" id="kindG">
       <button type="button" class="opt" role="radio" aria-checked="false" data-v="מהיום למחר"><span class="dot"></span><span><b>מהיום למחר</b><small>אוספים היום, מסירה עד 24 שעות</small></span><span class="tag">מחיר מיידי</span></button>
-      <button type="button" class="opt" role="radio" aria-checked="false" data-v="מהיום להיום"><span class="dot"></span><span><b>מהיום להיום</b><small>איסוף היום, ומסירה תוך עד 3 שעות</small></span><span class="tag"><bdi dir="ltr">+20₪</bdi></span></button>
-      <button type="button" class="opt" role="radio" aria-checked="false" data-v="ספיישל / שליחות מיידית"><span class="dot"></span><span><b>ספיישל / שליחות מיידית</b><small>איסוף ומסירה מיידית</small></span><span class="tag"><bdi dir="ltr">+70₪</bdi></span></button>
+      <button type="button" class="opt" role="radio" aria-checked="false" data-v="מהיום להיום"><span class="dot"></span><span><b>מהיום להיום</b><small>איסוף היום, ומסירה תוך עד 3 שעות</small></span><span class="tag">בעיר ללא תוספת</span></button>
+      <button type="button" class="opt" role="radio" aria-checked="false" data-v="ספיישל / שליחות מיידית"><span class="dot"></span><span><b>ספיישל / שליחות מיידית</b><small>איסוף ומסירה מיידית</small></span><span class="tag">בעיר <bdi dir="ltr">70₪</bdi></span></button>
     </div>
   </section>
 
@@ -333,7 +333,7 @@ function calc(){
   $('fromOut').hidden=!(val('fromCity').length>1&&!fc);$('toOut').hidden=!(val('toCity').length>1&&!tc);
   var r={state:'wait',lines:[]};
   if(!n||!fc||!tc||!S.kind){if(n&&val('fromCity').length>1&&val('toCity').length>1&&(!fc||!tc))r.state='coord',r.why='יישוב מחוץ למחירון';return r}
-  function rushFor(k,loc,far,rl){if(k==='מהיום למחר')return 0;if(k==='מהיום להיום')return loc?0:20;if(k==='ספיישל / שליחות מיידית')return (loc||(!rl&&far<=40))?70:80;return undefined}
+  function rushFor(k,loc,far,rl){if(k==='מהיום למחר')return 0;if(k==='מהיום להיום')return loc?0:20;if(k==='ספיישל / שליחות מיידית')return loc?20:(!rl&&far<=40)?70:80;return undefined}
   var rush;
   if(S.pk.l>0){r.state='coord';r.why='חבילה גדולה: המחיר נקבע בתיאום';return r}
   var far=Math.max(P.CITIES[fc],P.CITIES[tc]),rl=RL[fc]||RL[tc],local=fc==='אשקלון'&&tc==='אשקלון',unit=local?50:rl?P.RL_BASE:(P.TIERS.filter(function(t){return far<=t[0]})[0]||[])[1];rush=rushFor(S.kind,local,far,rl);if(rush===undefined)rush=0;
