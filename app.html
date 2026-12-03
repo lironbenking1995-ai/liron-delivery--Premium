@@ -899,7 +899,9 @@ function route(){
   if(parts[0]==='devorder'&&parts[1]){$('tabbar').hidden=true;if(!LS.get('dtok',null)){location.hash='#/dev';return;}show('devorder');openDevOrder(parts[1]);return;}
   if(parts[0]==='dev'){$('tabbar').hidden=true;if(!LS.get('dtok',null)){show('devlogin');setTimeout(function(){$('devIn').focus()},50);return;}show('dev');loadDev();loadCusts();timers.push(setInterval(loadDev,20000));return;}
   if(parts[0]==='courier'){setMode('courier');if(!LS.get('ctok',null)){show('login');setTimeout(function(){$('pinIn').focus()},50);return;}show('courier');loadCourier();timers.push(setInterval(loadCourier,15000));return;}
-  if(mode==='courier'&&parts[0]!=='help'&&parts[0]!=='dev'&&parts[0]!=='devlogin'&&parts[0]!=='devorder'){location.hash='#/courier';return;}
+  if(['login','join','c','card','my','home'].indexOf(parts[0])>=0&&mode==='courier'){setMode('customer');$('tabbar').hidden=false;}
+  if(mode==='courier'&&parts[0]===''&&LS.get('ctok',null)){location.hash='#/courier';return;}
+  if(mode==='courier'&&parts[0]===''){setMode('customer');$('tabbar').hidden=false;}
   if(parts[0]==='login'){if(myCard()){location.hash='#/card';return;}show('clogin');setTimeout(function(){$('clPhone').focus()},60);return;}
   if(parts[0]==='join'){if(myCard()){location.hash='#/card';return;}show('join');return;}
   if(parts[0]==='c'&&parts[1]){var mm=parts[1].match(/^(C\d{3,7})\.([0-9a-f]{20})$/);if(mm){LS.set('myCard',{id:mm[1],token:mm[2]});joinTileUpd();}location.replace('#/card');return;}
