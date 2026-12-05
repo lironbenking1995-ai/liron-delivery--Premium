@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#050b18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="לירון משלוחים">
@@ -1805,5 +1805,75 @@ apply()})();
 })();
 </script>
 <!-- ===== סוף נגישות ===== -->
-<script id="ordGate">(function(T){function go(){fetch("/.netlify/functions/app-api?a=ordering",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||(T.shop?j.shop!==false:j.open!==false))return;var st=document.createElement("style");st.textContent=".ordOff{margin:12px 0;padding:16px 18px;border-radius:16px;background:#fff4f2;border:1.5px solid #f3b4ab;color:#7a1d12;font:inherit;line-height:1.55;text-align:start}.ordOff b{display:block;font-size:1.08rem;margin-bottom:4px;color:#b42318}.ordOff a{color:#0b6b2e;font-weight:800}";document.head.appendChild(st);var put=0;T.sel.forEach(function(s){var els=document.querySelectorAll(s);if(!els.length)return;if(T.each||!put++){var n=document.createElement("div");n.className="ordOff";n.setAttribute("role","status");n.innerHTML="<b>ההזמנות סגורות כרגע</b><span></span><br><a href=\"https://wa.me/972525068475\" target=\"_blank\" rel=\"noopener\">💬 לשליחת הודעה בוואטסאפ</a>";n.querySelector("span").textContent=j.msg||"";els[0].parentNode.insertBefore(n,els[0])}els.forEach(function(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true")})});document.documentElement.classList.add("ordersOff")}).catch(function(){})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})({"sel": ["[data-p=\"new\"] > *"], "shop": false, "each": false});</script></body>
+<script id="ordGate">(function(T){function go(){fetch("/.netlify/functions/app-api?a=ordering",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||(T.shop?j.shop!==false:j.open!==false))return;var st=document.createElement("style");st.textContent=".ordOff{margin:12px 0;padding:16px 18px;border-radius:16px;background:#fff4f2;border:1.5px solid #f3b4ab;color:#7a1d12;font:inherit;line-height:1.55;text-align:start}.ordOff b{display:block;font-size:1.08rem;margin-bottom:4px;color:#b42318}.ordOff a{color:#0b6b2e;font-weight:800}";document.head.appendChild(st);var put=0;T.sel.forEach(function(s){var els=document.querySelectorAll(s);if(!els.length)return;if(T.each||!put++){var n=document.createElement("div");n.className="ordOff";n.setAttribute("role","status");n.innerHTML="<b>ההזמנות סגורות כרגע</b><span></span><br><a href=\"https://wa.me/972525068475\" target=\"_blank\" rel=\"noopener\">💬 לשליחת הודעה בוואטסאפ</a>";n.querySelector("span").textContent=j.msg||"";els[0].parentNode.insertBefore(n,els[0])}els.forEach(function(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true")})});document.documentElement.classList.add("ordersOff")}).catch(function(){})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})({"sel": ["[data-p=\"new\"] > *"], "shop": false, "each": false});</script><style id="fxApp">
+/* עיצוב עתידני לאפליקציה: כחול לילה, ניאון כחול, זכוכית */
+:root{--bg:#050b18;--panel:rgba(13,28,54,.78);--panel2:#0c1a33;--line:rgba(70,160,255,.22);--gold:#2a9dff;--text:#eaf3ff;--muted:#a9bcd8;--fxc:#38c8ff;--fxg:0 0 0 1px rgba(56,200,255,.35),0 0 22px rgba(30,144,255,.45)}
+.hx,.cx{--y:#38b6ff;--y2:rgba(56,182,255,.16);--mut:#9fb3d1;--ln:rgba(70,160,255,.2)}
+html,body{background:#050b18!important;color:#eaf3ff!important}
+body{background:radial-gradient(900px 500px at 90% -10%,rgba(30,144,255,.18),transparent 60%),radial-gradient(700px 500px at 0% 60%,rgba(56,200,255,.08),transparent 60%),#050b18!important;background-attachment:fixed!important}
+h1,h2,h3{color:#fff}
+/* פס עליון */
+.top,header.top,.appbar{background:rgba(5,11,24,.85)!important;border-bottom:1px solid rgba(70,160,255,.22)!important;box-shadow:0 8px 26px -14px rgba(30,144,255,.5)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* כרטיסים */
+.card,.tile,.hx-card,.hx-tile,.hx-prices>*,.lcard,.faq,details,.mcard{border-color:rgba(70,160,255,.24)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 28px rgba(0,0,0,.35)!important}
+.card:hover,.tile:hover{box-shadow:0 0 0 1px rgba(56,200,255,.3),0 0 26px rgba(30,144,255,.25)!important}
+/* כפתורים ראשיים: כחול זוהר */
+.btn.primary,.paybtn,.qn .p,.seg button.on,.seg2 button[aria-checked="true"],.seg3 button[aria-checked="true"],.ctabs button[aria-selected="true"]{background:linear-gradient(90deg,#1478ff,#38c8ff)!important;color:#04101f!important;border:0!important;box-shadow:0 0 24px rgba(30,144,255,.5)!important}
+.btn:not(.primary){background:rgba(8,20,40,.7)!important;color:#eaf3ff!important;border:1px solid rgba(70,160,255,.35)!important}
+input,select,textarea{background:rgba(4,12,26,.85)!important;color:#fff!important;border-color:rgba(70,160,255,.4)!important}
+input:focus,select:focus,textarea:focus{border-color:#38c8ff!important;box-shadow:0 0 0 3px rgba(56,200,255,.2),0 0 16px rgba(30,144,255,.4)!important}
+input::placeholder,textarea::placeholder{color:#6f85a6!important}
+.qtot{color:#38c8ff!important;text-shadow:0 0 16px rgba(56,200,255,.6)!important}
+.steps li.now .dot{background:#38c8ff!important;border-color:#38c8ff!important;box-shadow:0 0 0 6px rgba(56,200,255,.2),0 0 16px rgba(56,200,255,.8)!important}
+/* סרגל תחתון */
+#tabbar,#tabbar.tbx,.tabbar{background:rgba(6,14,30,.9)!important;border-top:1px solid rgba(70,160,255,.25)!important;box-shadow:0 -10px 30px -12px rgba(30,144,255,.45)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#tabbar a,.tabbar a{color:#8ea4c4!important}
+#tabbar a.on,#tabbar.tbx a.on,.tabbar a.on{background:rgba(30,144,255,.16)!important;color:#7fd0ff!important;box-shadow:inset 0 0 0 1px rgba(56,200,255,.45),0 0 18px rgba(30,144,255,.35)!important}
+#tabbar a.on svg,.tabbar a.on svg{filter:drop-shadow(0 0 6px rgba(56,200,255,.9))}
+#tabbar .fab,#tabbar a.fab,#tabbar .tb-fab,#tabbar [class*=fab],#tabbar a[href*="order"] .ic{background:linear-gradient(135deg,#1478ff,#38c8ff)!important;color:#04101f!important;box-shadow:0 0 0 4px rgba(5,11,24,.9),0 0 26px rgba(30,144,255,.8)!important}
+/* מסך הבית של הלקוח */
+.hx-glow{background:radial-gradient(closest-side,rgba(30,144,255,.45),transparent)!important}
+.hx-bar i.on{background:linear-gradient(90deg,#1478ff,#38c8ff)!important;box-shadow:0 0 10px rgba(56,200,255,.8)}
+.hx-prices .p4 b{color:#38c8ff!important}
+/* מפה כהה לשליח ולמעקב */
+.leaflet-container{background:#06122a!important}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) brightness(.85) contrast(1.05) saturate(.7)}
+.cx-pin.a{background:#38c8ff!important;color:#04101f!important;box-shadow:0 0 16px rgba(56,200,255,.9)!important}
+.cx-pin.b{background:#0b1830!important;color:#38c8ff!important;border:1.5px solid #38c8ff!important}
+.cx-tabs button[aria-selected=true]{color:#fff!important;border-bottom-color:#38c8ff!important}
+.cx-knob{box-shadow:0 0 18px rgba(56,200,255,.7)!important}
+.cx-bub.new i{background:#38c8ff!important}.cx-dot.new{border-color:#38c8ff!important}
+/* VIP נשאר זהב */
+[class*=vip] .btn.primary,.vip .btn.primary{background:linear-gradient(90deg,#f5b800,#ffd84a)!important;box-shadow:0 0 24px rgba(255,190,40,.5)!important}
+/* כפתור ההזמנה, הכפתור האמצעי, גיליון השליח */
+.hx-cta{background:linear-gradient(90deg,#1478ff,#38c8ff)!important;color:#04101f!important;box-shadow:0 0 0 1px rgba(127,208,255,.6),0 0 30px rgba(30,144,255,.6)!important}
+.tbx a.mid .ti{background:linear-gradient(135deg,#1478ff,#38c8ff)!important;filter:none!important;opacity:1!important;box-shadow:0 0 0 4px rgba(5,11,24,.95),0 0 26px rgba(30,144,255,.85)!important}
+.tbx a.mid .ti path{stroke:#04101f}
+.tbx a.mid{color:#7fd0ff!important}
+.cx-hs{background:rgba(7,16,34,.94)!important;border-top:1px solid rgba(70,160,255,.35)!important;box-shadow:0 -12px 34px -10px rgba(30,144,255,.45)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cx-sheet{background:transparent!important}
+.cx-sw{background:#1a2a46!important;box-shadow:inset 0 0 0 1px rgba(70,160,255,.35)}
+.cx-sw::after{background:#cfe0f7!important}
+.cx-sw[aria-checked=true]{background:linear-gradient(90deg,#1478ff,#38c8ff)!important;box-shadow:0 0 16px rgba(30,144,255,.7)!important}
+.cx-sw[aria-checked=true]::after{background:#fff!important}
+#cxHMap,.cx-mapw{background:#06122a!important}
+#cxHMap .leaflet-tile-pane,#cxMap .leaflet-tile-pane{filter:invert(1) hue-rotate(195deg) brightness(.85) contrast(1.05) saturate(.7)!important}
+</style>
+<script id="fxAppJs">/* ממיר משטחים בהירים וטקסט כהה לגרסה הכהה, גם במסכים שנבנים תוך כדי */
+(function(){function L(c){var m=c&&c.match(/[\d.]+/g);if(!m)return null;return{l:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255,a:m.length>3?+m[3]:1,s:Math.max(m[0],m[1],m[2])-Math.min(m[0],m[1],m[2])}}
+var SKIP='svg,img,video,canvas,.leaflet-pane,.leaflet-control,iframe,.btn.primary,.paybtn,.cx-pin,.hx-cta,.tbx a.mid .ti,.cx-sw';
+function fix(e){if(e.nodeType!==1||e.closest(SKIP))return;var cs=getComputedStyle(e);
+ var bg=L(cs.backgroundColor);if(bg&&bg.a>.25&&bg.l>.7&&bg.s<80)e.style.setProperty('background-color','rgba(13,28,54,'+Math.min(.9,Math.max(.6,bg.a))+')','important');
+ var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>-1&&!(cs.webkitBackgroundClip==='text')){var cl=bi.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/gi)||[],n=0;cl.forEach(function(c){if(c[0]==='#'){var h=c.slice(1);if(h.length<6)h=h.split('').map(function(x){return x+x}).join('');c='rgb('+parseInt(h.substr(0,2),16)+','+parseInt(h.substr(2,2),16)+','+parseInt(h.substr(4,2),16)+')'}var o=L(c);if(o&&o.l>.75&&o.a>.3)n++});if(n&&n>=cl.length/2)e.style.setProperty('background-image','linear-gradient(160deg,rgba(16,36,70,.85),rgba(8,18,38,.92))','important');}
+ if(cs.webkitBackgroundClip==='text'){e.style.setProperty('background-image','linear-gradient(90deg,#38c8ff,#1e90ff)','important');return;}
+ var bc=L(cs.borderTopColor);if(cs.borderTopWidth!=='0px'&&bc&&((bc.l<.3&&bc.a<.35)||(bc.l>.85&&bc.s<30)))e.style.setProperty('border-color','rgba(70,160,255,.25)','important');
+ var c=L(cs.color);if(c&&c.l<.45){var pb=e,dark=true;while(pb&&pb!==document.body){var b2=L(getComputedStyle(pb).backgroundColor);if(b2&&b2.a>.5){dark=b2.l<.5;break}pb=pb.parentElement}
+  if(dark)e.style.setProperty('color',c.s>60?'#7fd0ff':(c.l<.22?'#eaf3ff':'#a9bcd8'),'important');}}
+function all(root){fix(root);var a=root.querySelectorAll?root.querySelectorAll('*'):[];for(var i=0;i<a.length;i++)fix(a[i]);}
+var q=[],tm=0;function flush(){tm=0;var x=q;q=[];x.forEach(function(n){if(n.isConnected)all(n)})}
+function start(){all(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)q.push(n)});if(m.type==='attributes'&&m.target.nodeType===1)q.push(m.target)});if(!tm)tm=setTimeout(flush,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ addEventListener('hashchange',function(){setTimeout(function(){all(document.body)},120)});}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
+var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content','#050b18');})();</script>
+</body>
 </html>
