@@ -24,9 +24,17 @@ const RL = new Set(['רמלה', 'לוד', 'גני הדר', 'כרמי יוסף', 
   'גינתון', 'בן שמן', 'כפר דניאל', 'גמזו', 'מצליח', 'יציץ', 'סתריה', 'כפר בן נון']);
 const EXTRA_STEP = 10, EXTRA_MAX = 100;
 const ALIAS = { 'קרית עקרון': 'קריית עקרון', 'ראשל"צ': 'ראשון לציון', 'ראשלצ': 'ראשון לציון', 'נס-ציונה': 'נס ציונה', 'יד רמבם': 'יד רמב"ם', 'קרית מלאכי': 'קריית מלאכי', 'קרית גת': 'קריית גת', 'בני עיש': 'בני עי"ש', 'אשקלון העיר': 'אשקלון' };
-const TIERS = [[20, 50], [30, 65], [40, 80], [50, 95]];
-const RL_BASE = 110; // מחיר בסיס לאזור רמלה-לוד, לפני התוספת
-const LOCAL_CITY = 'אשקלון', LOCAL_UNIT = 25; // משלוח בתוך אשקלון (איסוף ומסירה בעיר): 25 ₪ לכל חבילה
+// אותו מחירון כמו בשרת האפליקציה (app-api.js). המחירים כוללים מע"מ
+const TIERS = [[20, 100], [30, 100], [40, 100], [50, 130]];
+const RL_BASE = 130; // מחיר בסיס לאזור רמלה-לוד, לפני התוספת (כולל מע"מ)
+const LOCAL_CITY = 'אשקלון', LOCAL_UNIT = 50; // משלוח בתוך אשקלון: 50₪ לחבילה כולל מע"מ
+function rushFor(kind, local, far, rl) {
+  kind = String(kind || '').trim();
+  if (kind === 'מהיום למחר') return 0;
+  if (kind === 'מהיום להיום') return local ? 0 : 20;
+  if (kind === 'ספיישל / שליחות מיידית' || kind === 'שליחות מיידית') return local ? 20 : (!rl && far <= 40) ? 70 : 80;
+  return undefined;
+}
 const API = 'https://secure.cardcom.solutions/api/v11/LowProfile/Create';
 const MAX_AMOUNT = 10000;      // סכום מקסימלי לחיוב באתר (₪)
 const MAX_PAYMENTS = 24;       // מספר תשלומים מקסימלי
@@ -50,13 +58,11 @@ function isRL(raw) { const c = canon(raw); return c !== null && RL.has(c); }
 function price(o) {
   const a = km(o.fromCity), b = km(o.toCity);
   if (a === null || b === null) return null;
-  // תוספת לפי סוג המשלוח, פעם אחת להזמנה
-  const KIND_EXTRA = { 'מהיום למחר': 0, 'מהיום להיום': 30, 'ספיישל / שליחות מיידית': 50, 'שליחות מיידית': 50 };
-  const rush = KIND_EXTRA[String(o.kind || '').trim()];
-  if (rush === undefined || o.size === 'גדולה') return null;
   const far = Math.max(a, b);
   const rl = isRL(o.fromCity) || isRL(o.toCity);
   const local = canon(o.fromCity) === LOCAL_CITY && canon(o.toCity) === LOCAL_CITY;
+  const rush = rushFor(o.kind, local, far, rl);
+  if (rush === undefined || o.size === 'גדולה') return null;
   const unit = local ? LOCAL_UNIT : rl ? RL_BASE : (TIERS.find(t => far <= t[0]) || [])[1];
   if (!unit) return null;
   const qty = Math.min(100, Math.max(1, parseInt(o.qty, 10) || 1));
@@ -65,8 +71,10 @@ function price(o) {
     extra = Number(o.extra);
     if (!(extra >= EXTRA_STEP && extra <= EXTRA_MAX && extra % EXTRA_STEP === 0)) return { needExtra: true };
   }
-  return { unit, qty, extra, rush, ...withVat(unit * qty + extra + rush) };
+  const total = r2(unit * qty + extra * (1 + VAT_RATE / 100) + rush), net = r2(total / (1 + VAT_RATE / 100));
+  return { unit, qty, extra, rush, net, vatRate: VAT_RATE, vat: r2(total - net), total };
 }
+
 const json = (code, body) => new Response(JSON.stringify(body), { status: code, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
 export default async (req) => {
@@ -91,7 +99,8 @@ export default async (req) => {
   // מחיר קבוע מחושב בשרת. אם המחיר בתיאום, הלקוח מזין את הסכום שסוכם (עד 10,000 ₪).
   let p = saved && (saved.vip || saved.kind === 'SHOP') ? null : price(o), agreed = false;
   // לקוח עם תמחור אישי: מחייבים בדיוק את המחיר המוסכם שנשמר בהזמנה בשרת
-  if (saved && saved.price && (saved.price.custom || saved.price.vip || saved.price.server) && Number(saved.price.total) > 0) p = { total: Number(saved.price.total), net: saved.price.net, vat: saved.price.vat };
+  // הזמנה שמורה עם מחיר שהשרת חישב בזמן ההזמנה: מחייבים בדיוק את הסכום הזה (כך התשלום תמיד תואם למחיר שהלקוח ראה)
+  if (saved && saved.price && !saved.price.byCustomer && Number(saved.price.total) > 0) p = { total: Number(saved.price.total), net: saved.price.net, vat: saved.price.vat };
   if (saved && saved.vip && !p) return json(400, { error: 'לא נמצא מחיר להזמנת ה-VIP. נסו שוב או כתבו לנו בוואטסאפ.' });
   if (saved && saved.kind === 'SHOP' && !(saved.price && saved.price.server)) return json(400, { error: 'לא נמצא מחיר להזמנה מהחנות.' });
   if (p && p.needExtra) return json(400, { error: 'בחרו תוספת לאזור רמלה-לוד (בכפולות של 10 ₪).' });

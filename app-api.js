@@ -831,7 +831,7 @@ export default async (req, context) => {
     const p = price({ fromCity, toCity, qty, size, kind: o.kind, extra: extraIn });
     const agreed = Math.round(Number(o.agreed) * 100) / 100;
     let priceRec;
-    if (p && !p.needExtra) priceRec = { total: p.total, net: p.net, vat: p.vat, vatRate: p.vatRate, extra: p.extra || 0, agreed: false, text: (p.total % 1 ? p.total.toFixed(2) : p.total) + '₪ כולל מע"מ ' + p.vatRate + '%' };
+    if (p && !p.needExtra) priceRec = { total: p.total, net: p.net, vat: p.vat, vatRate: p.vatRate, extra: p.extra || 0, agreed: false, server: true, text: (p.total % 1 ? p.total.toFixed(2) : p.total) + '₪ כולל מע"מ ' + p.vatRate + '%' };
     else if (agreed >= 1 && agreed <= MAX_AMOUNT) priceRec = { total: agreed, net: r2(agreed / (1 + VAT_RATE / 100)), vat: r2(agreed - agreed / (1 + VAT_RATE / 100)), vatRate: VAT_RATE, extra: 0, agreed: true, byCustomer: true, text: agreed + '₪ כולל מע"מ (הלקוח הזין, לבדוק מול מה שסוכם)' };
     else priceRec = { total: null, extra: 0, agreed: false, text: 'בתיאום' };
     const extra = isRL(fromCity) || isRL(toCity) ? Number(extraIn) || 0 : 0;
