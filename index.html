@@ -750,6 +750,7 @@ $('hqGo').addEventListener('click',run);['hqFrom','hqTo'].forEach(function(i){$(
 <div class="bz-bo"><b>תשלום חודשי בפעימה אחת</b><p>כל המשלוחים של החודש מרוכזים ומחויבים בתשלום אחד בסוף החודש.</p></div>
 <div class="bz-bo"><b>תשלום חד-פעמי לפי יעד</b><p>כל משלוח מתומחר לפי היעד שלו, והחיוב הוא לפי המחיר של אותו יעד.</p></div>
 <div class="bz-bo"><b>חשבונית חודשית מרוכזת</b><p>חשבונית אחת בחודש, במחיר קבוע מראש או במחיר שמשתנה לפי השירותים שקיבלתם בפועל.</p></div>
+<div class="bz-bo bz-bo-hl"><span class="bz-bo-tag">אפשרות נוספת</span><b>שתי פעימות תשלום בחודש</b><p>התשלום החודשי מתחלק לשני חיובים בחודש, בדרישת <strong>מקדמה של 500 ₪</strong> בתחילת ההתקשרות.</p></div>
 </div><p class="bz-bill-n">את אופן התשלום בוחרים יחד בהצעת המחיר.</p></div>
 
  <form class="bz-form" id="bzForm" novalidate aria-labelledby="bzFT">
@@ -758,7 +759,7 @@ $('hqGo').addEventListener('click',run);['hqFrom','hqTo'].forEach(function(i){$(
   <div class="bz-two"><label>טלפון נייד *<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="05X-XXXXXXX" required></label>
    <label>סוג העסק<select name="type"><option value="">בחרו</option><option>חנות</option><option>מסעדה / אוכל</option><option>משרד</option><option>עורכי דין / מסמכים</option><option>מרפאה / בית מרקחת</option><option>חנות אונליין</option><option>אחר</option></select></label></div>
   <div class="bz-two"><label>כמה משלוחים בחודש בערך?<select name="vol"><option value="">בחרו</option><option>עד 30</option><option>30–150</option><option>150+</option><option>לא בטוח עדיין</option></select></label><label>לאן שולחים בעיקר?<input name="areas" maxlength="80" placeholder="לדוגמה: אשקלון, אשדוד, גוש דן"></label></div>
-  <label>אופן תשלום מועדף<select name="bill"><option value="">בחרו</option><option>תשלום חודשי בפעימה אחת</option><option>תשלום חד-פעמי לפי יעד</option><option>חשבונית חודשית במחיר קבוע</option><option>חשבונית חודשית לפי השירות בפועל</option><option>עוד לא בטוח</option></select></label>
+  <label>אופן תשלום מועדף<select name="bill"><option value="">בחרו</option><option>תשלום חודשי בפעימה אחת</option><option>תשלום חד-פעמי לפי יעד</option><option>שתי פעימות בחודש (מקדמה 500 ₪)</option><option>חשבונית חודשית במחיר קבוע</option><option>חשבונית חודשית לפי השירות בפועל</option><option>עוד לא בטוח</option></select></label>
   <label>מה העסק צריך? *<textarea name="need" maxlength="400" required placeholder="לדוגמה: איסוף כל יום ב-12:00, 10–15 חבילות קטנות, משלוח באותו יום, חשבונית חודשית"></textarea></label>
   <input class="bz-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button type="submit" class="bz-go">שליחת הפרטים לקבלת הצעה ←</button>
@@ -772,6 +773,10 @@ $('hqGo').addEventListener('click',run);['hqFrom','hqTo'].forEach(function(i){$(
 .bz-bill-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .bz-bo{padding:14px 16px;border-radius:16px;background:rgba(4,12,26,.7);border:1px solid rgba(70,160,255,.28)}
 .bz-bo b{display:block;color:#7fd0ff;font-size:1.05rem;margin-bottom:4px}.bz-bo p{margin:0;color:#cfe0f7;font-size:.95rem;line-height:1.55}
+.bz-bo-hl{grid-column:1/-1;position:relative;padding:18px 20px;background:linear-gradient(135deg,rgba(48,34,4,.9),rgba(10,20,40,.9))!important;border:1.5px solid #ffc83d!important;box-shadow:0 0 0 1px rgba(255,200,61,.25),0 0 30px rgba(255,180,30,.35)}
+.bz-bo-hl b{color:#ffd85e!important;font-size:1.25rem!important;text-shadow:0 0 14px rgba(255,200,61,.6)}
+.bz-bo-hl p{color:#fff3d1!important;font-size:1.02rem!important}.bz-bo-hl strong{color:#1a1200;background:#ffc83d;border-radius:8px;padding:1px 8px;font-weight:900;white-space:nowrap}
+.bz-bo-tag{display:inline-block;margin-bottom:6px;font-size:.78rem;font-weight:800;color:#1a1200;background:#ffc83d;border-radius:99px;padding:2px 10px}
 .bz-bill-n{margin:12px 0 0;color:#a9bcd8;font-size:.92rem}
 @media(max-width:760px){.bz-bill-g{grid-template-columns:1fr}}
 .bz{padding:clamp(46px,7vw,86px) 16px;background:linear-gradient(180deg,#0f1115 0%,#171a21 60%,#0f1115 100%);color:#fff;position:relative;overflow:hidden}
