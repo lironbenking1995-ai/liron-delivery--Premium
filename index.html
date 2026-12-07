@@ -549,10 +549,12 @@ header.top .sbtn svg,header.top .mbtn svg{width:20px;height:20px}
 <a class="tt-m" href="/order.html">הזמנה ותשלום באתר · <b>מחיר מיידי</b></a>
 <a class="tt-m" href="https://wa.me/972525068475" target="_blank" rel="noopener">שאלה? <b>כתבו לנו בוואטסאפ</b></a>
 <a class="tt-m" href="#business">לעסקים: <b>מחירון עסקי מוזל</b> ←</a>
+<a class="tt-m" href="#business">עסקים: <b>2 פעימות בחודש</b> · מקדמה 500 ש״ח</a>
 <a class="tt-m" href="/sites.html">חדש: <b>בונים גם אתרים</b> ←</a>
-</div><div class="tt-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+</div><div class="tt-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <style id="ttCss">
 #wcRib,.abar{display:none!important}
+#topTick .tt-c{color:#111114!important;-webkit-text-fill-color:#111114!important;text-shadow:none!important}
 .tt{position:relative;z-index:61;height:42px;background:#111114;color:#fff;overflow:hidden;box-shadow:inset 0 -1px 0 #ffffff14}
 .tt::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 140% at 85% 50%,#ffd93b2e,transparent 70%),radial-gradient(50% 140% at 10% 50%,#ff2d7826,transparent 70%);pointer-events:none}
 .tt-in{position:relative;height:100%;max-width:1100px;margin:0 auto}
@@ -1897,6 +1899,6 @@ function run(){var all=document.querySelectorAll('body *');for(var i=0;i<all.len
  if(cs.webkitBackgroundClip==='text'||cs.backgroundClip==='text'){e.style.setProperty('background-image','linear-gradient(90deg,#38c8ff,#1e90ff)','important');e.style.setProperty('-webkit-text-fill-color','transparent','important');continue;}
  var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>-1){var cols=bi.match(/rgba?\([^)]*\)/g)||[],light=0;cols.forEach(function(c){var o=lum(c);if(o&&o.l>.75&&o.a>.3&&o.s<70)light++});if(light&&light>=cols.length/2)e.style.setProperty('background-image','linear-gradient(160deg,rgba(14,32,64,.8),rgba(8,18,38,.9))','important');}
  var bc=lum(cs.borderTopColor);if(cs.borderTopWidth!=='0px'&&bc&&bc.l<.3&&bc.a<.3)e.style.setProperty('border-color','rgba(70,160,255,.22)','important');
- var c=lum(cs.color);if(c&&c.l<.45&&!e.hasAttribute('data-fxc')&&!e.closest('.fx-b1,.hq-go,.btn.primary,.go,.wc-go,.lq-go,.nav-cu,.hb,.wc-chip,.bit'))e.style.setProperty('color',c.s>60?'#7fd0ff':(c.l<.25?'#eaf3ff':'#a9bcd8'),'important');}}
+ var c=lum(cs.color);if(c&&c.l<.45&&!e.hasAttribute('data-fxc')&&!e.closest('.fx-b1,.hq-go,.btn.primary,.go,.wc-go,.lq-go,.nav-cu,.hb,.wc-chip,.bit,.tt-c,.fx-vip-k,.fx-vip-code span,.fx-vip-go,.bz-bo-tag,.bz-bo-hl strong'))e.style.setProperty('color',c.s>60?'#7fd0ff':(c.l<.25?'#eaf3ff':'#a9bcd8'),'important');}}
  if(document.readyState==='complete')run();else addEventListener('load',run);setTimeout(run,2500);})();</script><!--/LIGHTSKIP-->
 </body></html>
