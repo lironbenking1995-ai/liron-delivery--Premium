@@ -283,7 +283,7 @@ function waOrderText(o, title, site) {
   const money = p.total != null ? (p.total % 1 ? p.total.toFixed(2) : p.total) + '₪ כולל מע"מ' + (p.net != null ? ' (' + p.net + '₪ + מע"מ ' + (p.vat ?? '') + '₪)' : '') : 'בתיאום';
   const dt = o.schedule && o.schedule.date ? String(o.schedule.date).replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1') : '';
   const sch = [dt, o.schedule && o.schedule.window].filter(Boolean).join(' · ');
-  return [title, '🔖 ' + o.id + (o.vip ? ' · ⭐ VIP' : ''), o.custId ? '🪪 כרטיס ' + o.custId + (o.customer.biz ? ' (' + o.customer.biz + ')' : '') : null,
+  return [title, '🔖 ' + o.id + (o.vip ? ' · ⭐ VIP' : ''), o.custId ? '🪪 כרטיס ' + o.custId + (o.customer.biz ? ' (' + o.customer.biz + ')' : '') + (o.customer.repName ? ' · נציג: ' + o.customer.repName : '') : null,
     '👤 ' + o.customer.name + ' · ' + o.customer.phone, o.customer.receiver ? '🙋 מקבל: ' + o.customer.receiver : null, '',
     '📦 ' + (o.pkg.mix || ((o.pkg.qty || 1) + ' × ' + (o.pkg.size || ''))) + (o.pkg.kind ? ' · ' + o.pkg.kind : '') + (o.pkg.care && o.pkg.care !== 'רגיל' ? ' · ' + o.pkg.care : ''),
     '📍 איסוף: ' + adr(o.from), '🏁 מסירה: ' + adr(o.to), sch ? '🗓 ' + sch : null, o.notes ? '📝 ' + o.notes : null, '',
@@ -622,6 +622,52 @@ async function custCreate(s, v, source, by) {
   return c;
 }
 const custPublic = c => ({ id: c.id, name: c.name, phone: c.phone, type: c.type, biz: c.biz, city: c.city, street: c.street, email: c.email, createdAt: c.createdAt });
+// ---------- נציגי מכירה פנימיים של לקוח עסקי ----------
+// כל נציג נכנס עם טלפון וקוד משלו, מזמין בשם העסק ורואה רק את ההזמנות שלו. בעל העסק והמנהל מנהלים אותם.
+const REP_MAX = 30;
+async function custAuth(s, id, token) {
+  if (!CUST_RE.test(String(id || ''))) return null;
+  const c = await s.get('cust:' + id, { type: 'json' }); if (!c) return null;
+  token = String(token || '');
+  if (same(c.token, token)) return { c, rep: null };
+  const rep = c.type === 'business' ? (c.reps || []).find(r => r.active !== false && same(r.token, token)) : null;
+  return rep ? { c, rep } : null;
+}
+const repPublic = r => ({ rid: r.rid, name: r.name, phone: r.phone, pin: r.pin, active: r.active !== false, createdAt: r.createdAt, lastLogin: r.lastLogin || null, by: r.by || '' });
+async function phoneTaken(s, phone, exceptRid) {
+  const own = await s.get('custPh:' + phone, { type: 'json' }); if (own) return true;
+  const rp = await s.get('repPh:' + phone, { type: 'json' }); return !!(rp && rp.rid !== exceptRid);
+}
+async function repOp(s, c, op, b, by) {
+  if (c.type !== 'business') return { status: 400, error: 'נציגי מכירה זמינים רק לכרטיס של עסק' };
+  c.reps = Array.isArray(c.reps) ? c.reps : [];
+  const rid = String(b.rid || '');
+  const r = rid ? c.reps.find(x => x.rid === rid) : null;
+  if (rid && !r) return { status: 404, error: 'הנציג לא נמצא' };
+  if (op === 'save') {
+    const name = str(b.name, 60), phone = ilPhone(b.phone);
+    if (name.length < 2) return { status: 400, error: 'כתבו את שם הנציג' };
+    if (!phone) return { status: 400, error: 'מספר נייד לא תקין (05X-XXXXXXX)' };
+    if (phone === c.phone) return { status: 400, error: 'זה הטלפון של בעל הכרטיס. לנציג צריך מספר נייד משלו.' };
+    if ((!r || r.phone !== phone) && await phoneTaken(s, phone, rid)) return { status: 409, error: 'המספר הזה כבר רשום ללקוח או לנציג אחר' };
+    if (r) {
+      if (r.phone !== phone) { await s.delete('repPh:' + r.phone); await s.setJSON('repPh:' + phone, { id: c.id, rid: r.rid }); }
+      r.name = name; r.phone = phone; if (typeof b.active === 'boolean') r.active = b.active; r.upd = Date.now();
+    } else {
+      if (c.reps.length >= REP_MAX) return { status: 400, error: 'אפשר עד ' + REP_MAX + ' נציגים בכרטיס' };
+      const n = (c.repSeq || 0) + 1; c.repSeq = n;
+      const nr = { rid: 'R' + n, name, phone, pin: newPin(), token: rnd(10), active: true, createdAt: Date.now(), by: by || '' };
+      c.reps.push(nr); await s.setJSON('repPh:' + phone, { id: c.id, rid: nr.rid });
+    }
+  } else if (op === 'active') { r.active = !!b.active; if (!r.active) r.token = rnd(10); }
+  else if (op === 'pin') { r.pin = newPin(); r.token = rnd(10); }
+  else if (op === 'del') {
+    c.reps = c.reps.filter(x => x.rid !== rid);
+    const ph = await s.get('repPh:' + r.phone, { type: 'json' }); if (ph && ph.rid === rid && ph.id === c.id) await s.delete('repPh:' + r.phone);
+  } else return { status: 400, error: 'פעולה לא מוכרת' };
+  c.updatedAt = Date.now(); await s.setJSON('cust:' + c.id, c);
+  return { ok: true, reps: c.reps.map(repPublic) };
+}
 function custMsg(c, title) {
   return ['👤 ' + title, 'מספר לקוח: ' + c.id, 'שם: ' + c.name + (c.biz ? ' (' + c.biz + ')' : ''), 'טלפון: ' + c.phone, c.city || c.street ? 'כתובת: ' + [c.street, c.city].filter(Boolean).join(', ') : '', c.notes ? 'הערות: ' + c.notes : '', c.dupOf ? '⚠️ כבר קיים לקוח עם הטלפון הזה: ' + c.dupOf : ''].filter(Boolean).join('\n');
 }
@@ -856,9 +902,10 @@ export default async (req, context) => {
       order.extra = 0; order.extraTxt = '';
     }
     if (/^C\d{3,7}$/.test(String(o.custId || ''))) {
-      const cu = await s.get('cust:' + o.custId, { type: 'json' });
-      if (cu && same(cu.token, String(o.custToken || ''))) {
+      const au = await custAuth(s, o.custId, o.custToken), cu = au && au.c;
+      if (cu) {
         order.custId = cu.id; order.customer.custName = cu.name; order.customer.biz = cu.biz || '';
+        if (au.rep) { order.repId = au.rep.rid; order.customer.repName = au.rep.name; order.customer.repPhone = au.rep.phone; }
         if (!order.vip && cu.rate && cu.rate.mode !== 'list') {
           const q = quoteFor({ fromCity, toCity, pkgs: o.pkgs, kind: o.kind }, cu.rate);
           if (q.state === 'ok') { order.price = { total: q.total, net: q.net, vat: q.vat, vatRate: q.vatRate, extra: q.extra || 0, agreed: false, custom: true, rate: q.rateTxt, text: (q.total % 1 ? q.total.toFixed(2) : q.total) + '₪ כולל מע"מ ' + q.vatRate + '% · מחיר מוסכם' }; order.extra = q.extra || 0; }
@@ -909,31 +956,51 @@ export default async (req, context) => {
     const phone = ilPhone(body.phone), pin = String(body.pin || '').replace(/\D/g, '');
     const ref = phone ? await s.get('custPh:' + phone, { type: 'json' }) : null;
     const c = ref ? await s.get('cust:' + ref.id, { type: 'json' }) : null;
-    if (!c || !c.pin || !same(c.pin, pin)) { await noteFail(s, ip, 'cust-login'); await sleep(800); return json(401, { error: 'הטלפון או קוד הכניסה לא נכונים' }); }
+    if (!c || !c.pin || !same(c.pin, pin)) {
+      // כניסת נציג מכירה של לקוח עסקי
+      const rp = phone ? await s.get('repPh:' + phone, { type: 'json' }) : null;
+      const rc = rp ? await s.get('cust:' + rp.id, { type: 'json' }) : null;
+      const r = rc && (rc.reps || []).find(x => x.rid === rp.rid);
+      if (r && rc.type === 'business' && r.active !== false && r.pin && same(r.pin, pin)) {
+        r.lastLogin = Date.now(); await s.setJSON('cust:' + rc.id, rc);
+        return json(200, { ok: true, id: rc.id, token: r.token, rid: r.rid, card: { ...custPublic(rc), rep: { rid: r.rid, name: r.name, phone: r.phone } } });
+      }
+      await noteFail(s, ip, 'cust-login'); await sleep(800); return json(401, { error: 'הטלפון או קוד הכניסה לא נכונים' });
+    }
     c.lastLogin = Date.now(); await s.setJSON('cust:' + c.id, c);
     return json(200, { ok: true, id: c.id, token: c.token, card: custPublic(c) });
   }
   if (a === 'cust-me') {
     const id = url.searchParams.get('id') || '', token = url.searchParams.get('t') || '';
     if (!CUST_RE.test(id)) return json(404, { error: 'לא נמצא' });
-    const c = await s.get('cust:' + id, { type: 'json' });
-    if (!c || !same(c.token, token)) return json(404, { error: 'לא מצאנו את כרטיס הלקוח' });
-    const ids = ((await s.get('custOrd:' + c.id, { type: 'json' })) || []).slice(0, 30);
-    const orders = (await Promise.all(ids.map(i => s.get('o:' + i, { type: 'json' })))).filter(Boolean).map(o => ({ id: o.id, token: o.token, createdAt: o.createdAt, status: o.status, from: { city: o.from.city, street: o.from.street }, to: { city: o.to.city, street: o.to.street }, receiver: o.customer.receiver, pkg: o.pkg, price: o.price, paid: !!(o.pay && o.pay.paid), payMethod: o.pay && o.pay.method }));
+    const au = await custAuth(s, id, token), c = au && au.c, rep = au && au.rep;
+    if (!c) return json(404, { error: 'לא מצאנו את כרטיס הלקוח' });
+    const ids = ((await s.get('custOrd:' + c.id, { type: 'json' })) || []).slice(0, rep ? 200 : 60);
+    const orders = (await Promise.all(ids.map(i => s.get('o:' + i, { type: 'json' })))).filter(Boolean).filter(o => !rep || o.repId === rep.rid).slice(0, 30).map(o => ({ id: o.id, token: o.token, createdAt: o.createdAt, status: o.status, from: { city: o.from.city, street: o.from.street }, to: { city: o.to.city, street: o.to.street }, receiver: o.customer.receiver, repName: o.customer.repName || '', pkg: o.pkg, price: o.price, paid: !!(o.pay && o.pay.paid), payMethod: o.pay && o.pay.method }));
+    if (rep) return json(200, { card: { ...custPublic(c), pin: rep.pin, rep: { rid: rep.rid, name: rep.name, phone: rep.phone } }, rate: c.rate && c.rate.mode !== 'list' ? { ...c.rate, text: rateTxt(c.rate) } : null, orders, ai: !!process.env.ANTHROPIC_API_KEY, cities: Object.keys(CITIES) });
     if (!c.pin) { c.pin = newPin(); await s.setJSON('cust:' + c.id, c); }
-    return json(200, { card: { ...custPublic(c), pin: c.pin }, rate: c.rate && c.rate.mode !== 'list' ? { ...c.rate, text: rateTxt(c.rate) } : null, orders, ai: !!process.env.ANTHROPIC_API_KEY, cities: Object.keys(CITIES) });
+    return json(200, { card: { ...custPublic(c), pin: c.pin }, reps: c.type === 'business' ? (c.reps || []).map(repPublic) : undefined, rate: c.rate && c.rate.mode !== 'list' ? { ...c.rate, text: rateTxt(c.rate) } : null, orders, ai: !!process.env.ANTHROPIC_API_KEY, cities: Object.keys(CITIES) });
+  }
+  // ---------- בעל עסק מנהל את נציגי המכירה שלו ----------
+  if (a === 'cust-reps' && req.method === 'POST') {
+    const au = await custAuth(s, body.id, body.t);
+    if (!au) return json(404, { error: 'לא מצאנו את כרטיס הלקוח' });
+    if (au.rep) return json(403, { error: 'רק בעל הכרטיס יכול לנהל נציגים' });
+    const r = await repOp(s, au.c, String(body.op || ''), body.rep || {}, 'בעל העסק');
+    if (r.error) return json(r.status, { error: r.error });
+    return json(200, r);
   }
   // ---------- מחיר מהשרת (מקור אמת אחד למחיר) ----------
   if (a === 'quote' && req.method === 'POST') {
     let rate = null;
-    if (CUST_RE.test(String(body.custId || ''))) { const cu = await s.get('cust:' + body.custId, { type: 'json' }); if (cu && same(cu.token, String(body.custToken || ''))) rate = cu.rate || null; }
+    { const au = await custAuth(s, body.custId, body.custToken); if (au) rate = au.c.rate || null; }
     const q = quoteFor(body, rate); delete q.extra; return json(200, q);
   }
   // ---------- מילוי חכם עם AI מתוך טקסט חופשי של הלקוח ----------
   if (a === 'cust-ai' && req.method === 'POST') {
     const id = String(body.id || ''), t = String(body.t || '');
     if (!CUST_RE.test(id)) return json(404, { error: 'לא נמצא' });
-    const c = await s.get('cust:' + id, { type: 'json' }); if (!c || !same(c.token, t)) return json(404, { error: 'לא נמצא' });
+    const au = await custAuth(s, id, t), c = au && au.c; if (!c) return json(404, { error: 'לא נמצא' });
     if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: 'off' });
     const rk = 'rai:' + id; const rr = await rlGet(s, rk, CREATE_WIN); if (rr.n >= 30) return json(429, { error: 'הרבה בקשות. נסו שוב בעוד שעה.' }); rr.n++; await s.setJSON(rk, rr);
     const text = str(body.text, 600); if (text.length < 4) return json(400, { error: 'כתבו קצת יותר פרטים' });
@@ -1166,7 +1233,7 @@ export default async (req, context) => {
       const idx = (await s.get('custIdx', { type: 'json' })) || [];
       const raw = (await Promise.all(idx.slice(0, 2000).map(id => s.get('cust:' + id, { type: 'json' })))).filter(Boolean);
       for (const c of raw) if (!c.pin) { c.pin = newPin(); await s.setJSON('cust:' + c.id, c); }
-      const list = raw.map(({ token, ...c }) => ({ ...c, access: token }));
+      const list = raw.map(({ token, ...c }) => ({ ...c, reps: c.reps ? c.reps.map(repPublic) : undefined, access: token }));
       return json(200, { customers: list });
     }
     if (a === 'admin-customer-save' && req.method === 'POST') {
@@ -1183,6 +1250,13 @@ export default async (req, context) => {
       const c = await custCreate(s, v, 'admin', role.name);
       const { token, ...out } = c; return json(200, { ok: true, customer: { ...out, access: token } });
     }
+    if (a === 'admin-customer-reps' && req.method === 'POST') {
+      const id = String(body.id || ''); if (!CUST_RE.test(id)) return json(400, { error: 'מספר לקוח לא תקין' });
+      const c = await s.get('cust:' + id, { type: 'json' }); if (!c) return json(404, { error: 'הלקוח לא נמצא' });
+      const r = await repOp(s, c, String(body.op || ''), body.rep || {}, role.name);
+      if (r.error) return json(r.status, { error: r.error });
+      return json(200, r);
+    }
     if (a === 'admin-customer-pin' && req.method === 'POST') {
       const id = String(body.id || ''); if (!CUST_RE.test(id)) return json(400, { error: 'מספר לקוח לא תקין' });
       const c = await s.get('cust:' + id, { type: 'json' }); if (!c) return json(404, { error: 'הלקוח לא נמצא' });
@@ -1192,6 +1266,7 @@ export default async (req, context) => {
       const id = String(body.id || ''); if (!CUST_RE.test(id)) return json(400, { error: 'מספר לקוח לא תקין' });
       const c = await s.get('cust:' + id, { type: 'json' }); if (!c) return json(404, { error: 'הלקוח לא נמצא' });
       await s.delete('cust:' + id);
+      for (const r of c.reps || []) { const rp = await s.get('repPh:' + r.phone, { type: 'json' }); if (rp && rp.id === id) await s.delete('repPh:' + r.phone); }
       const ph = await s.get('custPh:' + c.phone, { type: 'json' }); if (ph && ph.id === id) await s.delete('custPh:' + c.phone);
       const idx = (await s.get('custIdx', { type: 'json' })) || []; await s.setJSON('custIdx', idx.filter(x => x !== id));
       secLog('customer deleted', ip, id + ' by ' + role.name);
