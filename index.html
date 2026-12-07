@@ -745,6 +745,12 @@ $('hqGo').addEventListener('click',run);['hqFrom','hqTo'].forEach(function(i){$(
   <article class="bz-p"><h3>עסק גדול ורשתות</h3><small>150+ משלוחים בחודש</small><b class="bz-pr">מחירון אישי</b><ul><li>מחירון שנבנה במיוחד לפי הכמויות והאזורים שלכם</li><li>איסוף יומי, VIP ומשלוחים דחופים</li><li>דוח חודשי מסודר וליווי אישי</li></ul><a href="#bzForm" class="bz-cta">לקבלת הצעת מחיר</a></article>
  </div>
  <div class="bz-why"><span>חשבונית מס</span><span>תשלום חודשי מרוכז</span><span>איסוף קבוע מהעסק</span><span>מעקב חי ללקוחות שלכם</span><span>איש קשר אחד</span></div>
+<div class="bz-bill" role="note" aria-labelledby="bzBT"><h3 id="bzBT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>הערה: אפשרויות תשלום לעסקים</h3>
+<div class="bz-bill-g">
+<div class="bz-bo"><b>תשלום חודשי בפעימה אחת</b><p>כל המשלוחים של החודש מרוכזים ומחויבים בתשלום אחד בסוף החודש.</p></div>
+<div class="bz-bo"><b>תשלום חד-פעמי לפי יעד</b><p>כל משלוח מתומחר לפי היעד שלו, והחיוב הוא לפי המחיר של אותו יעד.</p></div>
+<div class="bz-bo"><b>חשבונית חודשית מרוכזת</b><p>חשבונית אחת בחודש, במחיר קבוע מראש או במחיר שמשתנה לפי השירותים שקיבלתם בפועל.</p></div>
+</div><p class="bz-bill-n">את אופן התשלום בוחרים יחד בהצעת המחיר.</p></div>
 
  <form class="bz-form" id="bzForm" novalidate aria-labelledby="bzFT">
   <div class="bz-fh"><h3 id="bzFT">השאירו פרטי עסק ונחזור מיד</h3><p>כתבו מה העסק צריך, ותקבלו הצעת מחיר מותאמת. אנחנו עונים בדרך כלל תוך דקות, בשעות הפעילות.</p></div>
@@ -752,6 +758,7 @@ $('hqGo').addEventListener('click',run);['hqFrom','hqTo'].forEach(function(i){$(
   <div class="bz-two"><label>טלפון נייד *<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="05X-XXXXXXX" required></label>
    <label>סוג העסק<select name="type"><option value="">בחרו</option><option>חנות</option><option>מסעדה / אוכל</option><option>משרד</option><option>עורכי דין / מסמכים</option><option>מרפאה / בית מרקחת</option><option>חנות אונליין</option><option>אחר</option></select></label></div>
   <div class="bz-two"><label>כמה משלוחים בחודש בערך?<select name="vol"><option value="">בחרו</option><option>עד 30</option><option>30–150</option><option>150+</option><option>לא בטוח עדיין</option></select></label><label>לאן שולחים בעיקר?<input name="areas" maxlength="80" placeholder="לדוגמה: אשקלון, אשדוד, גוש דן"></label></div>
+  <label>אופן תשלום מועדף<select name="bill"><option value="">בחרו</option><option>תשלום חודשי בפעימה אחת</option><option>תשלום חד-פעמי לפי יעד</option><option>חשבונית חודשית במחיר קבוע</option><option>חשבונית חודשית לפי השירות בפועל</option><option>עוד לא בטוח</option></select></label>
   <label>מה העסק צריך? *<textarea name="need" maxlength="400" required placeholder="לדוגמה: איסוף כל יום ב-12:00, 10–15 חבילות קטנות, משלוח באותו יום, חשבונית חודשית"></textarea></label>
   <input class="bz-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button type="submit" class="bz-go">שליחת הפרטים לקבלת הצעה ←</button>
@@ -760,6 +767,13 @@ $('hqGo').addEventListener('click',run);['hqFrom','hqTo'].forEach(function(i){$(
  </form>
 </div>
 <style>
+.bz-bill{margin:22px auto 26px;max-width:1100px;padding:20px 22px;border-radius:22px;background:rgba(10,24,48,.85);border:1.5px solid rgba(70,160,255,.5);box-shadow:0 0 0 1px rgba(56,200,255,.12),0 0 34px rgba(30,144,255,.25)}
+.bz-bill h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.25rem;font-weight:800;color:#fff}.bz-bill h3 svg{width:26px;height:26px;color:#38c8ff;flex:none;filter:drop-shadow(0 0 6px rgba(56,200,255,.8))}
+.bz-bill-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bz-bo{padding:14px 16px;border-radius:16px;background:rgba(4,12,26,.7);border:1px solid rgba(70,160,255,.28)}
+.bz-bo b{display:block;color:#7fd0ff;font-size:1.05rem;margin-bottom:4px}.bz-bo p{margin:0;color:#cfe0f7;font-size:.95rem;line-height:1.55}
+.bz-bill-n{margin:12px 0 0;color:#a9bcd8;font-size:.92rem}
+@media(max-width:760px){.bz-bill-g{grid-template-columns:1fr}}
 .bz{padding:clamp(46px,7vw,86px) 16px;background:linear-gradient(180deg,#0f1115 0%,#171a21 60%,#0f1115 100%);color:#fff;position:relative;overflow:hidden}
 .bz::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:70%;background:radial-gradient(closest-side,#ffd93b33,transparent 70%);pointer-events:none}
 .bz-in{position:relative;max-width:1100px;margin:0 auto}
@@ -798,7 +812,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){ret
  if(g('name').length<2){m.textContent='נא לכתוב שם איש קשר';m.classList.add('bad');f.elements.name.focus();return;}
  if(!/^0?5\d[-\s]?\d{3}[-\s]?\d{4}$|^\+?972/.test(g('phone').replace(/\s/g,''))){m.textContent='נא לכתוב מספר נייד תקין';m.classList.add('bad');f.elements.phone.focus();return;}
  if(g('need').length<3){m.textContent='כתבו בקצרה מה העסק צריך';m.classList.add('bad');f.elements.need.focus();return;}
- var msg=[g('type')?'סוג: '+g('type'):'',g('vol')?'כמות בחודש: '+g('vol'):'',g('areas')?'אזורים: '+g('areas'):'','צריך: '+g('need')].filter(Boolean).join(' · ');
+ var msg=[g('type')?'סוג: '+g('type'):'',g('vol')?'כמות בחודש: '+g('vol'):'',g('areas')?'אזורים: '+g('areas'):'',g('bill')?'תשלום: '+g('bill'):'','צריך: '+g('need')].filter(Boolean).join(' · ');
  b.disabled=true;b.textContent='שולח…';
  fetch('/.netlify/functions/app-api?a=lead-add',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:g('name'),phone:g('phone'),biz:g('biz'),topic:'🏢 עסקים · הצעת מחיר',msg:msg,src:'business-section',website:g('website')})})
  .then(function(r){return r.json().then(function(j){return [r.ok,j]})}).then(function(x){b.disabled=false;b.textContent='שליחת הפרטים לקבלת הצעה ←';

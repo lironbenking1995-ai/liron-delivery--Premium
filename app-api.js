@@ -668,7 +668,7 @@ export default async (req, context) => {
     if (str(body.website, 50)) return json(200, { ok: true });
     const rk = await ipKey('ld:', ip); const rr = await rlGet(s, rk, 864e5);
     if (rr.n >= 5) return json(429, { error: 'כבר קיבלנו כמה פניות מהמכשיר הזה. נחזור אליכם בהקדם!' });
-    const name = str(body.name, 60), phone = ilPhone(str(body.phone, 20)), biz = str(body.biz, 60), topic = str(body.topic, 40), msg = str(body.msg, 600);
+    const name = str(body.name, 60), phone = ilPhone(str(body.phone, 20)), biz = str(body.biz, 60), topic = str(body.topic, 40), msg = str(body.msg, 800);
     if (name.length < 2) return json(400, { error: 'נא לכתוב שם' });
     if (!phone) return json(400, { error: 'נא לכתוב מספר נייד תקין' });
     rr.n++; await s.setJSON(rk, rr);
