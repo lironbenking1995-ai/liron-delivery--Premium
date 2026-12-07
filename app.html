@@ -442,16 +442,19 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
   </section>
 
   <!-- ===== כניסת לקוח ===== -->
-  <section data-view="clogin" hidden>
-    <div class="lhero"><div class="lic">👤</div><h1>כניסת לקוח</h1><p class="muted">נכנסים לכרטיס הלקוח האישי, ומשם מזמינים משלוח, משלמים ורואים את כל ההזמנות.</p></div>
-    <div class="card gold">
-      <div class="field"><label for="clPhone">טלפון נייד</label><input id="clPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="05X-XXXXXXX" dir="ltr" style="text-align:right"></div>
-      <div class="field"><label for="clPin">קוד כניסה אישי (6 ספרות)</label><input id="clPin" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" style="text-align:right;letter-spacing:.3em"></div>
+  <section data-view="clogin" class="lx" hidden>
+    <div class="lx-hd"><div class="lx-k"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>האזור האישי</div><h1 class="lx-h">ברוכים הבאים<br><em>לאזור האישי.</em></h1><p class="lx-sub">נכנסים עם הטלפון והקוד האישי, ורואים את כל המשלוחים, התשלומים והכרטיס שלכם במקום אחד.</p></div>
+    <div class="card gold lx-card">
+      <label class="lx-l" for="clPhone">טלפון נייד</label>
+      <div class="lx-in"><svg class="lx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg><input id="clPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="הזינו את מספר הנייד" dir="rtl"></div>
+      <label class="lx-l" for="clPin">קוד כניסה אישי</label>
+      <div class="lx-in"><svg class="lx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><input id="clPin" type="password" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="הזינו את הקוד (6 ספרות)" dir="rtl"><button type="button" class="lx-eye" aria-label="הצגת הקוד" aria-pressed="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <a class="lx-fg" href="https://wa.me/972525068475?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A9%D7%9B%D7%97%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A7%D7%95%D7%93%20%D7%94%D7%9B%D7%A0%D7%99%D7%A1%D7%94%20%D7%9C%D7%9B%D7%A8%D7%98%D7%99%D7%A1%20%D7%94%D7%9C%D7%A7%D7%95%D7%97" target="_blank" rel="noopener">שכחתם את הקוד או שעוד לא קיבלתם?</a>
       <p class="err" id="clErr" role="alert"></p>
-      <button type="button" class="btn primary block" id="clGo" style="margin-top:12px">כניסה לכרטיס</button>
-      <p class="muted small" style="margin:12px 0 0">את קוד הכניסה מקבלים מלירון בוואטסאפ, או רואים אותו בכרטיס אחרי ההרשמה. שכחתם? <a href="https://wa.me/972525068475?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A9%D7%9B%D7%97%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A7%D7%95%D7%93%20%D7%94%D7%9B%D7%A0%D7%99%D7%A1%D7%94%20%D7%9C%D7%9B%D7%A8%D7%98%D7%99%D7%A1%20%D7%94%D7%9C%D7%A7%D7%95%D7%97" target="_blank" rel="noopener" style="color:#7e6200">בקשו קוד חדש</a></p>
+      <button type="button" class="btn primary block lx-go" id="clGo">כניסה לאזור האישי</button>
     </div>
-    <a class="btn ghost block" href="#/join" style="margin-top:12px">✨ לקוח חדש? פתיחת כרטיס לקוח</a>
+    <a class="lx-alt" href="#/join">לקוח חדש? <b>פתיחת כרטיס לקוח</b></a>
+    <p class="lx-foot">לירון משלוחים · <span>מהיום למחר</span></p>
   </section>
 
   <!-- ===== לקוח חדש ===== -->
@@ -601,13 +604,12 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
   </section>
 
   <!-- ===== שליח: כניסה ===== -->
-  <section data-view="login" hidden>
-    <h1>כניסת שליח</h1>
-    <p class="muted">האזור הזה מיועד לשליחים בלבד. מקישים את הקוד האישי שקיבלתם מהמנהל. אם אימות הנייד פעיל, נשלח SMS עם קוד חד-פעמי לנייד שלכם, ורק איתו נכנסים.</p>
+  <section data-view="login" class="lx" hidden>
+    <div class="lx-hd"><div class="lx-k"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>אזור השליחים</div><h1 class="lx-h">ברוכים הבאים<br><em>לאזור השליחים.</em></h1><p class="lx-sub">לשליחים בלבד. מקישים את הקוד האישי מהמנהל. אם אימות הנייד פעיל, יישלח גם קוד ב-SMS.</p></div>
     <div class="card gold">
-      <div class="field"><label for="pinIn">קוד שליח</label><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="codein"><p class="muted small" id="pinAuto" style="margin:8px 0 0;min-height:1.2em"></p></div>
+      <label class="lx-l" for="pinIn">קוד שליח</label><div class="lx-in"><svg class="lx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="codein" placeholder="הזינו את הקוד האישי"><button type="button" class="lx-eye" aria-label="הצגת הקוד" aria-pressed="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="muted small" id="pinAuto" style="margin:8px 0 0;min-height:1.2em"></p>
       <p class="err" id="pinErr" role="alert"></p>
-      <button type="button" class="btn primary block" id="pinGo">כניסה</button>
+      <button type="button" class="btn primary block lx-go" id="pinGo">כניסה לאזור השליחים</button>
     </div>
     <div class="card gold" id="otpBox" hidden>
       <h2 style="margin:0 0 6px">📱 אימות בנייד</h2>
@@ -699,14 +701,13 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
   </section>
 
   <!-- ===== מפתח: כניסה ===== -->
-  <section data-view="devlogin" hidden>
-    <h1>כניסת ניהול</h1>
-    <p class="muted">למנהלים ולמפתח. מקישים את הקוד, והכניסה מתבצעת לבד ברגע שהקוד נכון.</p>
+  <section data-view="devlogin" class="lx" hidden>
+    <div class="lx-hd"><div class="lx-k"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>אזור הניהול</div><h1 class="lx-h">ברוכים הבאים<br><em>לאזור הניהול.</em></h1><p class="lx-sub">למנהלים בלבד. מקישים את הקוד, והכניסה מתבצעת לבד ברגע שהקוד נכון.</p></div>
     <div class="card gold">
-      <div class="field"><label for="devIn">קוד מנהל או מפתח</label><input id="devIn" type="password" autocomplete="off" maxlength="40" class="codein"></div>
+      <label class="lx-l" for="devIn">קוד מנהל</label><div class="lx-in"><svg class="lx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><input id="devIn" type="password" autocomplete="off" maxlength="40" class="codein" placeholder="הזינו את קוד הניהול"><button type="button" class="lx-eye" aria-label="הצגת הקוד" aria-pressed="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
       <p class="muted small" id="devAuto" style="margin:8px 0 0;min-height:1.2em"></p>
       <p class="err" id="devErr" role="alert"></p>
-      <button type="button" class="btn primary block" id="devGo">כניסה</button>
+      <button type="button" class="btn primary block lx-go" id="devGo">כניסה לניהול</button>
     </div>
     <div class="card" id="mForgot">
       <button type="button" class="btn ghost block" id="mFgOpen">🔑 שכחתי את הקוד</button>
@@ -1805,7 +1806,36 @@ apply()})();
 })();
 </script>
 <!-- ===== סוף נגישות ===== -->
-<script id="ordGate">(function(T){function go(){fetch("/.netlify/functions/app-api?a=ordering",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||(T.shop?j.shop!==false:j.open!==false))return;var st=document.createElement("style");st.textContent=".ordOff{margin:12px 0;padding:16px 18px;border-radius:16px;background:#fff4f2;border:1.5px solid #f3b4ab;color:#7a1d12;font:inherit;line-height:1.55;text-align:start}.ordOff b{display:block;font-size:1.08rem;margin-bottom:4px;color:#b42318}.ordOff a{color:#0b6b2e;font-weight:800}";document.head.appendChild(st);var put=0;T.sel.forEach(function(s){var els=document.querySelectorAll(s);if(!els.length)return;if(T.each||!put++){var n=document.createElement("div");n.className="ordOff";n.setAttribute("role","status");n.innerHTML="<b>ההזמנות סגורות כרגע</b><span></span><br><a href=\"https://wa.me/972525068475\" target=\"_blank\" rel=\"noopener\">💬 לשליחת הודעה בוואטסאפ</a>";n.querySelector("span").textContent=j.msg||"";els[0].parentNode.insertBefore(n,els[0])}els.forEach(function(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true")})});document.documentElement.classList.add("ordersOff")}).catch(function(){})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})({"sel": ["[data-p=\"new\"] > *"], "shop": false, "each": false});</script><style id="fxApp">
+<script id="ordGate">(function(T){function go(){fetch("/.netlify/functions/app-api?a=ordering",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j||(T.shop?j.shop!==false:j.open!==false))return;var st=document.createElement("style");st.textContent=".ordOff{margin:12px 0;padding:16px 18px;border-radius:16px;background:#fff4f2;border:1.5px solid #f3b4ab;color:#7a1d12;font:inherit;line-height:1.55;text-align:start}.ordOff b{display:block;font-size:1.08rem;margin-bottom:4px;color:#b42318}.ordOff a{color:#0b6b2e;font-weight:800}";document.head.appendChild(st);var put=0;T.sel.forEach(function(s){var els=document.querySelectorAll(s);if(!els.length)return;if(T.each||!put++){var n=document.createElement("div");n.className="ordOff";n.setAttribute("role","status");n.innerHTML="<b>ההזמנות סגורות כרגע</b><span></span><br><a href=\"https://wa.me/972525068475\" target=\"_blank\" rel=\"noopener\">💬 לשליחת הודעה בוואטסאפ</a>";n.querySelector("span").textContent=j.msg||"";els[0].parentNode.insertBefore(n,els[0])}els.forEach(function(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true")})});document.documentElement.classList.add("ordersOff")}).catch(function(){})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})({"sel": ["[data-p=\"new\"] > *"], "shop": false, "each": false});</script><style id="lxCss">
+/* מסכי כניסה: כותרת גדולה, שדות עגולים עם אייקון, כפתור עם חץ */
+.lx{position:relative;max-width:520px;margin:0 auto;padding:34px 22px 30px!important;text-align:center;isolation:isolate}
+.lx::before{content:"";position:absolute;inset:-20px -20px auto;height:360px;z-index:-1;background:url(/fx-car.webp) center 30%/cover no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);filter:saturate(1.2)}
+.lx-k{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;color:#cfe0f7}
+.lx-k svg{width:22px;height:22px;color:#38c8ff}
+.lx-h{margin:18px 0 14px!important;font-size:clamp(2.3rem,10vw,3rem)!important;line-height:1.08!important;font-weight:900!important;color:#fff!important}
+.lx-h em{font-style:normal;color:#38c8ff;text-shadow:0 0 22px rgba(56,200,255,.7)}
+.lx-sub{margin:0 auto 26px;max-width:22em;font-size:1.08rem;line-height:1.75;color:#b9cbe4!important}
+.lx .card.lx-card,.lx .card.gold{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:right}
+.lx-l{display:block;margin:18px 6px 8px;font-weight:700;font-size:1rem;color:#eaf3ff!important}
+.lx-in{display:flex;align-items:center;gap:12px;min-height:62px;padding:0 20px;border-radius:999px;background:rgba(12,26,52,.88);border:1.5px solid rgba(70,160,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.3);transition:border-color .2s,box-shadow .2s}
+.lx-in:focus-within{border-color:#38c8ff;box-shadow:0 0 0 4px rgba(56,200,255,.16),0 0 22px rgba(30,144,255,.45)}
+.lx .lx-in input{flex:1;min-width:0;height:58px;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;padding:0!important;color:#fff!important;font:600 1.08rem Heebo,Arial,sans-serif;text-align:right}
+.lx .lx-in input[type=password]{letter-spacing:.25em}.lx .lx-in input::placeholder{letter-spacing:0;color:#7f93b2!important;font-weight:400}
+.lx-ic{width:24px;height:24px;color:#7fd0ff;flex:none}
+.lx-eye{flex:none;width:40px;height:40px;margin-inline-end:-8px;border:0;border-radius:50%;background:transparent;color:#9fb3d1;display:grid;place-items:center;cursor:pointer}
+.lx-eye svg{width:22px;height:22px}.lx-eye[aria-pressed=true]{color:#38c8ff}
+.lx-fg{display:inline-block;margin:16px 6px 4px;color:#9fdcff!important;font-size:.98rem;text-decoration:none}
+.lx .btn.primary.lx-go,.lx #otpGo,.lx #cFgGo,.lx #mFgGo{position:relative;min-height:64px;margin-top:22px!important;border-radius:999px!important;font-size:1.18rem!important;font-weight:800!important;padding-inline:24px 76px!important;background:linear-gradient(90deg,#1478ff,#38c8ff)!important;color:#04101f!important;box-shadow:0 0 0 1px rgba(127,208,255,.6),0 12px 30px rgba(30,144,255,.45)!important}
+.lx .btn.primary.lx-go::after,.lx #otpGo::after,.lx #cFgGo::after,.lx #mFgGo::after{content:"";position:absolute;inset-inline-end:8px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;background:#071226 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 17 7 7M7 15V7h8'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.lx .btn.primary.lx-go:active{transform:scale(.985)}
+.lx-alt{display:block;margin:22px 0 0;color:#cfe0f7!important;text-decoration:none;font-size:1.02rem}.lx-alt b{color:#38c8ff}
+.lx-foot{margin:30px 0 0;color:#8ea4c4!important;font-size:.98rem}.lx-foot span{color:#7fd0ff}
+.lx .card:not(.gold){background:rgba(10,22,44,.7)!important;border:1px solid rgba(70,160,255,.25)!important;border-radius:22px!important;margin-top:18px}
+.lx .err{text-align:center}
+.lx .card::before,.lx .card::after{display:none!important}
+</style>
+<script id="lxJs">document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.lx-eye');if(!b)return;var i=b.parentNode.querySelector('input');if(!i)return;var show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'הסתרת הקוד':'הצגת הקוד');i.focus();});</script>
+<style id="fxApp">
 /* עיצוב עתידני לאפליקציה: כחול לילה, ניאון כחול, זכוכית */
 :root{--bg:#050b18;--panel:rgba(13,28,54,.78);--panel2:#0c1a33;--line:rgba(70,160,255,.22);--gold:#2a9dff;--text:#eaf3ff;--muted:#a9bcd8;--fxc:#38c8ff;--fxg:0 0 0 1px rgba(56,200,255,.35),0 0 22px rgba(30,144,255,.45)}
 .hx,.cx{--y:#38b6ff;--y2:rgba(56,182,255,.16);--mut:#9fb3d1;--ln:rgba(70,160,255,.2)}
