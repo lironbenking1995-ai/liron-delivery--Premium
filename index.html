@@ -585,13 +585,14 @@ run();})();</script><!--LIGHTSKIP--><a id="wcRib" class="wcrib" href="#welcomeCo
 #lsplash .ls-logo img{width:100%;height:100%;object-fit:cover;display:block}
 #lsplash .ls-bar{width:min(240px,52vw);height:4px;margin-top:46px;border-radius:9px;background:#0000001f;overflow:hidden}
 #lsplash .ls-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#e3a700,#fff1a8,#ffd12c);box-shadow:0 0 12px #ffd12cbf;animation:lsBar 1.9s cubic-bezier(.4,0,.2,1) .2s forwards}
-@keyframes lsIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes lsBar{to{width:100%}}@keyframes lsGlow{from{opacity:.75;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
+#lsplash .ls-en{margin:30px 0 0;text-align:center;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;line-height:1.15}#lsplash .ls-en>span{display:block}#lsEn1{font-size:clamp(1.7rem,7vw,2.8rem);font-weight:800;letter-spacing:.08em;color:#0a0a0a}#lsEn2{margin-top:8px;font-size:clamp(.85rem,3.4vw,1.15rem);font-weight:700;letter-spacing:.22em;color:#9a7400}#lsplash .ls-bar{margin-top:30px!important} @keyframes lsIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes lsBar{to{width:100%}}@keyframes lsGlow{from{opacity:.75;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){#lsplash *,#lsplash::before{animation:none!important}#lsplash .ls-bar i{width:100%}}
-</style><div class="ls-in"><div class="ls-logo"><img src="/liron-logo.webp" alt=""></div><div class="ls-bar"><i></i></div></div></div>
-<script>(function(){var w=document.getElementById("lsplash");if(!w)return;var seen=false;try{seen=sessionStorage.getItem("lironSplash")==="1"}catch(e){}
+</style><div class="ls-in"><div class="ls-logo"><img src="/liron-logo.webp" alt=""></div><p class="ls-en" dir="ltr" lang="en"><span id="lsEn1">LIRON DELIVERY</span><span id="lsEn2">FROM TODAY TO TOMORROW</span></p><div class="ls-bar"><i></i></div></div></div>
+<script src="/assets/glyph-static.js"></script><script>(function(){var w=document.getElementById("lsplash");if(!w)return;var seen=false;try{seen=sessionStorage.getItem("lironSplash")==="1"}catch(e){}
 if(seen||/[?&](paid|pay)=|#(order|vip)/.test(location.href)){w.remove();return;}try{sessionStorage.setItem("lironSplash","1")}catch(e){}
+try{if(window.UnblandGlyphStatic){UnblandGlyphStatic.create("#lsEn1",{trigger:"load",duration:1000,settle:380,accent:"#e3a700",credit:false});var g2=UnblandGlyphStatic.create("#lsEn2",{trigger:"manual",duration:1100,settle:360,accent:"#e3a700",credit:false});setTimeout(function(){g2.play()},420)}}catch(e){}
 var done=false;function close(){if(done)return;done=true;w.classList.add("out");setTimeout(function(){w.remove()},650);}
-setTimeout(close,matchMedia("(prefers-reduced-motion: reduce)").matches?600:2300);w.addEventListener("click",close);})();</script><div id="welcome" role="dialog" aria-modal="true" aria-label="ברוך הבא ללירון משלוחים" style="display:none">
+setTimeout(close,matchMedia("(prefers-reduced-motion: reduce)").matches?900:2900);w.addEventListener("click",close);})();</script><div id="welcome" role="dialog" aria-modal="true" aria-label="ברוך הבא ללירון משלוחים" style="display:none">
 <style>
 #welcome{position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at 50% 38%,#f9f6ec 0%,#f4f4f7 62%);color:#000000;font-family:Heebo,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;direction:rtl;transition:opacity .45s ease}
 #welcome.out{opacity:0;pointer-events:none}
