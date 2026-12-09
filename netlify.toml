@@ -23,6 +23,12 @@
   force = true
 
 [[redirects]]
+  from = "/hyp.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/verify.js"
   to = "/404.html"
   status = 404

@@ -1092,7 +1092,7 @@ window.addEventListener('hashchange',route);
 var BIZ_WA='972525068475';var BIT='https://www.bitpay.co.il/app/me/2ED1CA70-A6BD-C40F-8D68-84DD3604E9C2D6CD';
 var HYP='https://pay.hyp.co.il/p3/?Masof=5604214327&action=QrSimple&signature=2f0dc3f6e4ca8735f6ab620e329f5182cb31a2b1fd82558f28c97cab2820a5a3';
 /* תשלום בדף המאובטח של HYP: מעתיקים את הסכום ופותחים את דף התשלום */
-function hypPay(amount,id){var s=(Math.round(amount*100)/100).toFixed(amount%1?2:0);try{navigator.clipboard.writeText(s)}catch(e){}toast('הסכום '+s+'₪ הועתק. מדביקים אותו בדף התשלום'+(id?' · הזמנה '+id:''));setTimeout(function(){location.href=HYP},900);}
+function hypPay(amount,id){var s=(Math.round(amount*100)/100).toFixed(amount%1?2:0);var fb=function(){try{navigator.clipboard.writeText(s)}catch(e){}toast('הסכום '+s+'₪ הועתק. מדביקים אותו בדף התשלום'+(id?' · הזמנה '+id:''));setTimeout(function(){location.href=HYP},900)};if(!id)return fb();fetch('/.netlify/functions/hyp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orderId:id})}).then(function(r){return r.json()}).then(function(d){if(d&&d.url){toast('פותחים דף תשלום מאובטח · '+s+'₪');location.href=d.url}else if(d&&d.error){toast(d.error)}else fb()}).catch(fb);}
 // ניקוי חד-פעמי: במכשיר של המנהל, כרטיס לקוח שנשמר מפתיחת קישור של לקוח אחר נמחק (לא כרטיס של המנהל עצמו)
 (function(){try{if(!LS.get('peekFix1',false)&&LS.get('dtok',null)&&LS.get('myCard',null)){LS.del('myCard');}LS.set('peekFix1',true);}catch(e){}})();
 function cardPeek(){try{var c=JSON.parse(sessionStorage.getItem('cardPeek')||'null');return c&&/^C\d{3,7}$/.test(c.id)&&c.token?c:null}catch(e){return null}}
