@@ -559,13 +559,53 @@ addEventListener('resize',function(){go(cur)});go(0);})();</script>
  </div>
 </div></section>
 
+<section class="pt" id="start" aria-labelledby="ptT">
+ <div class="pt-in">
+  <span class="pt-k">Start Here</span>
+  <h2 id="ptT">הלקוחות כבר מחפשים.<br>שיגיעו אליכם.</h2>
+  <div class="pt-bar"><span class="pt-lbl" dir="ltr">↗ PICK A PATH</span><span class="pt-n" id="ptN" dir="ltr">01 / 04</span></div>
+  <p class="pt-hi">שלום, נעים שבאת.</p>
+  <p class="pt-q">מה הכי מתאים לך עכשיו?</p>
+  <ul class="pt-list">
+   <li><a href="#contact" data-topic="אתר חדש"><span class="pt-i">01</span><span class="pt-t">אין לי אתר ואני רוצה להתחיל</span><span class="pt-a" aria-hidden="true">↗</span></a></li>
+   <li><a href="#contact" data-topic="שדרוג אתר קיים"><span class="pt-i">02</span><span class="pt-t">יש לי אתר, והוא כבר לא עושה את העבודה</span><span class="pt-a" aria-hidden="true">↗</span></a></li>
+   <li><a href="#contact" data-topic="יותר פניות מהאתר"><span class="pt-i">03</span><span class="pt-t">אני רוצה שהאתר יביא יותר פניות</span><span class="pt-a" aria-hidden="true">↗</span></a></li>
+   <li><a href="#contact" data-topic="מערכת או אפליקציה"><span class="pt-i">04</span><span class="pt-t">יש לי רעיון למערכת או לאפליקציה</span><span class="pt-a" aria-hidden="true">↗</span></a></li>
+  </ul>
+  <div class="pt-foot"><span dir="ltr">EVERY GREAT SITE STARTS WITH A CONVERSATION.</span><span>בוחרים אפשרות ומתחילים</span></div>
+ </div>
+<style>
+.pt{position:relative;background:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 35%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 70%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 30% 80%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 55% 12%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 92% 18%,#fff6 50%,transparent 51%),radial-gradient(60% 50% at 85% 60%,rgba(98,220,220,.07),transparent 70%),#0b0d12;color:#eef6f6;padding:80px 20px 70px;overflow:hidden}
+.pt-in{max-width:1100px;margin:0 auto}
+.pt-k{display:block;text-align:center;font:500 clamp(1.05rem,2.2vw,1.4rem)/1 var(--mono);color:#62dcdc;letter-spacing:.05em;margin-bottom:26px}
+.pt h2{margin:0 0 46px;text-align:center;font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;font-weight:900;color:#fff}
+.pt-bar{display:flex;justify-content:space-between;align-items:center;flex-direction:row-reverse;border-top:1px solid rgba(255,255,255,.14);padding:22px 0;font:600 .95rem/1 var(--mono);letter-spacing:.12em;color:#aab4bb}
+.pt-hi{margin:18px 0 6px;font-size:clamp(1.3rem,3vw,1.8rem);color:#fff}
+.pt-q{margin:0 0 40px;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;color:#62dcdc}
+.pt-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.pt-list li{border-bottom:1px solid rgba(255,255,255,.14)}
+.pt-list a{display:grid;grid-template-columns:64px 1fr 48px;align-items:center;gap:12px;padding:30px 10px;color:#fff;text-decoration:none;transition:background .25s,padding .25s}
+.pt-i{font:500 1.1rem/1 var(--mono);color:#aab4bb}.pt-t{font-size:clamp(1.15rem,2.8vw,1.6rem)}
+.pt-a{justify-self:end;font-size:1.9rem;font-weight:900;color:#62dcdc;transition:transform .25s}
+.pt-list a:hover,.pt-list a:focus-visible{background:rgba(98,220,220,.07);padding-inline-start:22px;outline:0}
+.pt-list a:hover .pt-a,.pt-list a:focus-visible .pt-a{transform:translate(-4px,-4px) scale(1.15)}
+.pt-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:26px;font:600 .9rem/1.3 var(--mono);letter-spacing:.1em;color:#aab4bb}
+.ct-topic{display:inline-block;margin:-26px 0 30px;padding:7px 14px;border-radius:99px;background:rgba(98,220,220,.14);border:1px solid rgba(98,220,220,.45);color:#bff3f3;font-weight:700}
+@media(max-width:700px){.pt-list a{grid-template-columns:44px 1fr 34px;padding:24px 4px}.pt-foot{font-size:.75rem}}
+</style>
+<script>(function(){var d=document,n=d.getElementById('ptN');if(!n)return;
+[].forEach.call(d.querySelectorAll('.pt-list a'),function(a,i){
+ function on(){n.textContent=('0'+(i+1))+' / 04'}a.addEventListener('mouseenter',on);a.addEventListener('focus',on);
+ a.addEventListener('click',function(){var t=a.getAttribute('data-topic');window.__ctTopic=t;var c=d.getElementById('ctTopic');if(c){c.textContent='נושא: '+t;c.hidden=false}
+  setTimeout(function(){var f=d.getElementById('ctN');if(f)try{f.focus({preventScroll:true})}catch(e){}},700)})});})();</script>
+</section>
 <section class="ct" id="contact" aria-labelledby="ctT"><div class="ct-in">
  <div class="ct-h">
   <span class="ct-k">Contact · Liron Studio</span>
   <h2 id="ctT">בואו נבנה<br><span>אתר שעובד</span><br>בשבילכם</h2>
  </div>
  <form class="ct-f" id="ctF" novalidate>
-  <p class="ct-lead">האתר החדש שלכם במרחק הודעה אחת. השאירו פרטים ונחזור אליכם היום.</p>
+  <p class="ct-lead">האתר החדש שלכם במרחק הודעה אחת. השאירו פרטים ונחזור אליכם היום.</p><span class="ct-topic" id="ctTopic" hidden></span>
   <div class="ct-row">
    <label><span>שם</span><input id="ctN" autocomplete="name" maxlength="60" required></label>
    <label><span>טלפון</span><input id="ctP" type="tel" autocomplete="tel" inputmode="tel" maxlength="14" required></label>
@@ -612,7 +652,7 @@ if(v('ctN').length<2){say('נא לכתוב שם');return}
 if(!/^(0|972)5\d{8}$/.test(ph)){say('נא לכתוב מספר נייד תקין');return}
 if(!d.getElementById('ctOk').checked){say('צריך לאשר את השימוש בפרטים כדי שנחזור אליכם');return}
 b.disabled=true;b.textContent='שולחים…';
-fetch('/.netlify/functions/app-api?a=lead-add',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:v('ctN'),phone:v('ctP'),topic:'בניית אתר',msg:v('ctE')?'מייל: '+v('ctE'):'',src:'sites-contact',website:v('ctW')})})
+fetch('/.netlify/functions/app-api?a=lead-add',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:v('ctN'),phone:v('ctP'),topic:'בניית אתר'+(window.__ctTopic?' · '+window.__ctTopic:''),msg:v('ctE')?'מייל: '+v('ctE'):'',src:'sites-contact',website:v('ctW')})})
 .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j})})
 .then(function(){f.reset();say('תודה! קיבלנו את הפרטים ונחזור אליכם היום.',true);b.textContent='נשלח ✓'})
 .catch(function(x){say((x&&x.message)||'לא הצלחנו לשלוח. אפשר לכתוב לנו בוואטסאפ 052-5068475');b.disabled=false;b.textContent='שליחה'})});})();</script>
