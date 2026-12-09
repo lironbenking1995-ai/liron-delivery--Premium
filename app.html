@@ -469,7 +469,7 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
       <div class="lx-fw"><label class="lx-l" for="jStreet">רחוב ומספר <span class="opt">(לא חובה)</span></label><div class="lx-in"><svg class="lx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg><input id="jStreet" maxlength="80" autocomplete="street-address" placeholder="לדוגמה: הרצל 12"></div></div>
       <div class="lx-fw"><label class="lx-l" for="jEmail">אימייל <span class="opt">(לא חובה)</span></label><div class="lx-in"><svg class="lx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><input id="jEmail" type="email" maxlength="120" autocomplete="email" dir="ltr" placeholder="name@example.com"></div></div>
       <label class="lx-l" for="jNotes">משהו שכדאי שנדע? <span class="opt">(לא חובה)</span></label><textarea id="jNotes" class="lx-ta" maxlength="300" placeholder="לדוגמה: משלוחים קבועים פעמיים בשבוע"></textarea>
-      <label class="chk lx-chk"><input type="checkbox" id="jOk"><span>אני מאשר/ת שהפרטים יישמרו אצל לירון משלוחים לצורך מתן השירות ויצירת קשר.</span></label>
+      <div data-pv="account" data-pv-fields="#jName,#jPhone,#jEmail" data-pv-submit="#jGo"></div><label class="chk lx-chk"><input type="checkbox" id="jOk"><span>אני מאשר/ת שהפרטים יישמרו אצל לירון משלוחים לצורך מתן השירות ויצירת קשר.</span></label>
       <p class="err" id="jErr" role="alert"></p>
       <button type="button" class="btn primary block lx-go" id="jGo">פתיחת כרטיס לקוח</button>
     </div>
@@ -790,7 +790,13 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
     <details class="card biz" id="ldCard"><summary><h2>📨 לידים</h2><span class="badge" id="ldN"></span></summary>
       <p class="muted small">פניות מהטופס "נחזור אליכם" באתר. כל ליד חדש נשלח גם לוואטסאפ.</p>
       <div class="seg" id="ldSeg"><button type="button" class="on" data-lf="new">חדשים</button><button type="button" data-lf="contacted">בטיפול</button><button type="button" data-lf="done">נסגרו</button></div>
-      <div id="ldList"></div></details>
+      <div id="ldList"></div></details><details class="card biz" id="mkCard"><summary><h2>📣 דיוור וביטולים</h2><span class="badge" id="mkN"></span></summary>
+<p class="muted small">רק מי שסימן הסכמה לדיוור מופיע כאן. מי שביקש הסרה יוצא מהרשימה מיד ולא מופיע. כל הודעה נבנית אוטומטית לפי החוק: המילה "פרסומת" בהתחלה, פרטי העסק וקישור הסרה אישי.</p>
+<div class="field"><label for="mkSubj">נושא (למייל)</label><input id="mkSubj" maxlength="80" placeholder="לדוגמה: 10% הנחה על משלוחים השבוע"></div>
+<div class="field"><label for="mkMsg">תוכן ההודעה</label><textarea id="mkMsg" maxlength="700" rows="4" placeholder="מה המבצע או העדכון?"></textarea></div>
+<p class="muted small">תצוגה מקדימה:</p><pre id="mkPrev" style="white-space:pre-wrap;background:rgba(127,127,127,.1);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;margin:0 0 10px"></pre>
+<div class="seg" id="mkSeg"><button type="button" class="on" data-mf="active">ברשימה</button><button type="button" data-mf="removed">הוסרו</button><button type="button" data-mf="cancels">בקשות ביטול</button></div>
+<div id="mkList"></div></details>
     <details class="card biz" id="cpCard"><summary><h2>🎟 קופונים ומבצעים</h2><span class="badge" id="cpN"></span></summary>
       <p class="muted small">קוד שהלקוח מקליד בהזמנת משלוח או בחנות. ההנחה מחושבת בשרת ומחויבת בדיוק.</p>
       <div class="bgrid"><label>קוד<input id="cpCode" maxlength="24" dir="ltr" placeholder="WELCOME10" autocapitalize="characters"></label>
@@ -1957,5 +1963,31 @@ function start(){all(document.body);new MutationObserver(function(ms){ms.forEach
  addEventListener('hashchange',function(){setTimeout(function(){all(document.body)},120)});}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
 var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content','#050b18');})();</script>
+<script>(function(){
+var BIZL='לירון משלוחים מהיום למחר · ח.פ 206085441 · אשקלון · 052-5068475',U='https://www.liron-delivery.com/unsubscribe.html?c=';
+var D={active:[],removed:[],cancels:[]},F='active',loaded=0;
+function devApi(q,b){var t='';try{t=JSON.parse(localStorage.getItem('dtok')||'""')}catch(e){}return fetch('/.netlify/functions/app-api?'+q,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-admin-token':t},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
+function $i(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function body(c){var m=($i('mkMsg').value||'').trim();return 'פרסומת: '+(m||'…')+'\n\n'+BIZL+'\nלהסרה מרשימת הדיוור: '+U+encodeURIComponent(c||'')+' (או השיבו "הסר")'}
+function subj(){var x=($i('mkSubj').value||'').trim();return 'פרסומת - '+(x||'עדכון מלירון משלוחים')}
+function prev(){$i('mkPrev').textContent=($i('mkSubj').value.trim()?'נושא: '+subj()+'\n':'')+body('05XXXXXXXX')}
+function d8(t){return t?new Date(t).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'}):''}
+function render(){var L=$i('mkList'),h='';$i('mkN').textContent=D.active.length?D.active.length+' ברשימה':'';
+ if(F==='cancels'){if(!D.cancels.length)h='<p class="muted small">אין בקשות ביטול.</p>';D.cancels.forEach(function(c){h+='<div class="bi" data-id="'+esc(c.id)+'" style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2)"><b>'+esc(c.id)+' · '+esc(c.what)+'</b><br><span class="muted small">'+esc(c.name)+' · '+esc(c.phone||c.email)+(c.ref?' · '+esc(c.ref):'')+' · '+d8(c.at)+'</span>'+(c.note?'<br>'+esc(c.note):'')+'<br>'+(c.st==='done'?'<span class="muted small">✓ טופל '+d8(c.doneAt)+'</span>':'<span class="muted small" style="color:#b00020">יש לאשר בכתב תוך 3 ימי עסקים</span> <button type="button" class="btn ghost" data-cx="'+esc(c.id)+'">סמן שטופל ונשלח אישור</button>')+(c.phone?' <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/972'+esc(c.phone.slice(1))+'?text='+encodeURIComponent('שלום '+c.name+', בקשת הביטול שלך ('+c.id+': '+c.what+') התקבלה ובוצעה. לא יהיו חיובים נוספים. '+BIZL)+'">אישור בוואטסאפ</a>':'')+'</div>'});L.innerHTML=h;return}
+ var A=F==='removed'?D.removed:D.active;if(!A.length)h='<p class="muted small">'+(F==='removed'?'אין הסרות.':'עוד אין נרשמים לדיוור.')+'</p>';
+ A.forEach(function(r){var c=r.phone||r.email;h+='<div style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2)"><b>'+esc(r.name||'ללא שם')+'</b> · '+esc(c)+'<br><span class="muted small">'+(F==='removed'?'הוסר '+d8(r.out):'הסכים '+d8(r.at)+' · '+esc(r.src||''))+'</span>'+(F==='active'?'<br>'+(r.phone?'<a class="btn ghost" data-send target="_blank" rel="noopener" data-c="'+esc(r.phone)+'" href="#">וואטסאפ</a> ':'')+(r.email?'<a class="btn ghost" data-mail data-c="'+esc(r.email)+'" href="#">מייל</a>':''):'')+'</div>'});L.innerHTML=h}
+function load(){Promise.all([devApi('a=admin-mkt'),devApi('a=admin-cancels')]).then(function(r){D.active=r[0].active||[];D.removed=r[0].removed||[];D.cancels=r[1].cancels||[];render()}).catch(function(e){$i('mkList').textContent=e.message||'שגיאה'})}
+document.addEventListener('DOMContentLoaded',function(){var c=$i('mkCard');if(!c)return;
+ c.addEventListener('toggle',function(){if(c.open)load()});['mkMsg','mkSubj'].forEach(function(i){$i(i).addEventListener('input',prev)});prev();
+ $i('mkSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;F=b.getAttribute('data-mf');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()});
+ $i('mkList').addEventListener('click',function(e){var a=e.target.closest('[data-send],[data-mail],[data-cx]');if(!a)return;
+  if(a.hasAttribute('data-cx')){e.preventDefault();devApi('a=admin-cancel-set',{id:a.getAttribute('data-cx'),st:'done'}).then(load);return}
+  if(!$i('mkMsg').value.trim()){e.preventDefault();alert('קודם כותבים את תוכן ההודעה');return}
+  var cc=a.getAttribute('data-c');
+  if(a.hasAttribute('data-send'))a.href='https://wa.me/972'+cc.replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent(body(cc));
+  else{e.preventDefault();location.href='mailto:'+cc+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body(cc))}});
+});})();</script>
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>

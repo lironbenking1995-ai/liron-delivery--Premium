@@ -687,6 +687,52 @@ export default async (req, context) => {
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { error: 'בקשה לא תקינה' });
   }
 
+
+  // ---------- דיוור שיווקי: הסכמה מפורשת, הסרה מיידית, ביטול מנוי (חוק התקשורת 30א, חוק הגנת הצרכן 13ד) ----------
+  const mktKey = (ph, em) => ph ? 'p:' + ph : (em ? 'e:' + em : null);
+  const emailOf = v => { const e = str(v, 120).toLowerCase(); return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e) ? e : ''; };
+  if (a === 'mkt-optin' && req.method === 'POST') {
+    if (str(body.website, 50)) return json(200, { ok: true });
+    const rk = await ipKey('mk:', ip); const rr = await rlGet(s, rk, 864e5);
+    if (rr.n >= 20) return json(429, { error: 'יותר מדי בקשות' });
+    const phone = ilPhone(str(body.phone, 20)), email = emailOf(body.email), k = mktKey(phone, email);
+    if (!k) return json(400, { error: 'חסר טלפון או מייל' });
+    rr.n++; await s.setJSON(rk, rr);
+    const ch = Array.isArray(body.ch) ? body.ch.filter(c => ['wa', 'sms', 'email'].includes(c)).slice(0, 3) : ['wa', 'sms', 'email'];
+    const reg = (await s.get('mkt', { type: 'json' })) || {};
+    reg[k] = { k, name: str(body.name, 60), phone: phone || '', email, ch, src: str(body.src, 40), text: str(body.text, 300), at: Date.now(), ip: (await sha('ip:' + ip)).slice(0, 16), out: null };
+    await s.setJSON('mkt', reg);
+    return json(200, { ok: true });
+  }
+  if (a === 'unsub' && req.method === 'POST') {
+    const rk = await ipKey('us:', ip); const rr = await rlGet(s, rk, 3600e3);
+    if (rr.n >= 30) return json(429, { error: 'יותר מדי בקשות. נסו שוב בעוד שעה.' });
+    rr.n++; await s.setJSON(rk, rr);
+    const raw = str(body.contact, 120), phone = ilPhone(raw), email = emailOf(raw);
+    if (!phone && !email) return json(400, { error: 'נא לכתוב מספר נייד או כתובת מייל' });
+    const reg = (await s.get('mkt', { type: 'json' })) || {}, now = Date.now(), keys = [mktKey(phone, ''), mktKey('', email)].filter(Boolean);
+    let hit = false;
+    for (const r of Object.values(reg)) if ((phone && r.phone === phone) || (email && r.email === email)) { r.out = now; hit = true; }
+    for (const kk of keys) if (!reg[kk]) reg[kk] = { k: kk, name: '', phone: phone && kk.startsWith('p:') ? phone : '', email: email && kk.startsWith('e:') ? email : '', ch: [], src: 'unsub', at: 0, out: now };
+    await s.setJSON('mkt', reg);
+    await waBg(['🚫 בקשת הסרה מדיוור', (phone || email), 'הוסר מהרשימה אוטומטית. אין לשלוח לו יותר הודעות שיווקיות.'].join('\n'), s);
+    return json(200, { ok: true, removed: true, known: hit });
+  }
+  if (a === 'cancel-req' && req.method === 'POST') {
+    if (str(body.website, 50)) return json(200, { ok: true });
+    const rk = await ipKey('cx:', ip); const rr = await rlGet(s, rk, 864e5);
+    if (rr.n >= 5) return json(429, { error: 'כבר קיבלנו כמה בקשות מהמכשיר הזה. נחזור אליכם בהקדם.' });
+    const name = str(body.name, 60), phone = ilPhone(str(body.phone, 20)), email = emailOf(body.email), what = str(body.what, 60), ref = str(body.ref, 60), note = str(body.note, 600);
+    if (name.length < 2) return json(400, { error: 'נא לכתוב שם' });
+    if (!phone && !email) return json(400, { error: 'נא לכתוב נייד או מייל לאישור' });
+    if (!what) return json(400, { error: 'נא לבחור מה מבטלים' });
+    rr.n++; await s.setJSON(rk, rr);
+    const id = 'X' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase();
+    const list = (await s.get('cancels', { type: 'json' })) || [];
+    list.unshift({ id, name, phone: phone || '', email, what, ref, note, at: Date.now(), st: 'new' }); await s.setJSON('cancels', list.slice(0, 1000));
+    await waBg(['❌ בקשת ביטול מהאתר · ' + id, '👤 ' + name + ' · ' + (phone || email), '🏷 ' + what + (ref ? ' · ' + ref : ''), note ? '💬 ' + note : null, 'לפי החוק: ביטול עסקה מתמשכת נכנס לתוקף תוך 3 ימי עסקים. לשלוח אישור ביטול בכתב.'].filter(Boolean).join('\n'), s);
+    return json(200, { ok: true, id, at: Date.now() });
+  }
   // ---------- ביקורות לקוחות: נשלחות לאישור המנהל ורק ביקורות מאושרות מוצגות ----------
   if (a === 'reviews') {
     const list = (await s.get('reviews', { type: 'json' })) || [];
@@ -1134,6 +1180,16 @@ export default async (req, context) => {
     // ניהול קודי מנהל: רק למפתח
     if (a.startsWith('admin-manager') && role.role !== 'dev') return json(403, { error: 'רק המפתח יכול לנהל קודי מנהל' });
     // ---------- לידים ----------
+    if (a === 'admin-mkt') {
+      const reg = (await s.get('mkt', { type: 'json' })) || {}, all = Object.values(reg).sort((x, y) => (y.out || y.at) - (x.out || x.at));
+      return json(200, { active: all.filter(r => !r.out && r.at), removed: all.filter(r => r.out) });
+    }
+    if (a === 'admin-cancels') return json(200, { cancels: ((await s.get('cancels', { type: 'json' })) || []).slice(0, 500) });
+    if (a === 'admin-cancel-set' && req.method === 'POST') {
+      const list = (await s.get('cancels', { type: 'json' })) || [], it = list.find(x => x.id === str(body.id, 30));
+      if (!it) return json(404, { error: 'לא נמצא' }); it.st = body.st === 'done' ? 'done' : 'new'; it.doneAt = it.st === 'done' ? Date.now() : null;
+      await s.setJSON('cancels', list); return json(200, { ok: true });
+    }
     if (a === 'admin-leads') return json(200, { leads: ((await s.get('leads', { type: 'json' })) || []).slice(0, 500) });
     if (a === 'admin-lead-set' && req.method === 'POST') {
       const list = (await s.get('leads', { type: 'json' })) || []; const i = list.findIndex(x => x.id === String(body.id));
