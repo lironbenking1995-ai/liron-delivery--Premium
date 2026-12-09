@@ -560,6 +560,17 @@ addEventListener('resize',function(){go(cur)});go(0);})();</script>
 </div></section>
 
 <section class="pt" id="start" aria-labelledby="ptT">
+ <div class="pt-moon" aria-hidden="true"><svg viewBox="0 0 400 400"><defs>
+<radialGradient id="mnB" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#f4f7f6"/><stop offset=".55" stop-color="#c9d1d3"/><stop offset="1" stop-color="#7d888d"/></radialGradient>
+<radialGradient id="mnS" cx="78%" cy="70%" r="75%"><stop offset=".35" stop-color="#0b0d12" stop-opacity="0"/><stop offset="1" stop-color="#0b0d12" stop-opacity=".88"/></radialGradient>
+<radialGradient id="mnC"><stop offset="0" stop-color="#8f9a9f" stop-opacity=".75"/><stop offset=".8" stop-color="#a9b3b6" stop-opacity=".35"/><stop offset="1" stop-color="#e9eeee" stop-opacity=".25"/></radialGradient>
+<filter id="mnN"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .5  0 0 0 0 .52  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<clipPath id="mnK"><circle cx="200" cy="200" r="180"/></clipPath></defs>
+<circle cx="200" cy="200" r="180" fill="url(#mnB)"/>
+<g clip-path="url(#mnK)"><rect width="400" height="400" fill="#fff" filter="url(#mnN)" opacity=".55"/>
+<path d="M95 150c40-30 90-20 110 10s-10 70-60 70-80-50-50-80z" fill="#7f8a8f" opacity=".35"/><path d="M230 250c30-20 80-10 90 25s-30 55-70 45-45-50-20-70z" fill="#7f8a8f" opacity=".3"/>
+<circle cx="150" cy="120" r="20" fill="url(#mnC)"/><circle cx="260" cy="150" r="13" fill="url(#mnC)"/><circle cx="120" cy="250" r="26" fill="url(#mnC)"/><circle cx="230" cy="300" r="10" fill="url(#mnC)"/><circle cx="300" cy="230" r="17" fill="url(#mnC)"/><circle cx="185" cy="205" r="8" fill="url(#mnC)"/><circle cx="90" cy="190" r="9" fill="url(#mnC)"/><circle cx="210" cy="90" r="7" fill="url(#mnC)"/>
+<circle cx="200" cy="200" r="180" fill="url(#mnS)"/></g></svg></div>
  <div class="pt-in">
   <span class="pt-k">Start Here</span>
   <h2 id="ptT">הלקוחות כבר מחפשים.<br>שיגיעו אליכם.</h2>
@@ -577,6 +588,13 @@ addEventListener('resize',function(){go(cur)});go(0);})();</script>
 <style>
 .pt{position:relative;background:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 35%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 70%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 30% 80%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 55% 12%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 92% 18%,#fff6 50%,transparent 51%),radial-gradient(60% 50% at 85% 60%,rgba(98,220,220,.07),transparent 70%),#0b0d12;color:#eef6f6;padding:80px 20px 70px;overflow:hidden}
 .pt-in{max-width:1100px;margin:0 auto}
+.pt-moon{position:absolute;top:-30px;left:-210px;width:min(600px,95vw);aspect-ratio:1;pointer-events:none;opacity:.62;filter:drop-shadow(0 0 60px rgba(210,235,240,.25)) drop-shadow(0 0 140px rgba(98,220,220,.12));animation:mnFloat 14s ease-in-out infinite alternate}
+.pt-moon svg{width:100%;height:100%;animation:mnTurn 120s linear infinite}
+@keyframes mnFloat{to{transform:translate(18px,26px)}}@keyframes mnTurn{to{transform:rotate(360deg)}}
+.pt-in{position:relative;z-index:1}
+@media(max-width:700px){.pt-moon{top:10px;left:-150px;width:360px;opacity:.55}}
+@media(prefers-reduced-motion:reduce){.pt-moon,.pt-moon svg{animation:none}}
+
 .pt-k{display:block;text-align:center;font:500 clamp(1.05rem,2.2vw,1.4rem)/1 var(--mono);color:#62dcdc;letter-spacing:.05em;margin-bottom:26px}
 .pt h2{margin:0 0 46px;text-align:center;font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;font-weight:900;color:#fff}
 .pt-bar{display:flex;justify-content:space-between;align-items:center;flex-direction:row-reverse;border-top:1px solid rgba(255,255,255,.14);padding:22px 0;font:600 .95rem/1 var(--mono);letter-spacing:.12em;color:#aab4bb}
