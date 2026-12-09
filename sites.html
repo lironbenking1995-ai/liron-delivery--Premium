@@ -460,6 +460,64 @@ section.hero.hx h1{font-size:clamp(3.4rem,9vw,7.2rem);line-height:.95;font-weigh
  </div>
 </div></section>
 
+<section class="ct" id="contact" aria-labelledby="ctT"><div class="ct-in">
+ <div class="ct-h">
+  <span class="ct-k">Contact · Liron Studio</span>
+  <h2 id="ctT">בואו נבנה<br><span>אתר שעובד</span><br>בשבילכם</h2>
+ </div>
+ <form class="ct-f" id="ctF" novalidate>
+  <p class="ct-lead">האתר החדש שלכם במרחק הודעה אחת. השאירו פרטים ונחזור אליכם היום.</p>
+  <div class="ct-row">
+   <label><span>שם</span><input id="ctN" autocomplete="name" maxlength="60" required></label>
+   <label><span>טלפון</span><input id="ctP" type="tel" autocomplete="tel" inputmode="tel" maxlength="14" required></label>
+   <label><span>מייל <small>(לא חובה)</small></span><input id="ctE" type="email" autocomplete="email" maxlength="120" dir="ltr"></label>
+  </div>
+  <input id="ctW" tabindex="-1" autocomplete="off" aria-hidden="true" class="ct-hp">
+  <div data-pv="lead" data-pv-fields="#ctN,#ctP,#ctE"></div>
+  <div class="ct-sub">
+   <label class="ct-ok"><input type="checkbox" id="ctOk"><span>אני מאשר/ת שהפרטים יישמרו ויישמשו כדי לחזור אליי, לפי <a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
+   <button type="submit" class="ct-go" id="ctGo">שליחה</button>
+  </div>
+  <p class="ct-msg" id="ctMsg" role="status" aria-live="polite"></p>
+  <nav class="ct-links" aria-label="דרכים נוספות ליצור קשר">
+   <a href="https://wa.me/972525068475?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%90%D7%AA%D7%A8" target="_blank" rel="noopener">WhatsApp</a>
+   <a href="tel:0525068475">Phone</a>
+   <a href="mailto:lironbenking1995@gmail.com?subject=%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%90%D7%AA%D7%A8">Email</a>
+  </nav>
+ </form>
+</div>
+<style>
+.ct{background:#0b0d12;color:#eef6f6;padding:90px 22px 80px;border-top:1px solid rgba(255,255,255,.06)}
+.ct-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}
+.ct-k{display:block;font:500 clamp(1.05rem,2vw,1.4rem)/1 var(--mono);color:#62dcdc;letter-spacing:.04em;margin-bottom:22px;direction:ltr;text-align:right}
+.ct h2{margin:0;font-size:clamp(3rem,7vw,5.6rem);line-height:1;font-weight:900;color:#fff;letter-spacing:-.02em}.ct h2 span{color:#62dcdc}
+.ct-lead{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:500;margin:0 0 40px;line-height:1.35}
+.ct-row{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-bottom:26px}
+.ct-row label{display:block}.ct-row span{display:block;color:#8b939c;font-size:1.05rem;margin-bottom:4px}.ct-row small{font-size:.75rem}
+.ct-row input{width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.55);color:#fff;font:inherit;font-size:1.1rem;padding:8px 2px;outline:0;border-radius:0}
+.ct-row input:focus{border-bottom-color:#62dcdc}
+.ct-hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip:rect(0 0 0 0);overflow:hidden}
+.ct-sub{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:18px 0 14px;padding-bottom:34px;border-bottom:1.5px solid rgba(255,255,255,.5)}
+.ct-ok{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem;line-height:1.5;cursor:pointer}.ct-ok input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:#62dcdc}.ct-ok a{color:#62dcdc}
+.ct-go{flex:none;padding:12px 30px;border-radius:99px;background:#34363c;color:#fff;border:1.5px solid rgba(255,255,255,.7);font-family:inherit;font-weight:700;font-size:1.3rem;line-height:1;cursor:pointer;transition:.2s}.ct-go:hover{background:#62dcdc;color:#0b0d12;border-color:#62dcdc}.ct-go:disabled{opacity:.6}
+.ct-msg{min-height:1.4em;margin:0 0 20px;font-weight:700}.ct-msg.bad{color:#ff8a8a}.ct-msg.ok{color:#62dcdc}
+.ct-links{display:flex;flex-wrap:wrap;gap:12px 46px;direction:ltr;justify-content:flex-end}
+.ct-links a{color:#fff;text-decoration:none;font:400 1.35rem/1.2 var(--mono);position:relative;padding-left:22px}.ct-links a:before{content:"";position:absolute;left:0;top:50%;width:4px;height:4px;border-radius:50%;background:#62dcdc}.ct-links a:hover{color:#62dcdc}
+.ct .pv-box{color:#aeb6bf}
+@media(max-width:900px){.ct{padding:64px 20px 60px}.ct-in{grid-template-columns:1fr;gap:34px}.ct-row{grid-template-columns:1fr;gap:20px}.ct-sub{flex-direction:column;align-items:stretch}.ct-go{width:100%}.ct-links{justify-content:center;gap:10px 30px}}
+</style>
+<script>(function(){var d=document,f=d.getElementById('ctF');if(!f)return;var m=d.getElementById('ctMsg'),b=d.getElementById('ctGo');
+function say(t,ok){m.textContent=t;m.className='ct-msg '+(ok?'ok':'bad')}
+f.addEventListener('submit',function(e){e.preventDefault();var v=function(i){return d.getElementById(i).value.trim()},ph=v('ctP').replace(/\D/g,'');
+if(v('ctN').length<2){say('נא לכתוב שם');return}
+if(!/^(0|972)5\d{8}$/.test(ph)){say('נא לכתוב מספר נייד תקין');return}
+if(!d.getElementById('ctOk').checked){say('צריך לאשר את השימוש בפרטים כדי שנחזור אליכם');return}
+b.disabled=true;b.textContent='שולחים…';
+fetch('/.netlify/functions/app-api?a=lead-add',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:v('ctN'),phone:v('ctP'),topic:'בניית אתר',msg:v('ctE')?'מייל: '+v('ctE'):'',src:'sites-contact',website:v('ctW')})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j})})
+.then(function(){f.reset();say('תודה! קיבלנו את הפרטים ונחזור אליכם היום.',true);b.textContent='נשלח ✓'})
+.catch(function(x){say((x&&x.message)||'לא הצלחנו לשלוח. אפשר לכתוב לנו בוואטסאפ 052-5068475');b.disabled=false;b.textContent='שליחה'})});})();</script>
+</section>
 <section class="end"><div class="wrap">
  <div class="endc rv">
   <span class="sl">מוכנים?</span>
