@@ -112,7 +112,7 @@ function chatSystem() {
 - סוגי משלוח: מהיום למחר (איסוף היום, מסירה עד 24 שעות). מהיום להיום (מסירה תוך עד 3 שעות; בתוך אשקלון בלי תוספת, מחוץ לעיר תוספת 20 ₪ להזמנה). שליחות מיידית / מהרגע להרגע (בתוך אשקלון 70 ₪ לחבילה; מחוץ לעיר תוספת 70 ₪ להזמנה, 80 ₪ מעל 40 ק"מ ולרמלה-לוד).
 - מחירון לחבילה (כולל מע"מ): בתוך אשקלון 50 ₪ בהזמנה מראש (מהרגע להרגע 70 ₪), עד 20 ק"מ 100 ₪, 20–30 ק"מ 141.60 ₪, 30–50 ק"מ 177 ₪, רמלה-לוד 212.40 ₪ ועוד תוספת לפי כמות וגודל החבילות. חבילה גדולה: מחיר בתיאום. תמיד עדיף לחשב מחיר מדויק עם הכלי.
 - שירות חדש לעסקים: ליקוט הזמנות (מלקטים את ההזמנות מהחנות, מהמחסן או מספקים ומוציאים לשליח, בלי שירות אריזה). מחירון כולל מע"מ: 12 ₪ להזמנה עד 5 פריטים (10 ₪ כשגם המשלוח שלנו), פריט נוסף 1 ₪, איסוף מחנות או ספק נוסף 25 ₪ לנקודה. חבילה חודשית: 790 ₪ עד 100 הזמנות; כל הזמנה מעבר ל-100 עולה 8 ₪. המשלוח עצמו לפי המחירון הרגיל. פרטים ומחשבון: https://www.liron-delivery.com/#picking
-- תשלום: אשראי באתר (עד 24 תשלומים), bit או קישור תשלום. לא מקבלים מזומן. המחירים כוללים מע"מ.
+- תשלום: בדף התשלום המאובטח של HYP (אשראי, bit, Apple Pay, Google Pay), מזינים שם את הסכום של ההזמנה, bit או קישור תשלום. לא מקבלים מזומן. המחירים כוללים מע"מ.
 - הזמנה: בטופס https://www.liron-delivery.com/order.html. מעקב אחרי משלוח: באפליקציה https://www.liron-delivery.com/app.html עם הקישור שנשלח אחרי ההזמנה.
 - רשימת היישובים במחירון: ${Object.keys(CITIES).join(', ')}.
 
@@ -278,7 +278,7 @@ async function waSend(text, s) {
 }
 // שליחה ברקע עם מגבלת זמן, כדי שהלקוח לא יחכה
 const waBg = (text, s) => Promise.race([waSend(text, s).catch(e => { console.error('wa', e); return false; }), new Promise(r => setTimeout(() => r(false), 3500))]);
-const PAY_TXT = { card: 'אשראי', bit: 'bit', cash: 'מזומן', pending: 'לא נבחר' };
+const PAY_TXT = { card: 'אשראי', bit: 'bit', link: 'קישור HYP (לבדוק בחשבון HYP שהתקבל)', cash: 'מזומן', pending: 'לא נבחר' };
 function waOrderText(o, title, site) {
   const p = o.price || {}, adr = x => [x.street, x.city].filter(Boolean).join(', ') + (x.floor ? ' · קומה ' + x.floor : '') + (x.apt ? ' · דירה ' + x.apt : '');
   const money = p.total != null ? (p.total % 1 ? p.total.toFixed(2) : p.total) + '₪ כולל מע"מ' + (p.net != null ? ' (' + p.net + '₪ + מע"מ ' + (p.vat ?? '') + '₪)' : '') : 'בתיאום';
@@ -799,7 +799,7 @@ export default async (req, context) => {
       schedule: { date: '', window: '' }, notes: str(body.notes, 300),
       price: { total, net, vat: r2s(total - net), vatRate: VAT_RATE, extra: 0, agreed: false, server: true, shop: true, text: moneyTxt(total) + ' כולל מע"מ · חנות' + (cp ? ' · קופון ' + cp.code : ''), coupon: cp ? { code: cp.code, off: cp.off, label: cp.label } : null },
       shop: { items: lines, sub, fee, off: cp ? cp.off : 0, delivery: del },
-      pay: { method: ['card', 'bit'].includes(body.payMethod) ? body.payMethod : 'pending', paid: false }, assignedTo: null, courierName: null, courierPhone: null, src: 'shop'
+      pay: { method: ['card', 'bit', 'link'].includes(body.payMethod) ? body.payMethod : 'pending', paid: false }, assignedTo: null, courierName: null, courierPhone: null, src: 'shop'
     };
     const autoC = del ? await autoAssign(s, order) : null;
     await s.setJSON('o:' + order.id, order);
@@ -892,7 +892,7 @@ export default async (req, context) => {
       pkg: { size, qty: Math.min(150, Math.max(1, parseInt(qty, 10) || 1)), mix, care: str(o.care, 20), kind: str(o.kind, 30) },
       extra, extraTxt: EXTRA_TXT[extra] || '', price: priceRec,
       schedule: { date: str(o.date, 12), window: str(o.window, 20) }, notes: str(o.details, 400),
-      pay: { method: ['card', 'bit'].includes(o.payMethod) ? o.payMethod : 'pending', paid: false, deal: null },
+      pay: { method: ['card', 'bit', 'link'].includes(o.payMethod) ? o.payMethod : 'pending', paid: false, deal: null },
       assignedTo: null, courierName: null, courierPhone: null
     };
     if (o.kind === 'VIP') {
@@ -1415,8 +1415,8 @@ export default async (req, context) => {
       const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('אין תשובה תוך ' + ms / 1000 + ' שניות')), ms))]);
       const checks = [];
       checks.push({ key: 'env', label: 'הגדרות בשרת', ...(() => {
-        const miss = ['CARDCOM_TERMINAL', 'CARDCOM_API_NAME', 'COURIER_PIN', 'ADMIN_PIN'].filter(k => !process.env[k]);
-        return { ok: miss.length === 0, detail: miss.length ? 'חסר: ' + miss.join(', ') : 'מסוף, שם API, קוד שליח וקוד מפתח מוגדרים' };
+        const miss = ['COURIER_PIN', 'ADMIN_PIN'].filter(k => !process.env[k]);
+        return { ok: miss.length === 0, detail: miss.length ? 'חסר: ' + miss.join(', ') : 'קוד שליח וקוד מפתח מוגדרים' };
       })() });
       checks.push({ key: 'storage', label: 'אחסון הזמנות (Netlify Blobs)', ...(await timed(async () => {
         const v = { at: Date.now(), r: rnd(4) };
@@ -1424,13 +1424,7 @@ export default async (req, context) => {
         const n = (await readIdx(s)).length;
         return back && back.r === v.r ? { ok: true, detail: 'כתיבה וקריאה תקינות · ' + n + ' הזמנות שמורות' } : { ok: false, detail: 'הנתון שנכתב לא נקרא בחזרה' };
       })) });
-      checks.push({ key: 'cardcom', label: 'חיבור לקארדקום (אשראי)', ...(await timed(async () => {
-        if (!process.env.CARDCOM_TERMINAL || !process.env.CARDCOM_API_NAME) return { ok: false, detail: 'מסוף או שם API לא מוגדרים' };
-        const r = await withTimeout(fetch('https://secure.cardcom.solutions/api/v11/LowProfile/Create', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ TerminalNumber: Number(process.env.CARDCOM_TERMINAL), ApiName: process.env.CARDCOM_API_NAME, Operation: 'ChargeOnly', ReturnValue: 'HEALTHCHECK', Amount: 1, ProductName: 'בדיקת מערכת (לא חיוב)', ISOCoinId: 1, Language: 'he', SuccessRedirectUrl: site + '/thanks.html', FailedRedirectUrl: site + '/index.html' }) }), 9000);
-        const d = await r.json();
-        return d.ResponseCode === 0 && d.Url ? { ok: true, detail: 'קארדקום אישרה את המסוף ושם ה-API · נוצר דף תשלום לבדיקה בלי חיוב' } : { ok: false, detail: 'קארדקום החזירה שגיאה ' + d.ResponseCode + (d.Description ? ': ' + String(d.Description).slice(0, 100) : '') };
-      })) });
+      checks.push({ key: 'pay', label: 'תשלומים', ok: true, info: true, detail: 'דרך קישור התשלום של HYP (מסוף 5604214327). הלקוח מזין את הסכום, ואת התשלום מסמנים כשולם בניהול אחרי שבודקים בחשבון HYP' });
       checks.push({ key: 'geo', label: 'איתור כתובות למפה', ...(await timed(async () => {
         const g = await geocode('', 'אשקלון');
         return g ? { ok: true, detail: 'הכתובות מזוהות על המפה' } : { ok: false, warn: true, detail: 'שירות המפות לא ענה. האפליקציה עובדת, רק בלי סימון כתובות על המפה' };
@@ -1453,7 +1447,7 @@ export default async (req, context) => {
       if (o.status === 'cancelled') { await slotRelease(s, o); await stockRestore(s, o); }
       const wasPaidA = !!o.pay.paid;
       if (typeof body.paid === 'boolean') o.pay.paid = body.paid;
-      if (body.method && ['card', 'bit', 'cash', 'pending'].includes(body.method)) o.pay.method = body.method;
+      if (body.method && ['card', 'bit', 'link', 'cash', 'pending'].includes(body.method)) o.pay.method = body.method;
       if (body.total !== undefined && body.total !== null && body.total !== '') {
         const t = Math.round(Number(body.total) * 100) / 100;
         if (!(t >= 0 && t <= MAX_AMOUNT)) return json(400, { error: 'מחיר לא תקין' });
@@ -1537,7 +1531,7 @@ export default async (req, context) => {
     const [o, err] = await loadMine(str(body.id, 20)); if (err) return err;
     if (!me.admin && (o.assignedTo || (o.status !== 'new' ? 'main' : null)) !== me.id) return json(409, { error: 'אפשר לסמן תשלום רק במשלוח שלך' });
     const wasPaid = !!o.pay.paid;
-    o.pay.paid = !!body.paid; if (body.method && ['card', 'bit'].includes(body.method)) o.pay.method = body.method;
+    o.pay.paid = !!body.paid; if (body.method && ['card', 'bit', 'link'].includes(body.method)) o.pay.method = body.method;
     await s.setJSON('o:' + o.id, o);
     if (o.pay.paid && !wasPaid) await waBg(waOrderText(o, '💵 התקבל תשלום · סומן ע"י ' + me.name), s);
     return json(200, { ok: true, order: slim(o) });
