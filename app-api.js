@@ -85,6 +85,14 @@ function bankUnitsFor(o, fromCity, toCity) {
   return per * Math.max(1, Math.min(150, parseInt(o.qty, 10) || 1));
 }
 function addMonth(t, day) { const d = new Date(t); const m = new Date(d.getFullYear(), d.getMonth() + 1, 1); const last = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(); m.setDate(Math.min(day || d.getDate(), last)); m.setHours(6, 0, 0, 0); return m.getTime(); }
+// חבילות ברירת מחדל (עד שהמנהל שומר חבילות משלו). יחידה = משלוח מקומי (50 ₪ כולל מע"מ במחירון).
+const BANK_DEFAULT = { note: 'מחירים כולל מע"מ. יחידה = משלוח מקומי.', pkgs: [
+  { id: 'S10', name: 'היכרות', qty: 10, price: 450, monthly: false, on: true },
+  { id: 'S25', name: 'עסק קטן', qty: 25, price: 1050, monthly: false, on: true },
+  { id: 'S50', name: 'עסק פעיל', qty: 50, price: 1950, monthly: false, on: true },
+  { id: 'M20', name: 'חודשי 20', qty: 20, price: 840, monthly: true, on: true },
+  { id: 'M50', name: 'חודשי 50', qty: 50, price: 1900, monthly: true, on: true } ] };
+async function bankCfgGet(s) { const c = await s.get('bankCfg', { type: 'json' }); return c && Array.isArray(c.pkgs) && c.pkgs.length ? c : BANK_DEFAULT; }
 async function bankGet(s, phone) {
   const b = await s.get('bank:' + phone, { type: 'json' }); if (!b) return null;
   let ch = false; const now = Date.now();
@@ -948,14 +956,14 @@ export default async (req, context) => {
 
   // ---------- בנק משלוחים: ציבורי ----------
   if (a === 'bank-pkgs') {
-    const cfg = (await s.get('bankCfg', { type: 'json' })) || { pkgs: [] };
+    const cfg = await bankCfgGet(s);
     return json(200, { pkgs: (cfg.pkgs || []).filter(p => p.on !== false), note: cfg.note || '' });
   }
   if (a === 'bank-buy' && req.method === 'POST') {
     if (str(body.website, 50)) return json(200, { ok: true });
     const rk = await ipKey('bb:', ip); const rr = await rlGet(s, rk, 864e5);
     if (rr.n >= 8) return json(429, { error: 'נשלחו הרבה בקשות מהמכשיר הזה. כתבו לנו בוואטסאפ.' });
-    const cfg = (await s.get('bankCfg', { type: 'json' })) || { pkgs: [] }, pk = (cfg.pkgs || []).find(p => p.id === str(body.pkg, 20) && p.on !== false);
+    const cfg = await bankCfgGet(s), pk = (cfg.pkgs || []).find(p => p.id === str(body.pkg, 20) && p.on !== false);
     if (!pk) return json(400, { error: 'בחרו חבילה' });
     const name = str(body.name, 60), ph = ilPhone(str(body.phone, 20));
     if (name.length < 2) return json(400, { error: 'נא לכתוב שם' }); if (!ph) return json(400, { error: 'נא לכתוב מספר נייד תקין' });
@@ -1268,7 +1276,7 @@ export default async (req, context) => {
     if (a === 'admin-bank') {
       const idx = (await s.get('bankIdx', { type: 'json' })) || [];
       const banks = (await Promise.all(idx.slice(0, 300).map(ph => bankGet(s, ph)))).filter(Boolean).map(bankPub);
-      return json(200, { banks, reqs: ((await s.get('bankReqs', { type: 'json' })) || []).slice(0, 200), cfg: (await s.get('bankCfg', { type: 'json' })) || { pkgs: [], note: '' } });
+      return json(200, { banks, reqs: ((await s.get('bankReqs', { type: 'json' })) || []).slice(0, 200), cfg: await bankCfgGet(s) });
     }
     if (a === 'admin-bank-cfg' && req.method === 'POST') {
       const pk = (Array.isArray(body.pkgs) ? body.pkgs : []).slice(0, 12).map((p, i) => ({ id: str(p.id, 20) || 'P' + (i + 1), name: str(p.name, 40), qty: Math.max(1, Math.min(5000, parseInt(p.qty, 10) || 0)), price: r2(Math.max(0, Math.min(MAX_AMOUNT, Number(p.price) || 0))), monthly: !!p.monthly, on: p.on !== false })).filter(p => p.name && p.qty && p.price);
