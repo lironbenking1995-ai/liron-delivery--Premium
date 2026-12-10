@@ -838,5 +838,6 @@ for(var i=0;i<S.length;i++){var s=S[i];s.t+=dt*s.s;s.y-=ds*s.d;if(s.y<0)s.y+=H;i
 if(!red)raf=requestAnimationFrame(draw)}
 size();addEventListener('resize',function(){size();if(red)draw(0)});draw(0);if(!red)raf=requestAnimationFrame(draw);
 document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!red&&!raf){last=0;raf=requestAnimationFrame(draw)}})})();</script><script src="/assets/consent.js" defer></script>
+<link rel="stylesheet" href="/assets/btnfx.css"><script src="/assets/btnfx.js" defer></script>
 </body>
 </html>
