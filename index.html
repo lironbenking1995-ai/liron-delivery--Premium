@@ -959,6 +959,11 @@ f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){ret
     <label>נייד (הבנק יירשם על המספר הזה)<input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14"></label>
     <input id="bkHp" tabindex="-1" autocomplete="off" aria-hidden="true" class="bk-hp">
     <div data-pv="order" data-pv-fields="#bkName,#bkPhone,"></div>
+    <fieldset class="bk-pay" id="bkPayG"><legend>איך משלמים?</legend>
+     <label><input type="radio" name="bkPay" value="link" checked><span><b>אשראי · Apple Pay · Google Pay</b><small>בדף התשלום המאובטח של HYP</small></span></label>
+     <label id="bkPayBit"><input type="radio" name="bkPay" value="bit"><span><b>bit</b><small>מעבירים את הסכום באפליקציית bit</small></span></label>
+     <p class="bk-mo" id="bkMoNote" hidden>בהוראת קבע חודשית התשלום הוא באשראי בלבד, כדי שיתחדש לבד כל חודש.</p>
+    </fieldset>
     <label class="bk-ok"><input type="checkbox" id="bkAgree"><span>קראתי ואני מסכים/ה <a href="/terms.html#bank" target="_blank" rel="noopener">לתנאי בנק המשלוחים ומדיניות הביטול</a></span></label>
     <p class="bk-err" id="bkErr" role="alert"></p>
     <button type="submit" class="bk-go" id="bkGo">להמשך לתשלום</button>
@@ -993,6 +998,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){ret
 .bk-box h3{margin:0 0 4px;font-size:1.3rem}.bk-box label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
 .bk-box input:not([type=checkbox]){font:inherit;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit}
 .bk-ok{display:flex!important;grid-template-columns:none;gap:9px!important;align-items:flex-start;font-weight:500!important}.bk-ok input{width:19px;height:19px;margin-top:3px;accent-color:#ffd12c}.bk-ok a{color:#ffd12c}
+.bk-pay{border:0;margin:0;padding:0;display:grid;gap:8px}.bk-pay legend{font-weight:800;margin-bottom:6px}.bk-pay label{display:flex!important;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);cursor:pointer;font-weight:500!important}.bk-pay label:has(input:checked){border-color:#ffd12c;background:rgba(255,209,44,.1)}.bk-pay input{width:19px;height:19px;margin-top:3px;accent-color:#ffd12c;flex:none}.bk-pay b{display:block}.bk-pay small{opacity:.8}.bk-pay label.off{opacity:.4;pointer-events:none}.bk-mo{margin:0;font-size:.88rem;color:#ffd12c}
 .bk-sel{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,209,44,.1);font-weight:700}
 .bk-go{min-height:50px;border:0;border-radius:99px;background:linear-gradient(90deg,#e3a700,#ffd12c);color:#1a1400;font:800 1.05rem/1 inherit;font-family:inherit;cursor:pointer}.bk-go.ghost{background:transparent;border:1.5px solid #ffd12c;color:#ffd12c}.bk-go:disabled{opacity:.6}
 .bk-err{min-height:1.2em;margin:0;color:#ff8a8a;font-weight:700}
@@ -1003,21 +1009,21 @@ f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){ret
 .bk-hp{position:absolute;width:1px;height:1px;opacity:0;clip:rect(0 0 0 0)}
 @media(max-width:760px){.bk-rules{grid-template-columns:1fr}.bk-cols{grid-template-columns:1fr}}
 </style>
-<script>(function(){var d=document,box=d.getElementById('bkPkgs');if(!box)return;var API='/.netlify/functions/app-api?a=',LINK='https://pay.hyp.co.il/p3/?Masof=5604214327&action=QrSimple&signature=2f0dc3f6e4ca8735f6ab620e329f5182cb31a2b1fd82558f28c97cab2820a5a3',sel=null,P=[];
+<script>(function(){var d=document,box=d.getElementById('bkPkgs');if(!box)return;var BIT='https://www.bitpay.co.il/app/me/2ED1CA70-A6BD-C40F-8D68-84DD3604E9C2D6CD',API='/.netlify/functions/app-api?a=',LINK='https://pay.hyp.co.il/p3/?Masof=5604214327&action=QrSimple&signature=2f0dc3f6e4ca8735f6ab620e329f5182cb31a2b1fd82558f28c97cab2820a5a3',sel=null,P=[];
 function m(n){return (Math.round(n*100)/100).toLocaleString('he-IL',{maximumFractionDigits:2})+'₪'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function post(a,b){return fetch(API+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
 fetch(API+'bank-pkgs').then(function(r){return r.json()}).then(function(j){P=j.pkgs||[];if(!P.length){box.innerHTML='<p class="bk-empty">החבילות והמחירים יעלו בקרוב. רוצים לשריין בנק כבר עכשיו? <a href="https://wa.me/972525068475?text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%91%D7%A0%D7%A7%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D" style="color:#ffd12c" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>';return}
  box.innerHTML=P.map(function(p,i){return '<button type="button" class="bk-pk" role="radio" aria-checked="false" data-i="'+i+'">'+(p.monthly?'<span class="mo">הוראת קבע חודשית</span>':'')+'<b>'+esc(p.name)+'</b><span class="q">'+p.qty+' <small>משלוחים'+(p.monthly?' בחודש':'')+'</small></span><span class="pr">'+m(p.price)+(p.monthly?' לחודש':'')+'</span><span class="per">'+m(p.price/p.qty)+' למשלוח · כולל מע"מ</span></button>'}).join('')+(j.note?'<p class="bk-empty">'+esc(j.note)+'</p>':'')}).catch(function(){box.innerHTML='<p class="bk-empty">לא הצלחנו לטעון את החבילות. נסו לרענן.</p>'});
-box.addEventListener('click',function(e){var b=e.target.closest('.bk-pk');if(!b)return;sel=P[+b.getAttribute('data-i')];[].forEach.call(box.querySelectorAll('.bk-pk'),function(x){x.setAttribute('aria-checked',String(x===b))});d.getElementById('bkSel').textContent='נבחר: '+sel.name+' · '+sel.qty+' משלוחים'+(sel.monthly?' בחודש':'')+' · '+m(sel.price)+(sel.monthly?' לחודש':'')+' כולל מע"מ'});
+box.addEventListener('click',function(e){var b=e.target.closest('.bk-pk');if(!b)return;sel=P[+b.getAttribute('data-i')];[].forEach.call(box.querySelectorAll('.bk-pk'),function(x){x.setAttribute('aria-checked',String(x===b))});var bt=d.getElementById('bkPayBit');bt.classList.toggle('off',!!sel.monthly);d.getElementById('bkMoNote').hidden=!sel.monthly;if(sel.monthly){d.querySelector('input[name=bkPay][value=link]').checked=true};d.getElementById('bkSel').textContent='נבחר: '+sel.name+' · '+sel.qty+' משלוחים'+(sel.monthly?' בחודש':'')+' · '+m(sel.price)+(sel.monthly?' לחודש':'')+' כולל מע"מ'});
 d.getElementById('bkBuy').addEventListener('submit',function(e){e.preventDefault();var er=d.getElementById('bkErr'),g=d.getElementById('bkGo');er.textContent='';
  if(!sel){er.textContent='בחרו חבילה';box.scrollIntoView({behavior:'smooth',block:'center'});return}
  var nm=d.getElementById('bkName').value.trim(),ph=d.getElementById('bkPhone').value.trim();
  if(nm.length<2){er.textContent='נא לכתוב שם';return}if(!/^(0|972)5\d{8}$/.test(ph.replace(/\D/g,''))){er.textContent='נא לכתוב מספר נייד תקין';return}
  if(!d.getElementById('bkAgree').checked){er.textContent='צריך לאשר את התנאים';return}
  g.disabled=true;g.textContent='שולחים…';
- post('bank-buy',{pkg:sel.id,name:nm,phone:ph,website:d.getElementById('bkHp').value}).then(function(j){var o=d.getElementById('bkDone');o.hidden=false;g.hidden=true;
-  o.innerHTML='<b>הבקשה נקלטה · מספר '+esc(j.id)+'</b><br>נשאר לשלם '+m(j.amount)+' כולל מע"מ בדף המאובטח של HYP. מיד אחרי שהתשלום מתקבל נפעיל את הבנק ונשלח לכם בוואטסאפ את קוד הבנק.'+(sel.monthly?'<br>זו הוראת קבע: התשלום החודשי מוגדר מול HYP, ואפשר לבטל בכל רגע <a href="/terms.html#cancel" style="color:#ffd12c">אונליין</a>.':'')+'<a class="bk-go" id="bkPay" href="'+LINK+'" target="_blank" rel="noopener">לתשלום מאובטח · '+m(j.amount)+'</a>';
+ var pm=(d.querySelector('input[name=bkPay]:checked')||{}).value||'link';if(sel.monthly)pm='link';post('bank-buy',{pkg:sel.id,name:nm,phone:ph,pay:pm,website:d.getElementById('bkHp').value}).then(function(j){var o=d.getElementById('bkDone');o.hidden=false;g.hidden=true;
+  var isBit=pm==='bit';o.innerHTML='<b>הבקשה נקלטה · מספר '+esc(j.id)+'</b><br>נשאר לשלם '+m(j.amount)+' כולל מע"מ '+(isBit?'ב-bit. בהערה בהעברה כתבו את מספר הבקשה '+esc(j.id)+'.':'בדף המאובטח של HYP.')+' מיד אחרי שהתשלום מתקבל נפעיל את הבנק ונשלח לכם בוואטסאפ את קוד הבנק.'+(sel.monthly?'<br>זו הוראת קבע: התשלום החודשי מוגדר מול HYP, ואפשר לבטל בכל רגע <a href="/terms.html#cancel" style="color:#ffd12c">אונליין</a>.':'')+'<a class="bk-go" id="bkPay" href="'+(isBit?BIT:LINK)+'" target="_blank" rel="noopener">'+(isBit?'לתשלום ב-bit · ':'לתשלום מאובטח · ')+m(j.amount)+'</a>';
   d.getElementById('bkPay').addEventListener('click',function(){try{navigator.clipboard.writeText(String(j.amount))}catch(x){}})})
  .catch(function(x){er.textContent=x.message;g.disabled=false;g.textContent='להמשך לתשלום'})});
 d.getElementById('bkBal').addEventListener('submit',function(e){e.preventDefault();var er=d.getElementById('bbErr'),o=d.getElementById('bbOut');er.textContent='';o.hidden=true;

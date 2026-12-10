@@ -961,9 +961,10 @@ export default async (req, context) => {
     if (name.length < 2) return json(400, { error: 'נא לכתוב שם' }); if (!ph) return json(400, { error: 'נא לכתוב מספר נייד תקין' });
     rr.n++; await s.setJSON(rk, rr);
     const id = 'B' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase();
-    const req0 = { id, pkg: pk.id, pkgName: pk.name, qty: pk.qty, price: pk.price, monthly: !!pk.monthly, name, phone: ph, at: Date.now(), st: 'new' };
+    const pay = !pk.monthly && body.pay === 'bit' ? 'bit' : 'link';
+    const req0 = { id, pkg: pk.id, pkgName: pk.name, qty: pk.qty, price: pk.price, monthly: !!pk.monthly, pay, name, phone: ph, at: Date.now(), st: 'new' };
     const list = (await s.get('bankReqs', { type: 'json' })) || []; list.unshift(req0); await s.setJSON('bankReqs', list.slice(0, 1000));
-    await waBg(['🏦 בקשה לבנק משלוחים · ' + id, '👤 ' + name + ' · ' + ph, '📦 ' + pk.name + ' · ' + pk.qty + ' משלוחים' + (pk.monthly ? ' בחודש (הוראת קבע)' : ''), '💰 ' + pk.price + '₪ כולל מע"מ', 'אחרי שהתשלום מתקבל: באפליקציה ← ניהול ← בנק משלוחים ← "הפעלה".'].join('\n'), s);
+    await waBg(['🏦 בקשה לבנק משלוחים · ' + id, '👤 ' + name + ' · ' + ph, '📦 ' + pk.name + ' · ' + pk.qty + ' משלוחים' + (pk.monthly ? ' בחודש (הוראת קבע)' : ''), '💰 ' + pk.price + '₪ כולל מע"מ · ' + (pay === 'bit' ? 'bit' : 'אשראי (HYP)'), 'אחרי שהתשלום מתקבל: באפליקציה ← ניהול ← בנק משלוחים ← "הפעלה".'].join('\n'), s);
     return json(200, { ok: true, id, amount: pk.price });
   }
   if (a === 'bank-bal' && req.method === 'POST') {
