@@ -721,7 +721,89 @@ function run(){var f=$('hqFrom').value.trim(),t=$('hqTo').value.trim(),e=$('hqEr
 $('hqGo').addEventListener('click',run);['hqFrom','hqTo'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run()}});$(i).addEventListener('input',function(){$(i).parentNode.classList.remove('bad')})});
 })();
 </script>
-</div></section><section class="mc" id="control" aria-labelledby="mcT"><div class="wrap mc-in">
+</div></section><section class="rtx" id="network" aria-label="לירון משלוחים: רשת המסלולים">
+ <div class="rtx-card">
+  <div class="rtx-t" dir="ltr"><b>LIRON</b> <span>Delivery</span><small dir="rtl">משלוחים מהיום למחר</small></div>
+  <svg class="rtx-svg" id="rtxSvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <defs>
+    <filter id="rtxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="rtxSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+    <linearGradient id="rtxFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1222" stop-opacity="1"/><stop offset=".3" stop-color="#0d1222" stop-opacity="0"/></linearGradient>
+    <radialGradient id="rtxPin" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd12c"/><stop offset="1" stop-color="#d79a00"/></radialGradient>
+   </defs>
+   <g id="rtxNet"></g><g id="rtxRoutes"></g><g id="rtxRings"></g><g id="rtxBox"></g><g id="rtxPins"></g>
+   <rect width="1000" height="560" fill="url(#rtxFade)"/>
+  </svg>
+ </div>
+<style>
+.rtx{padding:30px 16px 20px;background:transparent}
+.rtx-card{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:1000/560;min-height:330px;border-radius:34px;overflow:hidden;background:radial-gradient(90% 70% at 70% 100%,#1a2240 0%,#0d1222 60%),#0d1222;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.rtx-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rtx-t{position:absolute;z-index:2;top:9%;left:13%;color:#fff;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.rtx-t b{font:900 clamp(2.4rem,8vw,6rem)/1 Heebo,Arial,sans-serif;letter-spacing:-.02em}
+.rtx-t span{font:600 clamp(2rem,6.6vw,5rem)/1 Heebo,Arial,sans-serif;letter-spacing:-.01em;margin-left:.15em}
+.rtx-t small{display:block;margin-top:.5em;font:700 clamp(.95rem,2.4vw,1.6rem)/1.2 Heebo,Arial,sans-serif;color:#ffd12c;letter-spacing:.02em;text-align:left}
+.rtx-pulse{animation:rtxFlow 3.2s linear infinite}
+@keyframes rtxFlow{to{stroke-dashoffset:-460}}
+.rtx-pin{animation:rtxBob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rtxBob{50%{transform:translateY(-9px)}}
+.rtx-ring{animation:rtxRing 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rtxRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.rtx-box{animation:rtxBox 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rtxBox{50%{transform:translateY(-6px)}}
+.rtx-dot{animation:rtxTw 4s ease-in-out infinite}
+@keyframes rtxTw{50%{opacity:.25}}
+@media(max-width:640px){.rtx{padding:20px 10px 10px}.rtx-card{border-radius:24px;aspect-ratio:auto;height:330px}.rtx-t{left:7%;top:8%}}
+@media(prefers-reduced-motion:reduce){.rtx-pulse,.rtx-pin,.rtx-ring,.rtx-box,.rtx-dot{animation:none}.rtx-car{display:none}}
+</style>
+<script>(function(){var svg=document.getElementById('rtxSvg');if(!svg)return;var NS='http://www.w3.org/2000/svg';
+function P(u,v){var s=1/(1+1.7*v);return[560+(u-.5)*1150*s,95+465*s]}
+if(matchMedia('(max-width:640px)').matches){svg.setAttribute('preserveAspectRatio','xMinYMax slice');svg.setAttribute('viewBox','0 170 720 390');svg.classList.add('rtx-sm')}
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function pts(a){return a.map(function(q){var p=P(q[0],q[1]);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
+var net=document.getElementById('rtxNet'),R=document.getElementById('rtxRoutes'),RG=document.getElementById('rtxRings'),PN=document.getElementById('rtxPins'),BX=document.getElementById('rtxBox');
+/* network nodes */
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+var N=[];for(var i=0;i<110;i++)N.push([rnd()*1.5-.25,rnd()*1.7]);
+N.forEach(function(a,i){N.forEach(function(b,j){if(j<=i)return;var dx=a[0]-b[0],dy=a[1]-b[1];if(dx*dx+dy*dy<.02){var p=P(a[0],a[1]),q=P(b[0],b[1]);el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'rgba(160,175,210,.16)','stroke-width':1},net)}})});
+N.forEach(function(a,i){var p=P(a[0],a[1]),s=1/(1+1.7*a[1]);el('circle',{cx:p[0],cy:p[1],r:(4.5*s).toFixed(2),fill:'rgba(170,185,220,.35)','class':'rtx-dot',style:'animation-delay:-'+(i%9*.45)+'s'},net)});
+/* routes on the ground (u,v) */
+var routes=[
+ [[-.1,.18],[.12,.18],[.12,.05],[.3,.05],[.3,.22],[.44,.22],[.44,.42]],
+ [[-.1,.05],[.22,.02],[.33,-.04],[.58,-.04],[.62,.12]],
+ [[.36,.22],[.36,.12],[.55,.12],[.55,.3],[.66,.3],[.66,.55],[.74,.55]],
+ [[.66,.3],[.8,.3],[.8,.18],[.9,.18]],
+ [[.74,.55],[.74,.8],[.92,.8],[.92,.95],[1.02,.95]],
+ [[.55,.12],[.55,.0]]
+];
+routes.forEach(function(r,i){var p=pts(r);
+ el('polyline',{points:p,fill:'none',stroke:'#ffd12c','stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round',opacity:.35,filter:'url(#rtxSoft)'},R);
+ el('polyline',{points:p,fill:'none',stroke:'#ffe27a','stroke-width':3.2,'stroke-linejoin':'round','stroke-linecap':'round',opacity:.9},R);
+ el('polyline',{points:p,fill:'none',stroke:'#fffbe8','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':'26 434','class':'rtx-pulse',style:'animation-delay:-'+(i*.7)+'s',filter:'url(#rtxGlow)'},R)});
+/* moving courier on the main route */
+var main=el('polyline',{points:pts(routes[0].concat([[.44,.42]])),fill:'none',stroke:'none',id:'rtxMain'},R);
+var car=el('g',{'class':'rtx-car'},R);el('circle',{r:13,fill:'#ffd12c',opacity:.35,filter:'url(#rtxSoft)'},car);el('circle',{r:6.5,fill:'#fff'},car);
+var am=el('animateMotion',{dur:'7s',repeatCount:'indefinite',rotate:'auto'},car);el('mpath',{href:'#rtxMain'},am);
+/* pins */
+var pins=[[.3,.22,0],[.58,-.04,.6],[.44,.42,1.2],[.74,.55,1.8],[.9,.18,2.4],[1.02,.95,3]];
+pins.forEach(function(q,i){var p=P(q[0],q[1]),s=1/(1+1.7*q[1]),k=1.25*s;
+ [0,1].forEach(function(j){el('ellipse',{cx:p[0],cy:p[1],rx:40*k,ry:13*k,fill:'none',stroke:'#ffd12c','stroke-width':2,'class':'rtx-ring',style:'animation-delay:-'+(q[2]+j*1.3)+'s'},RG)});
+ el('ellipse',{cx:p[0],cy:p[1],rx:16*k,ry:5.5*k,fill:'#ffd12c',opacity:.55,filter:'url(#rtxSoft)'},RG);
+ var g=el('g',{'class':'rtx-pin',style:'animation-delay:-'+q[2]+'s'},PN);
+ var h=62*k,w=21*k,x=p[0],y=p[1];
+ el('path',{d:'M'+x+','+y+' C'+(x-w*.45)+','+(y-h*.45)+' '+(x-w)+','+(y-h*.62)+' '+(x-w)+','+(y-h*.8)+' A'+w+','+w+' 0 1 1 '+(x+w)+','+(y-h*.8)+' C'+(x+w)+','+(y-h*.62)+' '+(x+w*.45)+','+(y-h*.45)+' '+x+','+y+'Z',fill:'url(#rtxPin)',filter:'url(#rtxGlow)'},g);
+ el('circle',{cx:x,cy:y-h*.8,r:w*.42,fill:'#2a2410'},g)});
+/* parcel box at the start */
+var b=P(.07,.2),bx=b[0],by=b[1];var gb=el('g',{'class':'rtx-box'},BX);if(svg.classList.contains('rtx-sm'))BX.setAttribute('transform','translate('+bx*.35+','+by*.35+') scale(.65)');
+el('ellipse',{cx:bx,cy:by+4,rx:80,ry:18,fill:'#ffd12c',opacity:.25,filter:'url(#rtxSoft)'},gb);
+el('path',{d:'M'+(bx-62)+','+(by)+' l0,-120 l124,-10 l0,120 z',fill:'#fbfbf7',filter:'url(#rtxGlow)'},gb);
+el('path',{d:'M'+(bx-62)+','+(by-120)+' l38,-8 l0,18 z M'+(bx+62)+','+(by-130)+' l-46,4 l0,16 z',fill:'#e9e9e2'},gb);
+el('path',{d:'M'+(bx-14)+','+(by-124)+' l26,-2 l0,52 l-13,-10 l-13,12 z',fill:'#3a3000'},gb);
+el('rect',{x:bx+22,y:by-36,width:16,height:16,rx:2,fill:'none',stroke:'#3a3000','stroke-width':3},gb);
+el('rect',{x:bx+42,y:by-37,width:14,height:16,rx:2,fill:'none',stroke:'#3a3000','stroke-width':3},gb);
+})();</script>
+</section>
+<section class="mc" id="control" aria-labelledby="mcT"><div class="wrap mc-in">
 <div class="mc-hd"><span class="mc-k">Mission Control</span><h2 id="mcT">מה תרצו <span>לעשות?</span></h2>
 <div class="mc-stats"><div><b data-to="50">0</b><span>ק"מ טווח שירות מאשקלון</span></div><div><b data-to="6">0</b><span>ימי משלוחים בשבוע</span></div><div><b data-to="24" data-sfx="/7">0</b><span>הזמנה אונליין</span></div></div></div>
 <div class="mc-list"><a class="mc-row" href="/order.html"><span class="mc-n">01</span><span class="mc-t"><b>הזמנת משלוח</b><small>מחיר מיידי ותשלום מאובטח</small></span><span class="mc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M7 7h10v10"/></svg></span></a><a class="mc-row" href="https://www.liron-delivery.com/app.html#/my"><span class="mc-n">02</span><span class="mc-t"><b>מעקב אחרי משלוח</b><small>איפה השליח ומתי יגיע</small></span><span class="mc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M7 7h10v10"/></svg></span></a><a class="mc-row" href="#business"><span class="mc-n">03</span><span class="mc-t"><b>שירות לעסקים</b><small>מחירון עסקי, ליקוט ונציגים</small></span><span class="mc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M7 7h10v10"/></svg></span></a><a class="mc-row" href="https://wa.me/972525068475" target="_blank" rel="noopener"><span class="mc-n">04</span><span class="mc-t"><b>דברו איתנו בוואטסאפ</b><small>052-506-8475</small></span><span class="mc-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17M7 7h10v10"/></svg></span></a></div></div>
