@@ -942,6 +942,90 @@ f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){ret
  .catch(function(){b.disabled=false;b.textContent='שליחת הפרטים לקבלת הצעה ←';m.textContent='אין חיבור. נסו שוב או כתבו לנו בוואטסאפ.';m.classList.add('bad');});});})();</script>
 </section><!--/LIGHTSKIP-->
 
+<section class="bk" id="bank" aria-labelledby="bkT">
+ <div class="wrap">
+  <div class="bk-hd"><span class="bk-k">שירות חדש</span><h2 id="bkT">בנק <span>משלוחים</span></h2><p>קונים מראש כמות משלוחים במחיר משתלם, ומשתמשים בה מתי שרוצים, בכל השירותים שלנו: משלוח רגיל, מהיום להיום, מיידי, VIP ולקוחות עסקיים. אפשר בנק חד-פעמי, או הוראת קבע חודשית שמתמלאת לבד כל חודש.</p></div>
+  <div class="bk-rules">
+   <div><b>1 יחידה</b><span>משלוח מקומי ועד 30 ק"מ</span></div>
+   <div><b>2 יחידות</b><span>מעל 30 ק"מ, רמלה-לוד ו-VIP</span></div>
+   <div><b>לא פוקע</b><span>יחידות שלא נוצלו עוברות לחודש הבא</span></div>
+  </div>
+  <div class="bk-pkgs" id="bkPkgs" role="radiogroup" aria-label="חבילות בנק"><p class="bk-empty">טוען חבילות…</p></div>
+  <div class="bk-cols">
+   <form class="bk-box" id="bkBuy" novalidate>
+    <h3>רכישת בנק</h3>
+    <p class="bk-sel" id="bkSel">בחרו חבילה למעלה</p>
+    <label>שם מלא או שם העסק<input id="bkName" autocomplete="name" maxlength="60"></label>
+    <label>נייד (הבנק יירשם על המספר הזה)<input id="bkPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14"></label>
+    <input id="bkHp" tabindex="-1" autocomplete="off" aria-hidden="true" class="bk-hp">
+    <div data-pv="order" data-pv-fields="#bkName,#bkPhone,"></div>
+    <label class="bk-ok"><input type="checkbox" id="bkAgree"><span>קראתי ואני מסכים/ה <a href="/terms.html#bank" target="_blank" rel="noopener">לתנאי בנק המשלוחים ומדיניות הביטול</a></span></label>
+    <p class="bk-err" id="bkErr" role="alert"></p>
+    <button type="submit" class="bk-go" id="bkGo">להמשך לתשלום</button>
+    <div class="bk-done" id="bkDone" hidden></div>
+   </form>
+   <form class="bk-box" id="bkBal" novalidate>
+    <h3>כמה נשאר לי בבנק?</h3>
+    <label>הנייד של הבנק<input id="bbPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14"></label>
+    <label>קוד בנק (6 ספרות, נשלח אליכם בהפעלה)<input id="bbCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr"></label>
+    <p class="bk-err" id="bbErr" role="alert"></p>
+    <button type="submit" class="bk-go ghost">בדיקת יתרה</button>
+    <div class="bk-bal" id="bbOut" hidden></div>
+    <p class="bk-note">שכחתם את הקוד? כתבו לנו בוואטסאפ <a href="https://wa.me/972525068475?text=%D7%A9%D7%9B%D7%97%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A7%D7%95%D7%93%20%D7%94%D7%91%D7%A0%D7%A7" target="_blank" rel="noopener">052-5068475</a> ונשלח קוד חדש.</p>
+   </form>
+  </div>
+ </div>
+<style>
+.bk{padding:70px 0}
+.bk-hd{text-align:center;max-width:760px;margin:0 auto 26px}.bk-k{display:inline-block;padding:6px 14px;border-radius:99px;background:#ffd12c;color:#1a1400;font-weight:800;font-size:.9rem}
+.bk-hd h2{margin:14px 0 10px;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900}.bk-hd h2 span{color:#ffd12c}.bk-hd p{font-size:1.1rem;line-height:1.7;opacity:.9}
+.bk-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px;margin:0 auto 26px}
+.bk-rules div{padding:14px;border-radius:16px;background:rgba(255,209,44,.08);border:1px solid rgba(255,209,44,.35);text-align:center}.bk-rules b{display:block;font-size:1.25rem;color:#ffd12c}.bk-rules span{font-size:.92rem;opacity:.9}
+.bk-pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:980px;margin:0 auto 26px}
+.bk-pk{position:relative;text-align:right;padding:18px 18px 16px;border-radius:20px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.18);color:inherit;font:inherit;cursor:pointer;transition:.2s}
+.bk-pk:hover{border-color:#ffd12c88}.bk-pk[aria-checked="true"]{border-color:#ffd12c;background:rgba(255,209,44,.1);box-shadow:0 0 0 3px rgba(255,209,44,.25)}
+.bk-pk b{display:block;font-size:1.15rem}.bk-pk .q{display:block;margin:6px 0;font-size:2rem;font-weight:900;color:#ffd12c}.bk-pk .q small{font-size:.95rem;color:inherit;font-weight:600}
+.bk-pk .pr{font-size:1.2rem;font-weight:800}.bk-pk .per{display:block;font-size:.85rem;opacity:.8;margin-top:2px}
+.bk-pk .mo{position:absolute;top:-10px;left:14px;padding:3px 10px;border-radius:99px;background:#ffd12c;color:#1a1400;font-size:.75rem;font-weight:800}
+.bk-empty{grid-column:1/-1;text-align:center;opacity:.85}
+.bk-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:980px;margin:0 auto}
+.bk-box{padding:22px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);display:grid;gap:10px;align-content:start}
+.bk-box h3{margin:0 0 4px;font-size:1.3rem}.bk-box label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+.bk-box input:not([type=checkbox]){font:inherit;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit}
+.bk-ok{display:flex!important;grid-template-columns:none;gap:9px!important;align-items:flex-start;font-weight:500!important}.bk-ok input{width:19px;height:19px;margin-top:3px;accent-color:#ffd12c}.bk-ok a{color:#ffd12c}
+.bk-sel{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,209,44,.1);font-weight:700}
+.bk-go{min-height:50px;border:0;border-radius:99px;background:linear-gradient(90deg,#e3a700,#ffd12c);color:#1a1400;font:800 1.05rem/1 inherit;font-family:inherit;cursor:pointer}.bk-go.ghost{background:transparent;border:1.5px solid #ffd12c;color:#ffd12c}.bk-go:disabled{opacity:.6}
+.bk-err{min-height:1.2em;margin:0;color:#ff8a8a;font-weight:700}
+.bk-done,.bk-bal{padding:14px;border-radius:14px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.5);line-height:1.6}
+.bk-done a.bk-go{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px}
+.bk-bal b.n{font-size:2.2rem;color:#ffd12c;display:block}.bk-bal ul{margin:8px 0 0;padding:0 18px 0 0;font-size:.88rem;opacity:.9}
+.bk-note{font-size:.88rem;opacity:.85;margin:0}.bk-note a{color:#ffd12c}
+.bk-hp{position:absolute;width:1px;height:1px;opacity:0;clip:rect(0 0 0 0)}
+@media(max-width:760px){.bk-rules{grid-template-columns:1fr}.bk-cols{grid-template-columns:1fr}}
+</style>
+<script>(function(){var d=document,box=d.getElementById('bkPkgs');if(!box)return;var API='/.netlify/functions/app-api?a=',LINK='https://pay.hyp.co.il/p3/?Masof=5604214327&action=QrSimple&signature=2f0dc3f6e4ca8735f6ab620e329f5182cb31a2b1fd82558f28c97cab2820a5a3',sel=null,P=[];
+function m(n){return (Math.round(n*100)/100).toLocaleString('he-IL',{maximumFractionDigits:2})+'₪'}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function post(a,b){return fetch(API+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
+fetch(API+'bank-pkgs').then(function(r){return r.json()}).then(function(j){P=j.pkgs||[];if(!P.length){box.innerHTML='<p class="bk-empty">החבילות והמחירים יעלו בקרוב. רוצים לשריין בנק כבר עכשיו? <a href="https://wa.me/972525068475?text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%91%D7%A0%D7%A7%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97%D7%99%D7%9D" style="color:#ffd12c" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>';return}
+ box.innerHTML=P.map(function(p,i){return '<button type="button" class="bk-pk" role="radio" aria-checked="false" data-i="'+i+'">'+(p.monthly?'<span class="mo">הוראת קבע חודשית</span>':'')+'<b>'+esc(p.name)+'</b><span class="q">'+p.qty+' <small>משלוחים'+(p.monthly?' בחודש':'')+'</small></span><span class="pr">'+m(p.price)+(p.monthly?' לחודש':'')+'</span><span class="per">'+m(p.price/p.qty)+' למשלוח · כולל מע"מ</span></button>'}).join('')+(j.note?'<p class="bk-empty">'+esc(j.note)+'</p>':'')}).catch(function(){box.innerHTML='<p class="bk-empty">לא הצלחנו לטעון את החבילות. נסו לרענן.</p>'});
+box.addEventListener('click',function(e){var b=e.target.closest('.bk-pk');if(!b)return;sel=P[+b.getAttribute('data-i')];[].forEach.call(box.querySelectorAll('.bk-pk'),function(x){x.setAttribute('aria-checked',String(x===b))});d.getElementById('bkSel').textContent='נבחר: '+sel.name+' · '+sel.qty+' משלוחים'+(sel.monthly?' בחודש':'')+' · '+m(sel.price)+(sel.monthly?' לחודש':'')+' כולל מע"מ'});
+d.getElementById('bkBuy').addEventListener('submit',function(e){e.preventDefault();var er=d.getElementById('bkErr'),g=d.getElementById('bkGo');er.textContent='';
+ if(!sel){er.textContent='בחרו חבילה';box.scrollIntoView({behavior:'smooth',block:'center'});return}
+ var nm=d.getElementById('bkName').value.trim(),ph=d.getElementById('bkPhone').value.trim();
+ if(nm.length<2){er.textContent='נא לכתוב שם';return}if(!/^(0|972)5\d{8}$/.test(ph.replace(/\D/g,''))){er.textContent='נא לכתוב מספר נייד תקין';return}
+ if(!d.getElementById('bkAgree').checked){er.textContent='צריך לאשר את התנאים';return}
+ g.disabled=true;g.textContent='שולחים…';
+ post('bank-buy',{pkg:sel.id,name:nm,phone:ph,website:d.getElementById('bkHp').value}).then(function(j){var o=d.getElementById('bkDone');o.hidden=false;g.hidden=true;
+  o.innerHTML='<b>הבקשה נקלטה · מספר '+esc(j.id)+'</b><br>נשאר לשלם '+m(j.amount)+' כולל מע"מ בדף המאובטח של HYP. מיד אחרי שהתשלום מתקבל נפעיל את הבנק ונשלח לכם בוואטסאפ את קוד הבנק.'+(sel.monthly?'<br>זו הוראת קבע: התשלום החודשי מוגדר מול HYP, ואפשר לבטל בכל רגע <a href="/terms.html#cancel" style="color:#ffd12c">אונליין</a>.':'')+'<a class="bk-go" id="bkPay" href="'+LINK+'" target="_blank" rel="noopener">לתשלום מאובטח · '+m(j.amount)+'</a>';
+  d.getElementById('bkPay').addEventListener('click',function(){try{navigator.clipboard.writeText(String(j.amount))}catch(x){}})})
+ .catch(function(x){er.textContent=x.message;g.disabled=false;g.textContent='להמשך לתשלום'})});
+d.getElementById('bkBal').addEventListener('submit',function(e){e.preventDefault();var er=d.getElementById('bbErr'),o=d.getElementById('bbOut');er.textContent='';o.hidden=true;
+ post('bank-bal',{phone:d.getElementById('bbPhone').value,code:d.getElementById('bbCode').value.trim()}).then(function(j){var b=j.bank;o.hidden=false;
+  o.innerHTML='<span>שלום '+esc(b.name||'')+', נשארו בבנק:</span><b class="n">'+b.balance+' משלוחים</b>'+(b.plan&&b.plan.type==='monthly'&&b.plan.active?'<span>הוראת קבע: '+b.plan.qty+' משלוחים בחודש · המילוי הבא '+new Date(b.plan.next).toLocaleDateString('he-IL')+'</span>':'')+(b.log&&b.log.length?'<ul>'+b.log.slice(0,6).map(function(l){return '<li>'+new Date(l.at).toLocaleDateString('he-IL')+' · '+(l.d>0?'+':'')+l.d+' · '+esc(l.why)+'</li>'}).join('')+'</ul>':'')})
+ .catch(function(x){er.textContent=x.message})});
+})();</script>
+</section>
 <section class="pk" id="picking" aria-labelledby="pkT">
 <div class="wrap">
  <div class="pk-hd"><span class="pk-k">שירות חדש</span><h2 id="pkT">ליקוט <span>הזמנות</span></h2><p>אנחנו מלקטים את ההזמנות של העסק שלכם, מהחנות, מהמחסן או מכמה ספקים, ומוציאים אותן לשליח. אתם מתפנים למכור, ואנחנו דואגים שכל הזמנה תצא מדויקת.</p></div>

@@ -265,9 +265,9 @@ section.hero,.stage{overflow-x:clip}
       <button type="button" class="opt" role="radio" aria-checked="true" data-v="link"><span class="dot"></span><span><b>תשלום מאובטח באשראי</b><small>דף התשלום של HYP · אשראי · bit · Apple Pay · Google Pay</small></span></button>
       
       <button type="button" class="opt" role="radio" aria-checked="false" data-v="bit"><span class="dot"></span><span><b>bit</b><small>מעבירים את הסכום באפליקציית bit</small></span></button>
-      <button type="button" class="opt" role="radio" aria-checked="false" data-v="wa" hidden><span class="dot"></span><span><b>תיאום מחיר בוואטסאפ</b><small>רק למשלוח שהמחיר שלו נקבע בתיאום</small></span></button>
+      <button type="button" class="opt" role="radio" aria-checked="false" data-v="bank"><span class="dot"></span><span><b>מבנק המשלוחים שלי</b><small>יורד מהבנק שקניתם מראש · תוספות דחיפות משלמים בנפרד</small></span></button><button type="button" class="opt" role="radio" aria-checked="false" data-v="wa" hidden><span class="dot"></span><span><b>תיאום מחיר בוואטסאפ</b><small>רק למשלוח שהמחיר שלו נקבע בתיאום</small></span></button>
     </div>
-    <p class="note warn" id="payCoord" hidden>המחיר של המשלוח הזה נקבע בתיאום, אז שולחים את ההזמנה בוואטסאפ ומתאמים מחיר ותשלום.</p>
+    <div id="bankBox" hidden style="margin:10px 0;padding:12px;border-radius:14px;border:1px dashed #c9a300"><label for="bankCode" style="display:block;font-weight:800;margin-bottom:6px">קוד בנק (6 ספרות)</label><input id="bankCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" style="width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #0003"><small style="display:block;margin-top:6px">הבנק מזוהה לפי הנייד של המזמין. מקומי ועד 30 ק"מ = יחידה אחת, מעל 30 ק"מ ורמלה-לוד = 2 יחידות לכל חבילה. <a href="/#bank" style="color:#7e6200;font-weight:800">אין לכם בנק?</a></small></div><p class="note warn" id="payCoord" hidden>המחיר של המשלוח הזה נקבע בתיאום, אז שולחים את ההזמנה בוואטסאפ ומתאמים מחיר ותשלום.</p>
     <div data-pv="order" data-pv-fields="#sName,#sPhone," data-pv-submit="#goBtn,#payM button,.pay-go,[data-pay]"></div><label class="agree" id="agreeBox"><input type="checkbox" id="agree"><span>קראתי ואני מסכים/ה <a href="/terms.html" target="_blank" rel="noopener" style="color:#7e6200">לתנאי השירות, מדיניות הביטול והמחירון</a>, כולל דמי המתנה, שינוי כתובת וביטול.</span></label>
   </section>
   <p class="note" style="text-align:center;margin:6px 0 20px">צריכים עזרה? <a href="tel:0525068475" style="color:#7e6200;font-weight:800">052-5068475</a></p>
@@ -363,12 +363,12 @@ function render(){
   var coord=PR.state==='coord';$('payCoord').hidden=!coord;
   document.querySelectorAll('#payG .opt').forEach(function(b){var v=b.getAttribute('data-v');b.hidden=coord?v!=='wa':v==='wa'});
   if(coord)S.pay='wa';else if(S.pay==='wa'||S.pay==='card')S.pay='link';
-  document.querySelectorAll('#payG .opt').forEach(function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-v')===S.pay))});
+  document.querySelectorAll('#payG .opt').forEach(function(b){b.setAttribute('aria-checked',String(b.getAttribute('data-v')===S.pay))});$('bankBox').hidden=S.pay!=='bank';
   $('progTxt').textContent=done+' מתוך '+STEPS.length+' שלבים';
   var g=$('goBtn');
   if(firstMiss){$('missTxt').textContent='חסר: '+firstMiss.name;g.textContent='השלימו: '+firstMiss.name;g.dataset.miss=firstMiss.id}
   else{delete g.dataset.miss;if(PR.state==='ok'){$('missTxt').innerHTML='לתשלום: <bdi dir="ltr">'+money(FT())+'</bdi><small class="vt">כולל מע"מ '+VAT+'%</small>'}else $('missTxt').textContent='הכול מוכן לשליחה';
-    g.textContent=S.pay==='card'?'תשלום '+money(FT()):S.pay==='bit'?'שליחה ותשלום ב-bit':S.pay==='link'?'שליחה ותשלום · '+money(FT()):'שליחת ההזמנה בוואטסאפ'}
+    g.textContent=S.pay==='bank'?'שליחה ותשלום מהבנק':S.pay==='card'?'תשלום '+money(FT()):S.pay==='bit'?'שליחה ותשלום ב-bit':S.pay==='link'?'שליחה ותשלום · '+money(FT()):'שליחת ההזמנה בוואטסאפ'}
   saveDraft();
 }
 // --- events
@@ -390,7 +390,7 @@ function payload(){
   notes.push('מוסר: '+snd);notes.push('מקבל: '+rcv);
   return {fromCity:val('fromCity'),toCity:val('toCity'),fromStreet:val('fromStreet'),toStreet:val('toStreet'),fromFloor:val('fromFloor'),fromApt:val('fromApt'),toFloor:val('toFloor'),toApt:val('toApt'),
     name:payer?val('rName'):val('sName'),phone:payer?val('rPhone'):val('sPhone'),receiver:rcv,sender:snd,payer:S.payer,
-    pkgs:S.pk,kind:S.kind,payMethod:S.pay==='link'?'link':S.pay==='bit'?'bit':'pending',details:notes.join(' | ').slice(0,400),src:'order-page',coupon:S.cp?S.cp.code:'',slot:S.slot||null};
+    pkgs:S.pk,kind:S.kind,payMethod:S.pay==='bank'?'bank':S.pay==='link'?'link':S.pay==='bit'?'bit':'pending',bankCode:S.pay==='bank'?($('bankCode').value||'').trim():'',details:notes.join(' | ').slice(0,400),src:'order-page',coupon:S.cp?S.cp.code:'',slot:S.slot||null};
 }
 function waText(o,j){
   var pk=[S.pk.s&&S.pk.s+' קטנה',S.pk.m&&S.pk.m+' בינונית',S.pk.l&&S.pk.l+' גדולה'].filter(Boolean).join(', ');
@@ -415,7 +415,7 @@ function showSent(j,msg){
   var g=$('sentGif');g.style.display='';$('sentModal').classList.toggle('isbit',S.pay==='bit');$('sentFb').style.display='none';g.onerror=function(){g.style.display='none';$('sentFb').style.display='block'};g.src='/delivery-sent.gif?v=1&t='+Date.now();
   $('sentId').textContent='מספר הזמנה: '+j.id;var t=$('sentTrack');t.href=j.trackUrl;
   var bb=$('sentBtns');bb.textContent='';
-  if(S.pay==='bit'){$('sentTxt').textContent='ההזמנה נשמרה. נשאר רק לשלם ב-bit:';bb.appendChild(bitCard(FT().toFixed(FT()%1?2:0),'LIR-'+j.id))}
+  if(S.pay==='bank'){var rest=j.price&&j.price.total||0,bk=j.bank||{};$('sentTxt').textContent='ההזמנה נשמרה. ירדו מהבנק '+(bk.units||'')+' משלוחים, ונשארו '+(bk.left!=null?bk.left:'')+'.'+(rest>0?' נשאר לשלם '+money(rest)+' על תוספת הדחיפות או רמלה-לוד:':' הכול שולם.');if(rest>0){var l2=document.createElement('a');l2.className='btn gold';l2.href=LINK;l2.target='_blank';l2.rel='noopener';l2.textContent='לתשלום התוספת · '+money(rest);l2.addEventListener('click',function(ev){ev.preventDefault();var fb=function(){try{navigator.clipboard.writeText(String(rest))}catch(e){}toast('הסכום '+money(rest)+' הועתק, מדביקים אותו בדף התשלום');setTimeout(function(){location.href=LINK},900)};fetch('/.netlify/functions/hyp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orderId:j.id})}).then(function(r){return r.json()}).then(function(d){if(d&&d.url)location.href=d.url;else fb()}).catch(fb)});bb.appendChild(l2)}} else if(S.pay==='bit'){$('sentTxt').textContent='ההזמנה נשמרה. נשאר רק לשלם ב-bit:';bb.appendChild(bitCard(FT().toFixed(FT()%1?2:0),'LIR-'+j.id))}
   else if(S.pay==='link'){$('sentTxt').textContent='ההזמנה נשמרה. עכשיו משלמים בדף המאובטח של HYP: מדביקים שם את הסכום '+money(FT())+' (כולל מע"מ). הסכום מועתק כשלוחצים על הכפתור.';var l=document.createElement('a');l.className='btn gold';l.href=LINK;l.target='_blank';l.rel='noopener';l.textContent='לתשלום מאובטח · '+money(FT());l.addEventListener('click',function(ev){ev.preventDefault();var amt=FT(),fb=function(){try{navigator.clipboard.writeText(String(amt))}catch(e){}toast('הסכום '+money(amt)+' הועתק, מדביקים אותו בדף התשלום');setTimeout(function(){location.href=LINK},900)};fetch('/.netlify/functions/hyp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orderId:j.id})}).then(function(r){return r.json()}).then(function(d){if(d&&d.url)location.href=d.url;else if(d&&d.error)toast(d.error);else fb()}).catch(fb)});bb.appendChild(l)}
   else $('sentTxt').textContent='ההזמנה נשמרה ונפתחה בוואטסאפ. שלחו את ההודעה, ונתאם איתכם איסוף.';
   var w=document.createElement('a');w.className='btn wa';w.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);w.target='_blank';w.rel='noopener';w.textContent='שליחת פרטי ההזמנה בוואטסאפ';bb.appendChild(w);
@@ -425,7 +425,7 @@ function post(q,body){return fetch(API+'?a='+q,{method:'POST',headers:{'content-
 $('goBtn').addEventListener('click',function(){
   err('');var g=$('goBtn');
   if(g.dataset.miss){var st=STEPS.filter(function(x){return x.id===g.dataset.miss})[0];if(st.fields)st.fields.forEach(function(f){var x=$(f);if(!x.value.trim()||(x.type==='tel'&&!phoneOk(x.value)))x.classList.add('bad')});goTo(st);return}
-  if(!$('agree').checked){var ab=$('agreeBox');ab.classList.remove('bad');void ab.offsetWidth;ab.classList.add('bad');ab.scrollIntoView({behavior:'smooth',block:'center'});toast('מסמנים V באישור התנאים');return}
+  if(S.pay==='bank'&&!/^\d{6}$/.test(($('bankCode').value||'').trim())){$('bankCode').classList.add('bad');$('bankCode').scrollIntoView({behavior:'smooth',block:'center'});toast('כותבים את קוד הבנק (6 ספרות)');return} if(!$('agree').checked){var ab=$('agreeBox');ab.classList.remove('bad');void ab.offsetWidth;ab.classList.add('bad');ab.scrollIntoView({behavior:'smooth',block:'center'});toast('מסמנים V באישור התנאים');return}
   if(busy)return;busy=true;g.disabled=true;var old=g.textContent;g.textContent='שולחים…';
   var o=payload(),win=null;
   if(S.pay==='wa')try{win=window.open('about:blank','_blank')}catch(e){}

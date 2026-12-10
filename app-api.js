@@ -76,6 +76,48 @@ function price(o) {
   return { unit, qty, extra, rush, net, vatRate: VAT_RATE, vat: r2(total - net), total };
 }
 
+
+// ---------- בנק משלוחים: יחידות מראש, לפי טלפון + קוד בנק ----------
+// יחידה אחת למשלוח מקומי ועד 30 ק"מ, 2 יחידות מעל 30 ק"מ, רמלה-לוד ו-VIP. תוספות דחיפות ורמלה-לוד משולמות בנפרד.
+function bankUnitsFor(o, fromCity, toCity) {
+  const a = km(fromCity), b = km(toCity), far = Math.max(a || 0, b || 0), rl = isRL(fromCity) || isRL(toCity);
+  const per = o.vip || rl || far > 30 ? 2 : 1;
+  return per * Math.max(1, Math.min(150, parseInt(o.qty, 10) || 1));
+}
+function addMonth(t, day) { const d = new Date(t); const m = new Date(d.getFullYear(), d.getMonth() + 1, 1); const last = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(); m.setDate(Math.min(day || d.getDate(), last)); m.setHours(6, 0, 0, 0); return m.getTime(); }
+async function bankGet(s, phone) {
+  const b = await s.get('bank:' + phone, { type: 'json' }); if (!b) return null;
+  let ch = false; const now = Date.now();
+  if (b.plan && b.plan.type === 'monthly' && b.plan.active && b.plan.next) {
+    let n = 0; while (b.plan.next <= now && n < 24) { b.balance += b.plan.qty; b.log.unshift({ at: b.plan.next, d: b.plan.qty, why: 'מילוי חודשי (הוראת קבע)' }); b.plan.next = addMonth(b.plan.next, b.plan.day); n++; ch = true; }
+  }
+  if (ch) { b.log = b.log.slice(0, 300); await s.setJSON('bank:' + phone, b); }
+  return b;
+}
+async function bankAuth(s, phone, code) {
+  const ph = ilPhone(phone); if (!ph) return { error: 'מספר הנייד של הבנק לא תקין' };
+  const b = await bankGet(s, ph); if (!b) return { error: 'לא מצאנו בנק משלוחים על המספר הזה' };
+  if (b.lockUntil && b.lockUntil > Date.now()) return { error: 'יותר מדי ניסיונות. נסו שוב בעוד רבע שעה' };
+  if (!/^\d{6}$/.test(String(code || '')) || !same(b.codeHash, await sha('bank:' + ph + ':' + code))) {
+    b.fails = (b.fails || 0) + 1; if (b.fails >= 5) { b.lockUntil = Date.now() + 15 * 60e3; b.fails = 0; } await s.setJSON('bank:' + ph, b);
+    return { error: 'קוד הבנק לא נכון' };
+  }
+  if (b.fails) { b.fails = 0; await s.setJSON('bank:' + ph, b); }
+  return { b, ph };
+}
+const bankPub = b => ({ phone: b.phone, name: b.name, balance: b.balance, plan: b.plan ? { type: b.plan.type, qty: b.plan.qty, active: !!b.plan.active, next: b.plan.next || null } : null, log: (b.log || []).slice(0, 15) });
+async function bankNewCode(ph) { const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); return { code, hash: await sha('bank:' + ph + ':' + code) }; }
+async function bankCredit(s, ph, name, units, why, plan) {
+  let b = await bankGet(s, ph), code = null;
+  if (!b) { const nc = await bankNewCode(ph); code = nc.code; b = { phone: ph, name: name || '', codeHash: nc.hash, balance: 0, plan: null, log: [], createdAt: Date.now() }; }
+  if (name && !b.name) b.name = name;
+  if (units) { b.balance += units; b.log.unshift({ at: Date.now(), d: units, why }); }
+  if (plan) b.plan = plan;
+  b.log = b.log.slice(0, 300); await s.setJSON('bank:' + ph, b);
+  const idx = (await s.get('bankIdx', { type: 'json' })) || []; if (!idx.includes(ph)) { idx.unshift(ph); await s.setJSON('bankIdx', idx.slice(0, 3000)); }
+  return { b, code };
+}
+
 const EXTRA_TXT = {10:'מעטפה או מסמכים',20:'חבילה קטנה אחת',30:'2–3 חבילות קטנות, או בינונית אחת',40:'בינונית + קטנה, או 4–5 קטנות',50:'2 חבילות בינוניות',60:'חבילה גדולה אחת',70:'גדולה + קטנה או בינונית',80:'2 גדולות, או 3–4 בינוניות',90:'כמה חבילות גדולות',100:'משלוח מלא'};
 // תוספת רמלה-לוד מחושבת לפי החבילות (לפי הטבלה שבאתר)
 function extraFor(sm, md) {
@@ -108,6 +150,7 @@ function chatSystem() {
 על העסק:
 - לירון משלוחים · מהיום למחר. שירות משלוחים אישי מאשקלון ועד ראשון לציון, כולל אשדוד, יבנה, גן יבנה, רחובות, נס ציונה, אזור רמלה-לוד והמושבים. יעדים אחרים: בתיאום בוואטסאפ.
 - טלפון ווואטסאפ: 052-5068475 (קישור: https://wa.me/972525068475).
+- בנק משלוחים: קונים מראש כמות משלוחים (חבילות ומחירים באתר בחלק "בנק משלוחים": https://www.liron-delivery.com/#bank), חד-פעמי או בהוראת קבע חודשית. מקומי ועד 30 ק"מ = יחידה לחבילה, מעל 30 ק"מ, רמלה-לוד ו-VIP = 2 יחידות. תוספות דחיפות משולמות בנפרד. יחידות לא פוקעות. בהזמנה בוחרים "מבנק המשלוחים שלי" וכותבים קוד בנק בן 6 ספרות.
 - גדלים: קטנה עד 40×30×30 ס"מ, בינונית עד 50×40×40, גדולה עד 70×50×50. חבילה עד 15 ק"ג.
 - סוגי משלוח: מהיום למחר (איסוף היום, מסירה עד 24 שעות). מהיום להיום (מסירה תוך עד 3 שעות; בתוך אשקלון בלי תוספת, מחוץ לעיר תוספת 20 ₪ להזמנה). שליחות מיידית / מהרגע להרגע (בתוך אשקלון 70 ₪ לחבילה; מחוץ לעיר תוספת 70 ₪ להזמנה, 80 ₪ מעל 40 ק"מ ולרמלה-לוד).
 - מחירון לחבילה (כולל מע"מ): בתוך אשקלון 50 ₪ בהזמנה מראש (מהרגע להרגע 70 ₪), עד 20 ק"מ 100 ₪, 20–30 ק"מ 141.60 ₪, 30–50 ק"מ 177 ₪, רמלה-לוד 212.40 ₪ ועוד תוספת לפי כמות וגודל החבילות. חבילה גדולה: מחיר בתיאום. תמיד עדיף לחשב מחיר מדויק עם הכלי.
@@ -278,7 +321,7 @@ async function waSend(text, s) {
 }
 // שליחה ברקע עם מגבלת זמן, כדי שהלקוח לא יחכה
 const waBg = (text, s) => Promise.race([waSend(text, s).catch(e => { console.error('wa', e); return false; }), new Promise(r => setTimeout(() => r(false), 3500))]);
-const PAY_TXT = { card: 'אשראי', bit: 'bit', link: 'קישור HYP (לבדוק בחשבון HYP שהתקבל)', cash: 'מזומן', pending: 'לא נבחר' };
+const PAY_TXT = { bank: 'בנק משלוחים', card: 'אשראי', bit: 'bit', link: 'קישור HYP (לבדוק בחשבון HYP שהתקבל)', cash: 'מזומן', pending: 'לא נבחר' };
 function waOrderText(o, title, site) {
   const p = o.price || {}, adr = x => [x.street, x.city].filter(Boolean).join(', ') + (x.floor ? ' · קומה ' + x.floor : '') + (x.apt ? ' · דירה ' + x.apt : '');
   const money = p.total != null ? (p.total % 1 ? p.total.toFixed(2) : p.total) + '₪ כולל מע"מ' + (p.net != null ? ' (' + p.net + '₪ + מע"מ ' + (p.vat ?? '') + '₪)' : '') : 'בתיאום';
@@ -902,6 +945,33 @@ export default async (req, context) => {
       return json(200, { reply: 'בואו נמשיך בוואטסאפ: https://wa.me/972525068475' });
     } catch (e) { console.error('chat', e && e.message); return json(502, { error: 'הצ׳אט לא זמין כרגע. ' + fallback }); }
   }
+
+  // ---------- בנק משלוחים: ציבורי ----------
+  if (a === 'bank-pkgs') {
+    const cfg = (await s.get('bankCfg', { type: 'json' })) || { pkgs: [] };
+    return json(200, { pkgs: (cfg.pkgs || []).filter(p => p.on !== false), note: cfg.note || '' });
+  }
+  if (a === 'bank-buy' && req.method === 'POST') {
+    if (str(body.website, 50)) return json(200, { ok: true });
+    const rk = await ipKey('bb:', ip); const rr = await rlGet(s, rk, 864e5);
+    if (rr.n >= 8) return json(429, { error: 'נשלחו הרבה בקשות מהמכשיר הזה. כתבו לנו בוואטסאפ.' });
+    const cfg = (await s.get('bankCfg', { type: 'json' })) || { pkgs: [] }, pk = (cfg.pkgs || []).find(p => p.id === str(body.pkg, 20) && p.on !== false);
+    if (!pk) return json(400, { error: 'בחרו חבילה' });
+    const name = str(body.name, 60), ph = ilPhone(str(body.phone, 20));
+    if (name.length < 2) return json(400, { error: 'נא לכתוב שם' }); if (!ph) return json(400, { error: 'נא לכתוב מספר נייד תקין' });
+    rr.n++; await s.setJSON(rk, rr);
+    const id = 'B' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase();
+    const req0 = { id, pkg: pk.id, pkgName: pk.name, qty: pk.qty, price: pk.price, monthly: !!pk.monthly, name, phone: ph, at: Date.now(), st: 'new' };
+    const list = (await s.get('bankReqs', { type: 'json' })) || []; list.unshift(req0); await s.setJSON('bankReqs', list.slice(0, 1000));
+    await waBg(['🏦 בקשה לבנק משלוחים · ' + id, '👤 ' + name + ' · ' + ph, '📦 ' + pk.name + ' · ' + pk.qty + ' משלוחים' + (pk.monthly ? ' בחודש (הוראת קבע)' : ''), '💰 ' + pk.price + '₪ כולל מע"מ', 'אחרי שהתשלום מתקבל: באפליקציה ← ניהול ← בנק משלוחים ← "הפעלה".'].join('\n'), s);
+    return json(200, { ok: true, id, amount: pk.price });
+  }
+  if (a === 'bank-bal' && req.method === 'POST') {
+    const rk = await ipKey('bq:', ip); const rr = await rlGet(s, rk, 3600e3);
+    if (rr.n >= 30) return json(429, { error: 'יותר מדי בדיקות. נסו שוב בעוד שעה' }); rr.n++; await s.setJSON(rk, rr);
+    const au = await bankAuth(s, body.phone, str(body.code, 6)); if (au.error) return json(400, { error: au.error });
+    return json(200, { bank: bankPub(au.b) });
+  }
   if (a === 'create' && req.method === 'POST') {
     { const oc = await ordCfg(s); if (oc.off) return ordClosed(oc.msg); }
     const ck = await ipKey('rc:', ip); const cr = await rlGet(s, ck, CREATE_WIN);
@@ -970,12 +1040,26 @@ export default async (req, context) => {
       if (sl.error) return json(409, { error: sl.error, slot: true });
       order.schedule = { ...order.schedule, ...sl };
     }
+    if (o.payMethod === 'bank') {
+      if (!order.price || !(order.price.total > 0)) return json(400, { error: 'המשלוח הזה במחיר בתיאום, אז אי אפשר לחייב אותו מהבנק. בחרו תשלום אחר.' });
+      const au = await bankAuth(s, o.bankPhone || phone, str(o.bankCode, 6)); if (au.error) return json(400, { error: au.error, bank: true });
+      const units = bankUnitsFor({ vip: order.vip, qty: order.pkg.qty }, fromCity, toCity);
+      if (au.b.balance < units) return json(400, { error: 'בבנק נשארו ' + au.b.balance + ' משלוחים, וההזמנה הזו צריכה ' + units + '. אפשר להוסיף לבנק או לבחור תשלום אחר.', bank: true });
+      const pr = order.price, remain = order.vip ? 0 : r2((pr.rush || 0) + (order.extra || 0) * (1 + VAT_RATE / 100));
+      const rushNow = p && !p.needExtra ? r2((p.rush || 0) + (p.extra || 0) * (1 + VAT_RATE / 100)) : 0;
+      const rest = order.vip ? 0 : Math.min(pr.total, rushNow || remain);
+      au.b.balance -= units; au.b.log.unshift({ at: Date.now(), d: -units, why: 'משלוח ' + order.id + ' · ' + (canon(fromCity) || fromCity) + ' ← ' + (canon(toCity) || toCity) }); au.b.log = au.b.log.slice(0, 300);
+      await s.setJSON('bank:' + au.ph, au.b);
+      order.bank = { phone: au.ph, units, left: au.b.balance, full: pr.total };
+      order.price = { ...pr, total: rest, net: r2(rest / (1 + VAT_RATE / 100)), vat: r2(rest - rest / (1 + VAT_RATE / 100)), text: 'מהבנק: ' + units + ' משלוחים' + (rest > 0 ? ' + ' + rest + '₪ תוספות כולל מע"מ' : ' · שולם במלואו') };
+      order.pay = { method: rest > 0 ? 'link' : 'bank', paid: rest <= 0, deal: null, bankUnits: units };
+    }
     const autoC = await autoAssign(s, order);
     await s.setJSON('o:' + order.id, order);
     const idx = await readIdx(s); idx.unshift(order.id); await s.setJSON('idx', idx.slice(0, 1000));
     const site = process.env.URL || url.origin;
     await waBg(waOrderText(order, '🆕 הזמנה חדשה באתר', site) + (autoC ? '\n🛵 שובץ אוטומטית: ' + autoC.name : ''), s);
-    return json(200, { id: order.id, token: order.token, trackUrl: `${site}/app.html#/track/${order.id}.${order.token}`, price: order.price });
+    return json(200, { id: order.id, token: order.token, trackUrl: `${site}/app.html#/track/${order.id}.${order.token}`, price: order.price, bank: order.bank ? { units: order.bank.units, left: order.bank.left } : null });
   }
 
   // ---------- לקוח: מעקב ----------
@@ -1180,6 +1264,40 @@ export default async (req, context) => {
     // ניהול קודי מנהל: רק למפתח
     if (a.startsWith('admin-manager') && role.role !== 'dev') return json(403, { error: 'רק המפתח יכול לנהל קודי מנהל' });
     // ---------- לידים ----------
+    if (a === 'admin-bank') {
+      const idx = (await s.get('bankIdx', { type: 'json' })) || [];
+      const banks = (await Promise.all(idx.slice(0, 300).map(ph => bankGet(s, ph)))).filter(Boolean).map(bankPub);
+      return json(200, { banks, reqs: ((await s.get('bankReqs', { type: 'json' })) || []).slice(0, 200), cfg: (await s.get('bankCfg', { type: 'json' })) || { pkgs: [], note: '' } });
+    }
+    if (a === 'admin-bank-cfg' && req.method === 'POST') {
+      const pk = (Array.isArray(body.pkgs) ? body.pkgs : []).slice(0, 12).map((p, i) => ({ id: str(p.id, 20) || 'P' + (i + 1), name: str(p.name, 40), qty: Math.max(1, Math.min(5000, parseInt(p.qty, 10) || 0)), price: r2(Math.max(0, Math.min(MAX_AMOUNT, Number(p.price) || 0))), monthly: !!p.monthly, on: p.on !== false })).filter(p => p.name && p.qty && p.price);
+      await s.setJSON('bankCfg', { pkgs: pk, note: str(body.note, 300) }); return json(200, { ok: true, pkgs: pk });
+    }
+    if (a === 'admin-bank-add' && req.method === 'POST') {
+      const ph = ilPhone(str(body.phone, 20)), units = parseInt(body.units, 10) || 0;
+      if (!ph) return json(400, { error: 'מספר נייד לא תקין' }); if (!units || Math.abs(units) > 5000) return json(400, { error: 'כמות לא תקינה' });
+      const cur = await bankGet(s, ph); if (units < 0 && (!cur || cur.balance + units < 0)) return json(400, { error: 'אין מספיק יחידות להורדה' });
+      const r = await bankCredit(s, ph, str(body.name, 60), units, (units > 0 ? 'הוספה ע"י מנהל' : 'הורדה ע"י מנהל') + (str(body.note, 80) ? ' · ' + str(body.note, 80) : '') + ' (' + (role.name || role.role) + ')', null);
+      return json(200, { ok: true, bank: bankPub(r.b), code: r.code });
+    }
+    if (a === 'admin-bank-plan' && req.method === 'POST') {
+      const ph = ilPhone(str(body.phone, 20)); if (!ph) return json(400, { error: 'מספר נייד לא תקין' });
+      const type = body.type === 'monthly' ? 'monthly' : 'once', qty = Math.max(0, Math.min(5000, parseInt(body.qty, 10) || 0)), day = Math.max(1, Math.min(28, parseInt(body.day, 10) || new Date().getDate()));
+      const cur = await bankGet(s, ph), plan = type === 'monthly' ? { type, qty, day, active: body.active !== false, next: (cur && cur.plan && cur.plan.next) || addMonth(Date.now(), day) } : { type: 'once', qty, active: false };
+      const r = await bankCredit(s, ph, str(body.name, 60), 0, '', plan); return json(200, { ok: true, bank: bankPub(r.b), code: r.code });
+    }
+    if (a === 'admin-bank-code' && req.method === 'POST') {
+      const ph = ilPhone(str(body.phone, 20)), b = ph && await bankGet(s, ph); if (!b) return json(404, { error: 'לא נמצא' });
+      const nc = await bankNewCode(ph); b.codeHash = nc.hash; b.fails = 0; b.lockUntil = 0; await s.setJSON('bank:' + ph, b); return json(200, { ok: true, code: nc.code });
+    }
+    if (a === 'admin-bank-activate' && req.method === 'POST') {
+      const list = (await s.get('bankReqs', { type: 'json' })) || [], it = list.find(x => x.id === str(body.id, 30));
+      if (!it) return json(404, { error: 'לא נמצא' }); if (it.st === 'done') return json(400, { error: 'הבקשה כבר הופעלה' });
+      const plan = it.monthly ? { type: 'monthly', qty: it.qty, day: Math.min(28, new Date().getDate()), active: true, next: addMonth(Date.now(), Math.min(28, new Date().getDate())) } : null;
+      const r = await bankCredit(s, it.phone, it.name, it.qty, 'רכישה ' + it.id + ' · ' + it.pkgName + ' (' + it.price + '₪)', plan);
+      it.st = 'done'; it.doneAt = Date.now(); await s.setJSON('bankReqs', list);
+      return json(200, { ok: true, bank: bankPub(r.b), code: r.code });
+    }
     if (a === 'admin-mkt') {
       const reg = (await s.get('mkt', { type: 'json' })) || {}, all = Object.values(reg).sort((x, y) => (y.out || y.at) - (x.out || x.at));
       return json(200, { active: all.filter(r => !r.out && r.at), removed: all.filter(r => r.out) });

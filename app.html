@@ -525,7 +525,7 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
         <ul class="qlist" id="qList"><li class="muted">בוחרים איסוף, מסירה וחבילות, והמחיר מחושב אוטומטית.</li></ul>
         <p class="vatpill">🧾 המחיר כולל מע״מ <b>18%</b></p>
         <label class="chk"><input type="checkbox" id="oTerms"><span>קראתי ואני מסכים/ה ל<a href="#" data-goto="terms">תקנון השירות ולתקנון הביטול</a></span></label>
-        <p class="err" id="oErr" role="alert"></p>
+        <label class="chk"><input type="checkbox" id="oBank"><span>לשלם מ<b>בנק המשלוחים</b> שלי (לפי הנייד בכרטיס)</span></label><div class="field" id="oBankF" hidden><label for="oBankCode">קוד בנק (6 ספרות)</label><input id="oBankCode" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="one-time-code"><small class="muted">מקומי ועד 30 ק"מ = יחידה, מעל 30 ק"מ ורמלה-לוד = 2 יחידות לחבילה. תוספת דחיפות משולמת בנפרד.</small></div><p class="err" id="oErr" role="alert"></p>
         <button type="button" class="btn primary block paybtn" id="oPay" disabled>💳 תשלום באשראי</button>
         <p class="muted small" style="text-align:center;margin:8px 0 0">תשלום בדף המאובטח של HYP: אשראי, bit, Apple Pay או Google Pay. הסכום מועתק לבד, ומדביקים אותו בדף התשלום.</p>
       </div>
@@ -790,7 +790,10 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
     <details class="card biz" id="ldCard"><summary><h2>📨 לידים</h2><span class="badge" id="ldN"></span></summary>
       <p class="muted small">פניות מהטופס "נחזור אליכם" באתר. כל ליד חדש נשלח גם לוואטסאפ.</p>
       <div class="seg" id="ldSeg"><button type="button" class="on" data-lf="new">חדשים</button><button type="button" data-lf="contacted">בטיפול</button><button type="button" data-lf="done">נסגרו</button></div>
-      <div id="ldList"></div></details><details class="card biz" id="mkCard"><summary><h2>📣 דיוור וביטולים</h2><span class="badge" id="mkN"></span></summary>
+      <div id="ldList"></div></details><details class="card biz" id="bkCard"><summary><h2>🏦 בנק משלוחים</h2><span class="badge" id="bkN"></span></summary>
+<p class="muted small">לקוח קונה מראש כמות משלוחים, וכל הזמנה שמשולמת "מהבנק" מורידה ממנו: מקומי ועד 30 ק"מ = יחידה, מעל 30 ק"מ, רמלה-לוד ו-VIP = 2 יחידות לחבילה. יחידות לא פוקעות.</p>
+<div class="seg" id="bkSeg"><button type="button" class="on" data-bf="reqs">בקשות רכישה</button><button type="button" data-bf="banks">בנקים</button><button type="button" data-bf="cfg">חבילות ומחירים</button></div>
+<div id="bkView"></div></details><details class="card biz" id="mkCard"><summary><h2>📣 דיוור וביטולים</h2><span class="badge" id="mkN"></span></summary>
 <p class="muted small">רק מי שסימן הסכמה לדיוור מופיע כאן. מי שביקש הסרה יוצא מהרשימה מיד ולא מופיע. כל הודעה נבנית אוטומטית לפי החוק: המילה "פרסומת" בהתחלה, פרטי העסק וקישור הסרה אישי.</p>
 <div class="field"><label for="mkSubj">נושא (למייל)</label><input id="mkSubj" maxlength="80" placeholder="לדוגמה: 10% הנחה על משלוחים השבוע"></div>
 <div class="field"><label for="mkMsg">תוכן ההודעה</label><textarea id="mkMsg" maxlength="700" rows="4" placeholder="מה המבצע או העדכון?"></textarea></div>
@@ -1193,7 +1196,7 @@ function orderSummary(o,q){var m=myCard().card;return ['שלום לירון! �
 function mixTxt(pk){return [pk.s&&pk.s+' × קטנה',pk.m&&pk.m+' × בינונית',pk.l&&pk.l+' × גדולה'].filter(Boolean).join(', ');}
 $('oPay').addEventListener('click',function(){var b=this,e=$('oErr'),m=myCard();e.textContent='';if(missing()||!m||!m.card)return;
   var c=m.card,coord=QT.state!=='ok';
-  var body={custId:m.id,custToken:m.token,name:(c.rep?c.rep.name:c.name)+(c.biz?' ('+c.biz+')':''),phone:c.rep?c.rep.phone:c.phone,sender:c.rep?c.rep.name:c.name,payer:'sender',payMethod:coord?'pending':'link',
+  var body={custId:m.id,custToken:m.token,name:(c.rep?c.rep.name:c.name)+(c.biz?' ('+c.biz+')':''),phone:c.rep?c.rep.phone:c.phone,sender:c.rep?c.rep.name:c.name,payer:'sender',payMethod:coord?'pending':($('oBank').checked?'bank':'link'),bankCode:$('oBank').checked?$('oBankCode').value.trim():'',bankPhone:c.phone,
     fromCity:$('oFromCity').value,fromStreet:$('oFromStreet').value.trim(),toCity:$('oToCity').value,toStreet:$('oToStreet').value.trim(),
     receiver:$('oRName').value.trim()+' · '+$('oRPhone').value.trim(),kind:OS.kind,pkgs:OS.pk,details:$('oNotes').value.trim()};
   var sum={mix:mixTxt(OS.pk),kind:OS.kind,from:body.fromStreet+', '+body.fromCity,to:body.toStreet+', '+body.toCity,rec:body.receiver,notes:body.details,price:coord?'מחיר: בתיאום':'💰 '+nis(QT.total)+' כולל מע״מ '+QT.vatRate+'% (לפני מע״מ '+nis(QT.net)+')'+(QT.custom?' · מחיר מוסכם':'')};
@@ -1201,6 +1204,7 @@ $('oPay').addEventListener('click',function(){var b=this,e=$('oErr'),m=myCard();
   var waWin=coord?window.open('','_blank'):null;
   api('a=create',body).then(function(j){
     if(coord){var u='https://wa.me/'+BIZ_WA+'?text='+encodeURIComponent(orderSummary(j,sum));if(waWin)waWin.location.href=u;else location.href=u;toast('ההזמנה נשמרה · '+j.id);resetOrder();tab('orders');api('a=cust-me&id='+m.id+'&t='+m.token).then(function(x){cuOrders=x.orders||[];renderOrders()});return;}
+    if(j.bank){var rest=j.price&&j.price.total||0;toast('ירדו מהבנק '+j.bank.units+' · נשארו '+j.bank.left);if(rest<=0){resetOrder();tab('orders');api('a=cust-me&id='+m.id+'&t='+m.token).then(function(x){cuOrders=x.orders||[];renderOrders()});return}b.textContent='פותחים תשלום לתוספת…';hypPay(rest,j.id);return}
     b.textContent='פותחים דף תשלום מאובטח…';
     hypPay(QT.total,j.id);
   }).catch(function(x){if(waWin)try{waWin.close()}catch(_){}e.textContent=x.message||'ההזמנה לא נשמרה. נסו שוב.';payState();});});
@@ -1988,6 +1992,40 @@ document.addEventListener('DOMContentLoaded',function(){var c=$i('mkCard');if(!c
   if(a.hasAttribute('data-send'))a.href='https://wa.me/972'+cc.replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent(body(cc));
   else{e.preventDefault();location.href='mailto:'+cc+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body(cc))}});
 });})();</script>
-<script src="/assets/consent.js" defer></script>
+<script>(function(){var $i=function(i){return document.getElementById(i)},V='reqs',D={banks:[],reqs:[],cfg:{pkgs:[],note:''}};
+function devApi(q,b){var t='';try{t=JSON.parse(localStorage.getItem('dtok')||'""')}catch(e){}return fetch('/.netlify/functions/app-api?'+q,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-admin-token':t},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function d8(t){return t?new Date(t).toLocaleDateString('he-IL'):''}
+function wa(ph,txt){return 'https://wa.me/972'+String(ph).replace(/^0/,'')+'?text='+encodeURIComponent(txt)}
+function codeMsg(b,code){return 'שלום '+(b.name||'')+', בנק המשלוחים שלך בלירון משלוחים פעיל ✅\nיתרה: '+b.balance+' משלוחים\nקוד הבנק שלך: '+code+'\nבהזמנה באתר בוחרים "מבנק המשלוחים שלי" וכותבים את הקוד. בדיקת יתרה: https://www.liron-delivery.com/#bank'}
+function showCode(b,code){if(!code)return '';return '<div style="margin:8px 0;padding:10px;border-radius:10px;background:rgba(34,197,94,.12)">קוד בנק: <b dir="ltr">'+code+'</b> (מוצג רק עכשיו) <a class="btn ghost" target="_blank" rel="noopener" href="'+wa(b.phone,codeMsg(b,code))+'">שליחת הקוד ללקוח בוואטסאפ</a></div>'}
+var flash='';
+function render(){var v=$i('bkView'),h=flash;flash='';var nr=D.reqs.filter(function(r){return r.st!=='done'}).length;$i('bkN').textContent=nr?nr+' ממתינות':'';
+ if(V==='reqs'){if(!D.reqs.length)h+='<p class="muted small">אין בקשות רכישה.</p>';D.reqs.forEach(function(r){h+='<div style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2)"><b>'+esc(r.id)+' · '+esc(r.pkgName)+'</b><br><span class="muted small">'+esc(r.name)+' · '+esc(r.phone)+' · '+r.qty+' משלוחים'+(r.monthly?' בחודש':'')+' · '+r.price+'₪ · '+d8(r.at)+'</span><br>'+(r.st==='done'?'<span class="muted small">✓ הופעל '+d8(r.doneAt)+'</span>':'<button type="button" class="btn" data-act="'+esc(r.id)+'">התשלום התקבל · הפעלה</button>')+'</div>'})}
+ else if(V==='banks'){h+='<div class="field"><label>הוספה ידנית לבנק (גם לקוח חדש)</label><div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:8px"><input id="baPh" placeholder="נייד" inputmode="tel"><input id="baNm" placeholder="שם (ללקוח חדש)"><input id="baU" placeholder="כמות" inputmode="numeric"></div><input id="baNote" placeholder="הערה (לא חובה)" style="margin-top:8px"><button type="button" class="btn" id="baGo" style="margin-top:8px">➕ הוספה לבנק</button></div>';
+  if(!D.banks.length)h+='<p class="muted small">עוד אין בנקים.</p>';
+  D.banks.forEach(function(b){var pl=b.plan&&b.plan.type==='monthly'?(b.plan.active?'הוראת קבע: '+b.plan.qty+' בחודש · מילוי הבא '+d8(b.plan.next):'הוראת קבע מושהית'):'בנק חד-פעמי';
+   h+='<div style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2)" data-ph="'+esc(b.phone)+'"><b>'+esc(b.name||'ללא שם')+' · '+esc(b.phone)+'</b> · <b style="color:#e3a700">'+b.balance+'</b> משלוחים<br><span class="muted small">'+pl+'</span><br><button type="button" class="btn ghost" data-add="1">+1</button> <button type="button" class="btn ghost" data-add="5">+5</button> <button type="button" class="btn ghost" data-add="10">+10</button> <button type="button" class="btn ghost" data-add="-1">−1</button> <button type="button" class="btn ghost" data-plan>הגדרת הוראת קבע</button> <button type="button" class="btn ghost" data-code>קוד חדש</button>'+(b.log&&b.log.length?'<details><summary class="muted small">תנועות אחרונות</summary><ul class="small">'+b.log.slice(0,10).map(function(l){return '<li>'+d8(l.at)+' · '+(l.d>0?'+':'')+l.d+' · '+esc(l.why)+'</li>'}).join('')+'</ul></details>':'')+'</div>'})}
+ else{var P=D.cfg.pkgs||[];h+='<p class="muted small">החבילות שמוצגות באתר תחת "בנק משלוחים". מחיר כולל מע"מ. סמנו "חודשי" להוראת קבע.</p><div id="pkRows">'+P.map(row).join('')+'</div><button type="button" class="btn ghost" id="pkAdd">➕ חבילה</button><div class="field"><label>הערה שמוצגת מתחת לחבילות (לא חובה)</label><input id="pkNote" value="'+esc(D.cfg.note||'')+'" maxlength="300"></div><button type="button" class="btn" id="pkSave">שמירה</button>'}
+ v.innerHTML=h}
+function row(p){p=p||{};return '<div class="pkr" style="display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:6px;align-items:center;margin-bottom:6px"><input placeholder="שם" value="'+esc(p.name||'')+'" data-k="name"><input placeholder="כמות" inputmode="numeric" value="'+(p.qty||'')+'" data-k="qty"><input placeholder="מחיר ₪" inputmode="decimal" value="'+(p.price||'')+'" data-k="price"><label class="small"><input type="checkbox" data-k="monthly"'+(p.monthly?' checked':'')+'> חודשי</label><button type="button" class="btn ghost" data-del>✕</button><input type="hidden" data-k="id" value="'+esc(p.id||'')+'"></div>'}
+function load(){devApi('a=admin-bank').then(function(j){D=j;render()}).catch(function(e){$i('bkView').textContent=e.message})}
+function bank(ph){return D.banks.filter(function(b){return b.phone===ph})[0]||{phone:ph}}
+document.addEventListener('DOMContentLoaded',function(){var c=$i('bkCard');if(!c)return;c.addEventListener('toggle',function(){if(c.open)load()});
+ $i('bkSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;V=b.getAttribute('data-bf');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()});
+ $i('bkView').addEventListener('click',function(e){var t=e.target,r;
+  if((r=t.closest('[data-act]'))){r.disabled=true;devApi('a=admin-bank-activate',{id:r.getAttribute('data-act')}).then(function(j){flash='<p>✅ הופעל: '+esc(j.bank.name)+' · יתרה '+j.bank.balance+'</p>'+(j.code?showCode(j.bank,j.code):'<p class="muted small">ללקוח כבר יש קוד בנק. הוא יכול להמשיך להשתמש בו.</p>');load()}).catch(function(x){alert(x.message);r.disabled=false});return}
+  if(t.id==='baGo'){var u=parseInt($i('baU').value,10);devApi('a=admin-bank-add',{phone:$i('baPh').value,name:$i('baNm').value,units:u,note:$i('baNote').value}).then(function(j){flash='<p>✅ נוסף. יתרה: '+j.bank.balance+'</p>'+showCode(j.bank,j.code);load()}).catch(function(x){alert(x.message)});return}
+  var wrap=t.closest('[data-ph]'),ph=wrap&&wrap.getAttribute('data-ph');
+  if(t.hasAttribute('data-add')){var n=parseInt(t.getAttribute('data-add'),10);devApi('a=admin-bank-add',{phone:ph,units:n}).then(load).catch(function(x){alert(x.message)});return}
+  if(t.hasAttribute('data-code')){if(!confirm('ליצור קוד בנק חדש? הקוד הישן יפסיק לעבוד.'))return;devApi('a=admin-bank-code',{phone:ph}).then(function(j){flash=showCode(bank(ph),j.code);render()}).catch(function(x){alert(x.message)});return}
+  if(t.hasAttribute('data-plan')){var q=prompt('כמה משלוחים להוסיף כל חודש? (0 = ביטול הוראת הקבע)',(bank(ph).plan&&bank(ph).plan.qty)||'');if(q===null)return;q=parseInt(q,10)||0;var dy=q?prompt('באיזה יום בחודש למלא? (1-28)',String(new Date().getDate()>28?1:new Date().getDate())):'1';if(dy===null)return;
+   devApi('a=admin-bank-plan',{phone:ph,type:q?'monthly':'once',qty:q,day:parseInt(dy,10)||1,active:!!q}).then(load).catch(function(x){alert(x.message)});return}
+  if(t.id==='pkAdd'){$i('pkRows').insertAdjacentHTML('beforeend',row());return}
+  if(t.hasAttribute('data-del')){t.closest('.pkr').remove();return}
+  if(t.id==='pkSave'){var P=[].map.call(document.querySelectorAll('#pkRows .pkr'),function(rw,i){var g=function(k){return rw.querySelector('[data-k="'+k+'"]')};return{id:g('id').value||('P'+Date.now().toString(36)+i),name:g('name').value.trim(),qty:+g('qty').value,price:+g('price').value,monthly:g('monthly').checked}});
+   devApi('a=admin-bank-cfg',{pkgs:P,note:$i('pkNote').value}).then(function(j){D.cfg={pkgs:j.pkgs,note:$i('pkNote').value};flash='<p>✅ נשמר. '+j.pkgs.length+' חבילות מוצגות באתר.</p>';render()}).catch(function(x){alert(x.message)})}
+ });});})();</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('oBank');if(c)c.addEventListener('change',function(){document.getElementById('oBankF').hidden=!c.checked})});</script><script src="/assets/consent.js" defer></script>
 </body>
 </html>
