@@ -1,0 +1,13 @@
+/* לירון משלוחים · בסיס צבע אחיד לכל האתר (כמו דף הבית): כחול לילה, ניאון תכלת וזהב */
+:root{--fx-bg:#050b18;--fx-ink:#eaf3ff;--fx-ink2:#a9bcd8;--fx-line:rgba(70,160,255,.22);--fx-cyan:#38c8ff;--fx-gold:#ffd12c;color-scheme:dark}
+html{background:#050b18!important}
+html body{background:radial-gradient(1200px 600px at 85% -10%,rgba(30,144,255,.18),transparent 60%),radial-gradient(900px 500px at 0% 40%,rgba(56,200,255,.08),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(139,92,246,.10),transparent 60%),#050b18!important;background-attachment:fixed!important;color:var(--fx-ink)!important}
+html body h1,html body h2,html body h3,html body h4{color:#fff}
+html body a:not([class]){color:#7fd6ff}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{background-color:rgba(4,10,24,.85)!important;color:#fff!important;border-color:rgba(56,200,255,.4)!important;box-shadow:0 0 14px -6px rgba(56,200,255,.55)}
+html body input::placeholder,html body textarea::placeholder{color:#7f93b2!important}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:var(--fx-gold)!important;box-shadow:0 0 0 3px rgba(255,209,44,.22),0 0 20px -4px rgba(255,209,44,.55)!important;outline:0}
+html body table th{background:rgba(30,144,255,.12)!important;color:#fff!important}
+html body table td,html body table th{border-color:var(--fx-line)!important}
+html body hr{border-color:var(--fx-line)!important}
+html body ::selection{background:rgba(56,200,255,.35)}

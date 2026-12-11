@@ -22,7 +22,8 @@ img,video,svg,canvas,iframe{max-width:100%}
 #about,.lme-vis{overflow-x:clip}
 section.hero,.stage{overflow-x:clip}
 @media (max-width:360px){.wrap.in{grid-template-columns:minmax(0,1fr)!important}.wrap.in>*{min-width:0}h1,h2{overflow-wrap:anywhere}table{display:block;overflow-x:auto;max-width:100%}.btn,a.btn{white-space:normal;max-width:100%;text-align:center}.ctas,.acts{flex-wrap:wrap}}
-</style><!--/LIGHTSKIP--></head><body>
+</style><!--/LIGHTSKIP--><link rel="stylesheet" href="/assets/theme.css"><meta name="theme-color" content="#050b18">
+</head><body>
 <main class="box" id="box"><div class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".3"></circle></svg></div><h1 id="t">בודקים את התשלום…</h1><p id="m">רק רגע.</p><dl id="d" hidden></dl><section id="trk" class="trk" hidden aria-live="polite"></section><div class="btns" id="b" hidden></div><p style="margin:18px 0 0"><a id="toCard" href="/app.html#/card" style="display:none;margin-bottom:14px;padding:14px 22px;border-radius:14px;background:#ffd12c;color:#0a0a0a;font-weight:900;text-decoration:none">👤 חזרה לכרטיס הלקוח שלי</a><br><a href="https://www.liron-delivery.com/" style="color:#7e6200;font-weight:800">🏠 יציאה לדף הראשי</a><script>try{if(new URLSearchParams(location.search).get("back")==="app")document.getElementById("toCard").style.display="inline-block"}catch(e){}</script></p></main>
 <script>
 if(window.top!==window.self){try{window.top.location.href=location.href}catch(e){}}
@@ -180,4 +181,5 @@ function showTrk(url,info){
   }).catch(function(){})}
   load();setInterval(load,30000);
 }
-</script></body></html>
+</script><script src="/assets/theme.js" defer></script>
+</body></html>
