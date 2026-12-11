@@ -4,7 +4,7 @@
 //   CARDCOM_API_NAME  – שם ה-API
 // המחיר מחושב כאן מחדש לפי הערים, כך שאי אפשר לשנות אותו מהדפדפן.
 
-import { getStore } from '@netlify/blobs';
+import { getStore } from './lib/datastore.mjs';
 
 const CITIES = {
   'אשקלון': 0, 'ברכיה': 5, 'בת הדר': 6, 'גיאה': 6, 'הודיה': 7, 'מבקיעים': 7, 'זיקים': 8, 'באר גנים': 8, 'ניצן': 8,

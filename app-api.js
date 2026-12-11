@@ -1,7 +1,7 @@
 // שרת האפליקציה של לירון משלוחים: הזמנות, סטטוסים ומיקום חי של השליח.
 // הנתונים נשמרים ב-Netlify Blobs (אחסון מובנה של Netlify, בלי שרת נוסף).
 // משתנה סביבה נדרש ב-Netlify: COURIER_PIN – קוד הכניסה לשליח.
-import { getStore } from '@netlify/blobs';
+import { getStore, migrateChunk, dbStats, dbCsv } from './lib/datastore.mjs';
 
 const CITIES = {
   'אשקלון': 0, 'ברכיה': 5, 'בת הדר': 6, 'גיאה': 6, 'הודיה': 7, 'מבקיעים': 7, 'זיקים': 8, 'באר גנים': 8, 'ניצן': 8,
@@ -1272,6 +1272,19 @@ export default async (req, context) => {
     if (!role) { await sleep(400); return json(401, { error: 'צריך להתחבר מחדש' }); }
     // ניהול קודי מנהל: רק למפתח
     if (a.startsWith('admin-manager') && role.role !== 'dev') return json(403, { error: 'רק המפתח יכול לנהל קודי מנהל' });
+    // ---------- מסד נתונים ----------
+    if (a === 'admin-db') { try { return json(200, await dbStats()); } catch (e) { console.error('db stats', e); return json(500, { error: 'לא הצלחנו לקרוא את מסד הנתונים' }); } }
+    if (a === 'admin-db-migrate' && req.method === 'POST') {
+      if (role.role !== 'dev') return json(403, { error: 'רק המנהל הראשי' });
+      try { return json(200, await migrateChunk(7000)); } catch (e) { console.error('db migrate', e); return json(500, { error: 'ההעברה נכשלה, נסו שוב' }); }
+    }
+    if (a === 'admin-db-csv') {
+      if (role.role !== 'dev') return json(403, { error: 'רק המנהל הראשי יכול לייצא נתונים' });
+      const w = String(url.searchParams.get('t') || ''); const csv = await dbCsv(w);
+      if (csv == null) return json(404, { error: 'אין נתונים לייצוא' });
+      secLog('db export ' + w, ip, role.name);
+      return new Response(csv, { status: 200, headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="liron-' + w + '-' + new Date().toISOString().slice(0, 10) + '.csv"', 'cache-control': 'no-store' } });
+    }
     // ---------- לידים ----------
     if (a === 'admin-bank') {
       const idx = (await s.get('bankIdx', { type: 'json' })) || [];

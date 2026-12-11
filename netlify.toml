@@ -47,6 +47,18 @@
   force = true
 
 [[redirects]]
+  from = "/lib/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/db-sync.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/app-api.js"
   to = "/404.html"
   status = 404

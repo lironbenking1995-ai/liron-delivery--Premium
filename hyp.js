@@ -3,7 +3,7 @@
 // GET ?a=verify&<הפרמטרים ש-HYP מחזירה לדף האישור> → בודק מול HYP שהתשלום אמיתי ומסמן את ההזמנה כשולמה.
 // צריך ב-Netlify: HYP_KEY (מפתח API) ו-HYP_PASSP (סיסמת API). HYP_MASOF לא חובה (ברירת מחדל: המסוף של לירון).
 // בלי המפתחות האלה הפונקציה מחזירה fallback, והאתר עובר לקישור התשלום הקבוע (הלקוח מזין את הסכום בעצמו).
-import { getStore } from '@netlify/blobs';
+import { getStore } from './lib/datastore.mjs';
 
 const P = 'https://pay.hyp.co.il/p/';
 const MASOF = () => process.env.HYP_MASOF || '5604214327';

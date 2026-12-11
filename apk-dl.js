@@ -6,7 +6,7 @@
 //   APK_PASS  = הסיסמה (לפחות 6 תווים)
 //   (אפשר גם כמה משתמשים: APK_USERS = "שם:סיסמה,שם2:סיסמה2")
 // לעולם לא לכתוב אותם בתוך הקוד.
-import { getStore } from '@netlify/blobs';
+import { getStore } from './lib/datastore.mjs';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import path from 'node:path';

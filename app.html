@@ -799,7 +799,12 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
 <div class="field"><label for="mkMsg">תוכן ההודעה</label><textarea id="mkMsg" maxlength="700" rows="4" placeholder="מה המבצע או העדכון?"></textarea></div>
 <p class="muted small">תצוגה מקדימה:</p><pre id="mkPrev" style="white-space:pre-wrap;background:rgba(127,127,127,.1);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;margin:0 0 10px"></pre>
 <div class="seg" id="mkSeg"><button type="button" class="on" data-mf="active">ברשימה</button><button type="button" data-mf="removed">הוסרו</button><button type="button" data-mf="cancels">בקשות ביטול</button></div>
-<div id="mkList"></div></details>
+<div id="mkList"></div></details><details class="card biz" id="dbCard"><summary><h2>🗄️ מסד נתונים</h2><span class="badge" id="dbN"></span></summary>
+<p class="muted small">כל המידע של האתר שמור במסד נתונים מסודר: הזמנות, לקוחות, בנק משלוחים, שליחים, ביקורות, לידים, קופונים וביטולים. פריט שיורד מרשימה עובר לארכיון ונשמר 7 שנים, ופניות (לידים) נמחקות אחרי שנה לפי מדיניות הפרטיות. מידע זמני (קודי אימות, התחברויות, מיקום חי) נמחק לבד אחרי התוקף.</p>
+<div id="dbView" class="muted small">טוען…</div>
+<p class="muted small" style="margin-top:12px">ייצוא לאקסל (קובץ CSV):</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn ghost" data-csv="orders">הזמנות</button><button type="button" class="btn ghost" data-csv="customers">לקוחות</button><button type="button" class="btn ghost" data-csv="bank">בנק משלוחים</button><button type="button" class="btn ghost" data-csv="leads">לידים</button><button type="button" class="btn ghost" data-csv="reviews">ביקורות</button></div>
+</details>
     <details class="card biz" id="cpCard"><summary><h2>🎟 קופונים ומבצעים</h2><span class="badge" id="cpN"></span></summary>
       <p class="muted small">קוד שהלקוח מקליד בהזמנת משלוח או בחנות. ההנחה מחושבת בשרת ומחויבת בדיוק.</p>
       <div class="bgrid"><label>קוד<input id="cpCode" maxlength="24" dir="ltr" placeholder="WELCOME10" autocapitalize="characters"></label>
@@ -1899,6 +1904,25 @@ document.addEventListener('DOMContentLoaded',function(){var c=$i('mkCard');if(!c
   if(a.hasAttribute('data-send'))a.href='https://wa.me/972'+cc.replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent(body(cc));
   else{e.preventDefault();location.href='mailto:'+cc+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body(cc))}});
 });})();</script>
+<script>(function(){var $i=function(i){return document.getElementById(i)};
+function tok(){try{return JSON.parse(localStorage.getItem('dtok')||'""')}catch(e){return ''}}
+function api(q,b){return fetch('/.netlify/functions/app-api?'+q,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-admin-token':tok()},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
+var NM={orders:'הזמנות',customers:'לקוחות',bank_accounts:'חשבונות בנק משלוחים',couriers:'שליחים',managers:'מנהלים',reviews:'ביקורות',products:'מוצרים בחנות',product_images:'תמונות מוצרים',leads:'לידים',coupons:'קופונים',cancel_requests:'בקשות ביטול',bank_requests:'בקשות לבנק',coupon_seeds:'קופונים אוטומטיים',lookups:'אינדקסים',settings:'הגדרות',temp_data:'מידע זמני',kv:'שונות'};
+function n(x){return Number(x||0).toLocaleString('he-IL')}
+function render(d){var v=$i('dbView');if(!d.enabled){$i('dbN').textContent='';v.innerHTML='<p>מסד הנתונים עוד לא פעיל באתר, והמידע נשמר באחסון הקודם. הוא יופעל אוטומטית אחרי העלאה לאתר.</p>';return}
+ var m=d.migration||{},h='';$i('dbN').textContent=m.done?'פעיל':'מעביר מידע…';
+ h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 10px">';
+ [['הזמנות',d.orders.n],['ב-30 יום אחרונים',d.orders.last30],['נמסרו',d.orders.delivered],['שולם (₪)',Math.round(d.orders.paid_sum)]].forEach(function(t){h+='<div style="padding:10px;border-radius:12px;background:rgba(127,127,127,.1)"><div class="muted small">'+t[0]+'</div><b style="font-size:1.25rem">'+n(t[1])+'</b></div>'});
+ h+='</div><p class="small">'+(m.done?'✅ כל המידע הישן הועבר למסד הנתונים ('+n(m.copied)+' רשומות).':'⏳ מעביר את המידע הישן: '+n(m.seen)+(m.total?' מתוך '+n(m.total):'')+'. ההעברה ממשיכה לבד כל 10 דקות. <button type="button" class="btn ghost" id="dbMig">להעביר עכשיו</button>')+'</p>';
+ h+='<details style="margin-top:6px"><summary class="small">כמה רשומות יש בכל טבלה</summary><table style="width:100%;font-size:.9rem;margin-top:6px">';
+ Object.keys(d.counts).forEach(function(k){var c=d.counts[k];h+='<tr><td>'+(NM[k]||k)+'</td><td style="text-align:left">'+(typeof c==='object'?n(c.active)+(c.archived?' <span class="muted">+ '+n(c.archived)+' בארכיון</span>':''):n(c))+'</td></tr>'});
+ h+='</table></details>';v.innerHTML=h;
+ var b=$i('dbMig');if(b)b.onclick=function(){b.disabled=true;b.textContent='מעביר…';(function step(){api('a=admin-db-migrate',{}).then(function(r){if(r.done)load();else{b.textContent='מעביר… '+n(r.seen)+(r.total?' / '+n(r.total):'');step()}}).catch(function(e){b.disabled=false;b.textContent=e.message})})()}}
+function load(){api('a=admin-db').then(render).catch(function(e){$i('dbView').textContent=e.message})}
+document.addEventListener('DOMContentLoaded',function(){var c=$i('dbCard');if(!c)return;c.addEventListener('toggle',function(){if(c.open)load()});
+ c.addEventListener('click',function(e){var b=e.target.closest('[data-csv]');if(!b)return;var t=b.getAttribute('data-csv'),old=b.textContent;b.disabled=true;b.textContent='מכין…';
+  fetch('/.netlify/functions/app-api?a=admin-db-csv&t='+t,{headers:{'x-admin-token':tok()},cache:'no-store'}).then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.error||'שגיאה')});return r.blob()}).then(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='liron-'+t+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}).catch(function(e){alert(e.message)}).finally(function(){b.disabled=false;b.textContent=old})})});
+})();</script>
 <script>(function(){var $i=function(i){return document.getElementById(i)},V='reqs',D={banks:[],reqs:[],cfg:{pkgs:[],note:''}};
 function devApi(q,b){var t='';try{t=JSON.parse(localStorage.getItem('dtok')||'""')}catch(e){}return fetch('/.netlify/functions/app-api?'+q,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-admin-token':t},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

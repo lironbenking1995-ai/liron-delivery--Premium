@@ -1,6 +1,6 @@
 // בודק מול קארדקום אם תשלום הצליח.
 // דף האישור קורא לזה עם lowprofilecode שקארדקום מוסיפה לכתובת, וקארדקום שולחת לכאן גם עדכון (webhook).
-import { getStore } from '@netlify/blobs';
+import { getStore } from './lib/datastore.mjs';
 const API = 'https://secure.cardcom.solutions/api/v11/LowProfile/GetLpResult';
 
 // מסמן את ההזמנה באפליקציה כשולמה
