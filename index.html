@@ -2330,6 +2330,27 @@ html body .svcsw .sw em{background:linear-gradient(90deg,#8b5cf6,#38c8ff)!import
 @keyframes swNew{50%{transform:scale(1.08)}}
 @media(max-width:640px){html body .svcsw .sw{font-size:.95rem!important;padding:0 10px!important;min-height:46px!important}html body header.top .navbtns .nav-c{padding:0 13px 0 12px!important;min-height:40px!important;font-size:.92rem!important}}
 @media(prefers-reduced-motion:reduce){html body header.top::after,html body .svcsw .sw-in::before,html body .svcsw .sw-k::after,html body .svcsw .sw em{animation:none!important}}
+
+/* --- לפי העיצוב ששלחת: מסגרת זהב פועמת, ברק חי בכפתורים, נדנוד אימוג'י, כפתורי אייקון מגיבים --- */
+html body header.top{border-bottom:1px solid rgba(56,200,255,.22)!important;box-shadow:0 10px 40px -20px #38c8ff!important}
+html body header.top .brand img{border-radius:16px!important;padding:2px;background:linear-gradient(135deg,#ffe27a,#ffd12c 45%,#c98a00)!important;box-shadow:0 0 18px rgba(255,209,44,.55)!important;animation:hpPulse 2.6s ease-in-out infinite}
+@keyframes hpPulse{50%{box-shadow:0 0 30px rgba(255,209,44,.95),0 0 60px rgba(255,209,44,.35)!important}}
+html body header.top .navbtns .nav-c{background-size:250% 100%,100% 100%!important;animation:hpLive 3.2s ease-in-out infinite}
+html body header.top .navbtns .nav-cu{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 48%,transparent 60%),linear-gradient(270deg,#38c8ff,#1e7bff)!important}
+html body header.top .navbtns .nav-c:not(.nav-cu){background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 48%,transparent 60%),linear-gradient(270deg,#ffe27a,#ffd12c 50%,#d99a00)!important;animation-delay:1.2s}
+html body header.top .navbtns .nav-c:not(.nav-cu){-webkit-text-fill-color:#1a1400!important}html body header.top .navbtns .nav-cu{-webkit-text-fill-color:#fff!important}
+@keyframes hpLive{0%,55%{background-position:130% 0,0 0}100%{background-position:-130% 0,0 0}}
+html body header.top .navbtns .nav-c:not(.nav-cu)::before{display:inline-block;animation:hpWiggle 2.4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes hpWiggle{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-12deg)}74%{transform:rotate(10deg)}82%{transform:rotate(-6deg)}90%{transform:rotate(4deg)}}
+html body header.top .sbtn,html body header.top .mbtn{border:1px solid rgba(56,200,255,.4)!important;background:rgba(18,26,48,.6)!important;color:#38c8ff!important;backdrop-filter:blur(8px);transition:transform .18s ease,box-shadow .25s ease!important}
+html body header.top .sbtn:hover,html body header.top .mbtn:hover{transform:scale(1.1);box-shadow:0 0 18px rgba(56,200,255,.7)!important}
+html body header.top .sbtn:active,html body header.top .mbtn:active{transform:scale(.9)}
+html body .svcsw .sw-in{box-shadow:0 0 0 1px rgba(56,200,255,.12),0 0 34px -8px rgba(56,200,255,.65),0 0 34px -12px rgba(139,92,246,.6)!important}
+html body .svcsw .sw.on::before{display:inline-block;animation:hpWiggle 2.6s ease-in-out infinite .6s}
+html body .svcsw .sw.web span{text-shadow:0 0 10px rgba(56,200,255,.8)!important}
+html body .svcsw .sw em{animation:hpPulseN 2s ease-in-out infinite!important}
+@keyframes hpPulseN{50%{transform:scale(1.08);box-shadow:0 0 18px rgba(56,200,255,.95)}}
+@media(prefers-reduced-motion:reduce){html body header.top .brand img,html body header.top .navbtns .nav-c,html body header.top .navbtns .nav-c::before,html body .svcsw .sw.on::before,html body .svcsw .sw em{animation:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/btnfx.css"><script src="/assets/btnfx.js" defer></script>
 </body></html>
