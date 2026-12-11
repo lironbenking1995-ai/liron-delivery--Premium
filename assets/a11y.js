@@ -26,6 +26,10 @@ guide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 mask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="3" width="19" height="18" rx="3"/><path d="M2.5 9.5h19M2.5 14.5h19"/><path d="M2.5 3h19v6.5h-19zM2.5 14.5h19V21h-19z" fill="currentColor" opacity=".35" stroke="none"/></svg>',
 focus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg>',
 tts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',
+mega:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9.5h4l9-5v15l-9-5H3z"/><path d="M7.5 14.5l1.8 5.5h2.6l-1.6-5"/><rect x="18" y="9.5" width="3" height="5" rx="1.2"/></svg>',
+sync:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8"/><path d="M20 20v-4.5h-4.5"/></svg>',
+menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h7M3 18h9"/><path d="M15 10h2.5l3-2.5v9l-3-2.5H15z"/></svg>',
 x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
 hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>',
@@ -35,10 +39,10 @@ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 var GROUPS=[
 ['התאמות תוכן',[['fs','טקסט גדול יותר','fs',4,['110%','125%','140%','160%']],['lh','גובה שורה','lh',3,['1.6','1.9','2.2']],['ls','ריווח אותיות','ls',3,['קל','בינוני','רחב']],['al','יישור טקסט','al',3,['לימין','למרכז','לשמאל']],['font','גופן קריא','font',0],['heads','הדגשת כותרות','heads',0]]],
 ['ויזואלי',[['ct','ניגודיות','ct',3,['כהה','בהירה','הפוכה']],['sat','רוויה','sat',2,['נמוכה','גבוהה']],['gray','גווני אפור','gray',0],['noimg','הסתר תמונות','noimg',0],['still','השהה אנימציות','still',0],['cursor','סמן גדול','cursor',0]]],
-['אוריינטציה',[['links','הדגש קישורים','links',0],['struct','מבנה עמוד','struct',-1],['guide','מדריך קריאה','guide',0],['mask','מסכת קריאה','mask',0],['focus','הדגשת מיקוד','focus',0],['tts','הקראת טקסט','tts',0]]]
+['אוריינטציה',[['links','הדגש קישורים','links',0],['struct','מבנה עמוד','struct',-1],['guide','מדריך קריאה','guide',0],['mask','מסכת קריאה','mask',0],['focus','הדגשת מיקוד','focus',0],['rd','הקראת תפריטים','menu',0],['tts','הקראת טקסט','tts',0]]]
 ];
 var LV={},ALL=[];GROUPS.forEach(function(g){g[1].forEach(function(r){LV[r[0]]=r;if(r[3]>=0)ALL.push(r[0])})});
-if(!('speechSynthesis' in window))GROUPS[2][1].pop();
+if(!('speechSynthesis' in window))GROUPS[2][1]=GROUPS[2][1].filter(function(r){return r[0]!=='tts'&&r[0]!=='rd'});
 
 var NP=':not(#a11yPanel):not(#a11yPanel *):not(#a11yBtn):not(#a11yBtn *):not(#a11yMask *)';
 var css=''+
@@ -68,10 +72,14 @@ var css=''+
 '#a11yPanel .a1rw .a1go{flex:none;width:24px;height:24px;color:#8a8da0;transform:scaleX(-1)}'+
 '#a11yPanel .a1rw.a1on{background:#e6e9ff;border-color:#3145dd}#a11yPanel .a1rw.a1on .a1ri{background:#3145dd;color:#fff}#a11yPanel .a1rw.a1on .a1tg{background:#3145dd}#a11yPanel .a1rw.a1on .a1tg::after{right:23px}'+
 '#a11yPanel button:focus-visible,#a11yPanel a:focus-visible{outline:3px solid #ff9800;outline-offset:2px}'+
-'#a11yPanel .a1ft{flex:none;display:flex;justify-content:center;gap:12px;padding:12px 14px;background:#f6f7fc;border-top:1px solid #e1e3ee}'+
-'#a11yPanel .a1pb{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 22px;border:1.5px solid #8b8fa3;border-radius:24px;background:#fff;color:#1c1f2e;-webkit-text-fill-color:#1c1f2e;font:500 17px inherit;font-family:inherit;cursor:pointer}#a11yPanel .a1pb svg{width:24px;height:24px}#a11yPanel .a1pb:hover{background:#eef0fb}'+
-'#a11yPanel .a1bt{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(100deg,#1c2a9c,#2a3cc8);color:#dfe4ff;font-size:13.5px}'+
-'#a11yPanel .a1bt a{color:#fff;-webkit-text-fill-color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}#a11yPanel .a1bt kbd{font:700 12px inherit;font-family:inherit;padding:1px 6px;border-radius:6px;background:#ffffff26;color:#fff}'+
+'#a11yPanel .a1ft{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:16px 18px 10px;background:#05060c;color:#fff}'+
+'#a11yPanel .a1fa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:6px;border:0;border-radius:16px;background:transparent;color:#fff;-webkit-text-fill-color:#fff;font:800 17px/1.15 inherit;font-family:inherit;text-decoration:none;cursor:pointer}#a11yPanel .a1fa span{line-height:1.15;text-align:center}#a11yPanel .a1fa svg{width:28px;height:28px;flex:none}#a11yPanel .a1fa:hover{background:#ffffff14}'+
+'#a11yPanel .a1mic{position:relative;width:76px;height:76px;border:0;border-radius:50%;background:#fff;color:#1e1f24;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 4px #ffffff22;transition:transform .15s,box-shadow .2s}#a11yPanel .a1mic svg{width:40px;height:40px}#a11yPanel .a1mic:active{transform:scale(.95)}'+
+'#a11yPanel .a1mic[aria-pressed="true"]{background:#ff3b5c;color:#fff;animation:a1pulse 1.4s ease-out infinite}@keyframes a1pulse{0%{box-shadow:0 0 0 0 #ff3b5c99}100%{box-shadow:0 0 0 22px #ff3b5c00}}'+
+'#a11yPanel .a1mic[disabled]{opacity:.45;cursor:not-allowed}'+
+'#a11yPanel .a1bt{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px 16px calc(14px + env(safe-area-inset-bottom));background:#05060c;color:#fff;font-size:14.5px;font-weight:600;text-align:center}'+
+'#a11yPanel .a1bt b{color:#fff;-webkit-text-fill-color:#fff;border-bottom:2px dashed #fff}#a11yPanel .a1bt kbd{font:700 12px inherit;font-family:inherit;padding:1px 6px;border-radius:6px;background:#ffffff26;color:#fff}'+
+'#a11yPanel .a1hh{width:40px;height:40px}#a11yPanel .a1hh svg{width:24px;height:24px}'+
 '#a11yPanel .a1sv{display:none}#a11yPanel.a1st .a1gps{display:none}#a11yPanel.a1st .a1sv{display:block}'+
 '#a11yPanel .a1sv .a1bk{display:inline-flex;align-items:center;gap:6px;margin:4px 4px 12px;padding:8px 14px;border:0;border-radius:18px;background:#fff;color:#3145dd;-webkit-text-fill-color:#3145dd;font:700 15px inherit;font-family:inherit;cursor:pointer}#a11yPanel .a1sv .a1bk svg{width:20px;height:20px}'+
 '#a11yPanel .a1sv ul{list-style:none;margin:0;padding:0}#a11yPanel .a1sv li button{width:100%;display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:12px 14px;border:0;border-radius:16px;background:#f1f2f6;color:#1c1f2e;-webkit-text-fill-color:#1c1f2e;font:500 15.5px inherit;font-family:inherit;cursor:pointer;text-align:right}#a11yPanel .a1sv li button:hover{background:#e6e9ff}'+
@@ -82,7 +90,7 @@ var css=''+
 '@media (prefers-reduced-motion:reduce){#a11yPanel,#a11yBtn,#a11yScrim{transition:none}}'+
 '#a11yGuide{position:fixed;left:0;right:0;height:14px;z-index:99980;pointer-events:none;background:#ffd12c66;border-top:3px solid #222;border-bottom:3px solid #222;display:none;top:40%}'+
 '#a11yMask{position:fixed;inset:0;z-index:99979;pointer-events:none;display:none}#a11yMask i{position:absolute;left:0;right:0;background:#000000b3}#a11yMask .t{top:0}#a11yMask .b{bottom:0}'+
-'#a11ySay{position:fixed;left:50%;bottom:18px;z-index:2147483603;transform:translateX(-50%);max-width:min(560px,calc(100vw - 24px));padding:10px 16px;border-radius:16px;background:#1c2a9c;color:#fff;font:600 14px Heebo,Arial,sans-serif;box-shadow:0 10px 30px #0006;display:none}'+
+'#a11ySay{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));z-index:2147483603;transform:translateX(-50%);max-width:min(560px,calc(100vw - 24px));padding:10px 16px;border-radius:16px;background:#1c2a9c;color:#fff;font:600 14px Heebo,Arial,sans-serif;box-shadow:0 10px 30px #0006;display:none}'+
 /* ---- התאמות ---- */
 'html.a11y-lh1 body *'+NP+'{line-height:1.6!important}html.a11y-lh2 body *'+NP+'{line-height:1.9!important}html.a11y-lh3 body *'+NP+'{line-height:2.2!important}'+
 'html.a11y-ls1 body *'+NP+'{letter-spacing:.05em!important;word-spacing:.1em!important}html.a11y-ls2 body *'+NP+'{letter-spacing:.1em!important;word-spacing:.16em!important}html.a11y-ls3 body *'+NP+'{letter-spacing:.16em!important;word-spacing:.24em!important}'+
@@ -113,14 +121,14 @@ var st=el('style',{id:'a11yCss2'});st.textContent=css;d.head.appendChild(st);
 var skip=el('a',{href:'#main',class:'a11y-skip',id:'a11ySkip'},'דילוג לתוכן הראשי');
 var btn=el('button',{type:'button',id:'a11yBtn','data-keep':'','data-rbw':'','aria-label':'תפריט נגישות','aria-haspopup':'dialog','aria-expanded':'false','aria-controls':'a11yPanel',title:'נגישות (Alt+A)'},'<span class="a1ic">'+ICON.hand+'</span><span class="a1on"></span>');
 var scrim=el('div',{id:'a11yScrim','aria-hidden':'true'});
-var h='<div class="a1hd"><span class="a1ic" aria-hidden="true">'+ICON.hand+'</span><h2 id="a11yTitle">נגישות</h2><button type="button" class="a1hx" id="a11yClose" aria-label="סגירת תפריט הנגישות">'+ICON.x+'</button></div><div class="a1bd"><div class="a1gps">';
+var h='<div class="a1hd"><span class="a1ic" aria-hidden="true">'+ICON.hand+'</span><h2 id="a11yTitle">נגישות</h2><button type="button" class="a1hx a1hh" id="a11yHide" aria-label="הסתרת כפתור הנגישות" title="הסתר את כפתור הנגישות">'+ICON.hide+'</button><button type="button" class="a1hx" id="a11yClose" aria-label="סגירת תפריט הנגישות">'+ICON.x+'</button></div><div class="a1bd"><div class="a1gps">';
 GROUPS.forEach(function(g){h+='<section class="a1gp" aria-label="'+g[0]+'"><h3>'+g[0]+'</h3>';g[1].forEach(function(r){var n=r[3];
  h+='<button type="button" class="a1rw" data-k="'+r[0]+'"'+(n===0?' role="switch" aria-checked="false"':'')+'><span class="a1ri" aria-hidden="true">'+ICON[r[2]]+'</span><span class="a1rt"><span class="a1rn">'+r[1]+'</span><span class="a1rs"></span></span>';
  if(n>0){h+='<span class="a1lv" data-n="'+n+'" aria-hidden="true">';for(var i=0;i<n;i++)h+='<i></i>';h+='</span>'}else if(n===0)h+='<span class="a1tg" aria-hidden="true"></span>';else h+='<span class="a1go" aria-hidden="true">'+ICON.back+'</span>';
  h+='</button>'});h+='</section>'});
 h+='</div><div class="a1sv"><button type="button" class="a1bk" id="a11yBack">'+ICON.back+'חזרה להגדרות</button><section class="a1gp"><h3>מבנה העמוד</h3><div id="a11yStruct"></div></section></div></div>';
-h+='<div class="a1ft"><button type="button" class="a1pb" id="a11yHide">'+ICON.hide+'הסתר</button><button type="button" class="a1pb" id="a11yReset">'+ICON.reset+'אפס</button></div>';
-h+='<div class="a1bt"><a href="/accessibility.html">הצהרת נגישות</a><span aria-hidden="true">·</span><span>פתיחה מהירה <kbd dir="ltr">Alt+A</kbd></span></div>';
+h+='<div class="a1ft"><button type="button" class="a1fa" id="a11yReset">'+ICON.sync+'<span>איפוס<br>הגדרות</span></button><button type="button" class="a1mic" id="a11yMic" aria-pressed="false" aria-label="פקודות קוליות: לחצו ואמרו פקודה, למשל הגדל טקסט או הקרא תפריט">'+ICON.mic+'</button><a class="a1fa" href="/accessibility.html">'+ICON.mega+'<span>הצהרת<br>נגישות</span></a></div>';
+h+='<div class="a1bt"><span id="a11yHint">לחצו על המיקרופון ואמרו <b>"עזרה"</b></span><span aria-hidden="true">·</span><span><kbd dir="ltr">Alt+A</kbd></span></div>';
 var pan=el('div',{id:'a11yPanel','data-keep':'','data-rbw':'',role:'dialog','aria-modal':'true','aria-labelledby':'a11yTitle',hidden:''},h);
 var guide=el('div',{id:'a11yGuide','aria-hidden':'true'}),mask=el('div',{id:'a11yMask','aria-hidden':'true'},'<i class="t"></i><i class="b"></i>'),say=el('div',{id:'a11ySay',role:'status','aria-live':'polite'});
 d.body.insertBefore(skip,d.body.firstChild);[btn,scrim,pan,guide,mask,say].forEach(function(e){d.body.appendChild(e)});
@@ -148,7 +156,7 @@ pan.addEventListener('click',function(e){var b=e.target.closest('.a1rw');if(!b)r
  if(k==='struct'){showStruct();return}
  var v=S[k]|0;S[k]=r[3]>0?(v>=r[3]?0:v+1):(v?0:1);
  if(k==='gray'&&S.gray)S.sat=0;if(k==='sat'&&S.sat)S.gray=0;
- save();apply();if(k==='tts'&&S.tts)speak('הקראת טקסט פעילה. לחצו על טקסט כדי לשמוע אותו')});
+ save();apply();if(k==='rd'&&S.rd){readMenu();return}if(k==='tts'&&S.tts)speak('הקראת טקסט פעילה. לחצו על טקסט כדי לשמוע אותו')});
 d.getElementById('a11yReset').addEventListener('click',function(){S={};save();apply();var p=d.getElementById('a11yReset');p.blur();p.focus()});
 d.getElementById('a11yHide').addEventListener('click',function(){try{sessionStorage.setItem('lironA11yHide','1')}catch(e){}btn.classList.add('a1hid');close();flash('כפתור הנגישות הוסתר. לפתיחה: Alt+A או הקישור "הצהרת נגישות" בתחתית')});
 d.getElementById('a11yBack').addEventListener('click',function(){pan.classList.remove('a1st');var s=pan.querySelector('[data-k="struct"]');if(s)s.focus()});
@@ -163,12 +171,43 @@ function showStruct(){var box=d.getElementById('a11yStruct'),hs=[].filter.call(d
  box.onclick=function(ev){var b=ev.target.closest('button[data-t]');if(!b)return;var t=b.getAttribute('data-t'),e=(t[0]==='h'?hs:lm)[+t.slice(1)];close();setTimeout(function(){if(!e.hasAttribute('tabindex'))e.setAttribute('tabindex','-1');e.scrollIntoView({block:'start',behavior:S.still?'auto':'smooth'});e.focus({preventScroll:true})},300)};
  pan.classList.add('a1st');pan.querySelector('.a1bd').scrollTop=0;d.getElementById('a11yBack').focus()}
 var ft;function flash(t){say.textContent=t;say.style.display='block';clearTimeout(ft);ft=setTimeout(function(){say.style.display='none'},4200)}
-function speak(t){if(!window.speechSynthesis||!t)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.slice(0,500));u.lang='he-IL';u.rate=1;var v=speechSynthesis.getVoices().filter(function(x){return /^he|iw/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+var talking=0;function speak(t,q){if(!window.speechSynthesis||!t)return;try{if(!q)speechSynthesis.cancel();var parts=String(t).match(/[^.!?\n:]{1,220}[.!?\n:]?/g)||[t],v=speechSynthesis.getVoices().filter(function(x){return /^(he|iw)/i.test(x.lang)})[0];parts.forEach(function(p){p=p.trim();if(!p)return;var u=new SpeechSynthesisUtterance(p);u.lang='he-IL';u.rate=1;if(v)u.voice=v;u.onstart=function(){talking++};u.onend=u.onerror=function(){talking=Math.max(0,talking-1)};speechSynthesis.speak(u)})}catch(e){}}
 d.addEventListener('click',function(e){if(!S.tts||e.target.closest('#a11yPanel,#a11yBtn'))return;var t=e.target.closest('p,h1,h2,h3,h4,h5,li,a,button,label,td,th,figcaption,blockquote,summary')||e.target;var s=(t.getAttribute&&t.getAttribute('aria-label'))||t.innerText||t.alt||'';s=s.replace(/\s+/g,' ').trim();if(s)speak(s)},true);
 d.addEventListener('focusin',function(e){if(!S.tts||e.target.closest('#a11yPanel'))return;var s=lbl(e.target);if(s)speak(s)});
 d.addEventListener('keydown',function(e){if(e.altKey&&(e.code==='KeyA'||e.key==='a'||e.key==='A'||e.key==='ש')){e.preventDefault();toggle()}
  else if(e.key==='Escape'&&!pan.hidden){if(pan.classList.contains('a1st'))d.getElementById('a11yBack').click();else close()}
  else if(e.key==='Tab'&&!pan.hidden&&pan.contains(d.activeElement)){var f=[].filter.call(pan.querySelectorAll('button,a[href]'),function(x){return x.offsetParent!==null}),a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}});
+/* ---- הקראת תפריטים ---- */
+function stateOf(k){var r=LV[k],v=S[k]|0;if(!r)return '';if(r[3]>0)return v?r[4][v-1]:'כבוי';if(r[3]===0)return v?'פעיל':'כבוי';return 'פתיחת רשימה'}
+function readMenu(){var t='תפריט נגישות. ';GROUPS.forEach(function(g){t+=g[0]+': ';g[1].forEach(function(r){t+=r[1]+', '+stateOf(r[0])+'. '})});t+='בתחתית: איפוס הגדרות, מיקרופון לפקודות קוליות, והצהרת נגישות.';speak(t)}
+function txt(e){return (e.getAttribute('aria-label')||e.innerText||e.textContent||'').replace(/\s+/g,' ').trim()}
+function readNav(){var seen={},out=[];[].forEach.call(d.querySelectorAll('header nav a,nav a,[role=navigation] a,#mnav a,#mnav button,header a'),function(e){if(e.closest('#a11yPanel'))return;var t=txt(e).slice(0,40);if(t&&!seen[t]){seen[t]=1;out.push(t)}});speak(out.length?'תפריט האתר: '+out.slice(0,30).join('. ')+'.':'לא נמצא תפריט ניווט בעמוד')}
+function readPage(){var m=d.querySelector('main')||d.body,out=[],n=0;[].forEach.call(m.querySelectorAll('h1,h2,h3,p,li'),function(e){if(n>2500||e.closest('#a11yPanel,nav,footer,[hidden],[aria-hidden="true"]')||!vis(e))return;var t=txt(e);if(t.length>1){out.push(t);n+=t.length}});speak(out.join('. ')||'לא נמצא טקסט לקריאה')}
+function readList(el){var seen={},out=[];[].forEach.call(el.querySelectorAll('a,button,[role=menuitem]'),function(e){var t=txt(e).slice(0,40);if(t&&!seen[t]){seen[t]=1;out.push(t)}});if(out.length)speak('תפריט נפתח: '+out.slice(0,25).join('. '))}
+pan.addEventListener('focusin',function(e){if(!S.rd)return;var b=e.target.closest('.a1rw');if(b){var k=b.getAttribute('data-k');speak((LV[k]?LV[k][1]:txt(b))+', '+stateOf(k))}else speak(txt(e.target))});
+pan.addEventListener('click',function(e){if(!S.rd)return;var b=e.target.closest('.a1rw');if(!b)return;var k=b.getAttribute('data-k');if(k==='rd'||k==='struct')return;setTimeout(function(){speak(LV[k][1]+', '+stateOf(k))},30)});
+var hovT;function sayMenuItem(e){if(!S.rd||S.tts)return;var a=e.target.closest&&e.target.closest('nav a,nav button,header a,header button,[role=menu] a,[role=menuitem],#mnav a,#mnav button');if(!a||a.closest('#a11yPanel'))return;clearTimeout(hovT);hovT=setTimeout(function(){var t=txt(a);if(t)speak(t.slice(0,80))},120)}
+d.addEventListener('mouseover',sayMenuItem,{passive:true});d.addEventListener('focusin',sayMenuItem);
+d.addEventListener('click',function(e){if(!S.rd)return;var t=e.target.closest&&e.target.closest('[aria-controls],[aria-expanded]');if(!t||t.closest('#a11yPanel')||t.id==='a11yBtn')return;setTimeout(function(){if(t.getAttribute('aria-expanded')!=='true')return;var c=t.getAttribute('aria-controls'),el=c&&d.getElementById(c);if(el)readList(el)},450)},true);
+/* ---- פקודות קוליות ---- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=d.getElementById('a11yMic'),rec=null,listening=false;
+function setLv(k,v){var r=LV[k];S[k]=Math.max(0,Math.min(r[3]>0?r[3]:1,v));if(k==='gray'&&S.gray)S.sat=0;if(k==='sat'&&S.sat)S.gray=0;save();apply()}
+function flip(k){var r=LV[k],v=S[k]|0;setLv(k,r[3]>0?(v>=r[3]?0:v+1):(v?0:1));return LV[k][1]+', '+stateOf(k)}
+var HELP='אפשר לומר: הגדל טקסט, הקטן טקסט, ניגודיות, גווני אפור, הדגש קישורים, הדגש כותרות, גופן קריא, הסתר תמונות, עצור אנימציות, סמן גדול, מדריך קריאה, מסכת קריאה, מבנה עמוד, הקרא תפריט, הקרא תפריט אתר, הקרא עמוד, גלול למטה, גלול למעלה, איפוס, סגור, ועצור.';
+var CMDS=[[/עזר|פקוד|מה אפשר/,function(){return HELP}],[/(קרא|הקרא|השמע).*(תפריט|ניווט).*(אתר|ראשי)|תפריט האתר|ניווט/,function(){readNav();return null}],[/(קרא|הקרא|השמע).*(עמוד|דף|תוכן)/,function(){readPage();return null}],[/(קרא|הקרא|השמע).*תפריט|תפריט נגישות/,function(){readMenu();return null}],
+[/הגדל|גדול יותר|טקסט גדול/,function(){setLv('fs',(S.fs|0)+1);return 'גודל טקסט '+stateOf('fs')}],[/הקטן|קטן יותר/,function(){setLv('fs',(S.fs|0)-1);return 'גודל טקסט '+((S.fs|0)?stateOf('fs'):'רגיל')}],
+[/ניגוד/,function(){return flip('ct')}],[/אפור|שחור לבן/,function(){return flip('gray')}],[/רווי|צבע/,function(){return flip('sat')}],[/קישור/,function(){return flip('links')}],[/כותר/,function(){return flip('heads')}],[/גופן|פונט/,function(){return flip('font')}],[/תמונ/,function(){return flip('noimg')}],[/אנימצ|תנוע/,function(){return flip('still')}],[/סמן|עכבר/,function(){return flip('cursor')}],[/מדריך/,function(){return flip('guide')}],[/מסכ/,function(){return flip('mask')}],[/גובה שור|ריווח שור/,function(){return flip('lh')}],[/ריווח|רווח/,function(){return flip('ls')}],[/יישור|ישור/,function(){return flip('al')}],[/מיקוד|פוקוס/,function(){return flip('focus')}],[/מבנה/,function(){showStruct();return 'מבנה העמוד נפתח'}],
+[/למטה|הבא/,function(){scrollBy({top:innerHeight*.75,behavior:'smooth'});return null}],[/למעלה|הקודם/,function(){scrollBy({top:-innerHeight*.75,behavior:'smooth'});return null}],[/התחלה|ראש העמוד/,function(){scrollTo({top:0,behavior:'smooth'});return null}],
+[/איפוס|אפס/,function(){S={};save();apply();return 'כל ההגדרות אופסו'}],[/סגור|סגירה/,function(){close();return 'התפריט נסגר'}],[/פתח/,function(){open();return 'תפריט הנגישות פתוח'}],[/עצור|שקט|הפסק|^די$/,function(){try{speechSynthesis.cancel()}catch(e){}return null}]];
+function runCmd(t){t=t.replace(/[֑-ׇ"'.,!?]/g,'').trim();flash('🎤 "'+t+'"');for(var i=0;i<CMDS.length;i++)if(CMDS[i][0].test(t)){var r=CMDS[i][1]();if(r){flash(r);speak(r)}return}speak('לא הבנתי. אמרו עזרה כדי לשמוע את הפקודות')}
+function stopMic(){listening=false;mic.setAttribute('aria-pressed','false');try{rec&&rec.stop()}catch(e){}}
+mic.addEventListener('click',function(){if(listening){stopMic();speak('המיקרופון כבוי');return}
+ if(!SR){flash('הדפדפן הזה לא תומך בפקודות קוליות, אז אקריא את התפריט');readMenu();return}
+ try{rec=new SR();rec.lang='he-IL';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onresult=function(ev){var r=ev.results[ev.results.length-1];if(!r.isFinal)return;var tr=r[0].transcript||'';if(talking&&!/עצור|שקט|הפסק/.test(tr))return;runCmd(tr)};
+  rec.onerror=function(ev){if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){stopMic();flash('צריך לאשר גישה למיקרופון בדפדפן');}};
+  rec.onend=function(){if(listening)try{rec.start()}catch(e){stopMic()}};
+  listening=true;mic.setAttribute('aria-pressed','true');btn.classList.add('a1act');rec.start();flash('מקשיב... אמרו פקודה, למשל "הגדל טקסט" או "עזרה"')}catch(e){stopMic();readMenu()}});
 function pointer(y){if(S.guide)guide.style.top=(y-7)+'px';if(S.mask)setMask(y)}
 d.addEventListener('mousemove',function(e){pointer(e.clientY)},{passive:true});
 d.addEventListener('touchmove',function(e){if(e.touches[0])pointer(e.touches[0].clientY-40)},{passive:true});
