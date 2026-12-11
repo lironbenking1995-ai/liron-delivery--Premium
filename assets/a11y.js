@@ -30,6 +30,9 @@ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.
 mega:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9.5h4l9-5v15l-9-5H3z"/><path d="M7.5 14.5l1.8 5.5h2.6l-1.6-5"/><rect x="18" y="9.5" width="3" height="5" rx="1.2"/></svg>',
 sync:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8"/><path d="M20 20v-4.5h-4.5"/></svg>',
 menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M3 12h7M3 18h9"/><path d="M15 10h2.5l3-2.5v9l-3-2.5H15z"/></svg>',
+tabT:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg>',
+tabV:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+tabN:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l7.5 18-7.5-4-7.5 4z"/></svg>',
 x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
 hide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>',
@@ -37,12 +40,13 @@ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 };
 /* [מפתח, שם, אייקון, מספר רמות (0 = מתג), שמות הרמות] */
 var GROUPS=[
-['התאמות תוכן',[['fs','טקסט גדול יותר','fs',4,['110%','125%','140%','160%']],['lh','גובה שורה','lh',3,['1.6','1.9','2.2']],['ls','ריווח אותיות','ls',3,['קל','בינוני','רחב']],['al','יישור טקסט','al',3,['לימין','למרכז','לשמאל']],['font','גופן קריא','font',0],['heads','הדגשת כותרות','heads',0]]],
-['ויזואלי',[['ct','ניגודיות','ct',3,['כהה','בהירה','הפוכה']],['sat','רוויה','sat',2,['נמוכה','גבוהה']],['gray','גווני אפור','gray',0],['noimg','הסתר תמונות','noimg',0],['still','השהה אנימציות','still',0],['cursor','סמן גדול','cursor',0]]],
-['אוריינטציה',[['links','הדגש קישורים','links',0],['struct','מבנה עמוד','struct',-1],['guide','מדריך קריאה','guide',0],['mask','מסכת קריאה','mask',0],['focus','הדגשת מיקוד','focus',0],['rd','הקראת תפריטים','menu',0],['tts','הקראת טקסט','tts',0]]]
+['טקסט',[['fs','טקסט גדול יותר','fs',4,['110%','125%','140%','160%']],['lh','גובה שורה','lh',3,['1.6','1.9','2.2']],['ls','ריווח אותיות','ls',3,['קל','בינוני','רחב']],['al','יישור טקסט','al',3,['לימין','למרכז','לשמאל']],['font','גופן קריא','font',0],['heads','הדגשת כותרות','heads',0]]],
+['תצוגה',[['ct','ניגודיות','ct',3,['כהה','בהירה','הפוכה']],['sat','רוויה','sat',2,['נמוכה','גבוהה']],['gray','גווני אפור','gray',0],['noimg','הסתר תמונות','noimg',0],['still','השהה אנימציות','still',0],['cursor','סמן גדול','cursor',0]]],
+['ניווט',[['links','הדגש קישורים','links',0],['struct','מבנה עמוד','struct',-1],['focus','הדגשת מיקוד','focus',0],['guide','מדריך קריאה','guide',0],['mask','מסכת קריאה','mask',0]]],
+['קול',[['rd','הקראת תפריטים','menu',0],['tts','הקראת טקסט','tts',0]]]
 ];
 var LV={},ALL=[];GROUPS.forEach(function(g){g[1].forEach(function(r){LV[r[0]]=r;if(r[3]>=0)ALL.push(r[0])})});
-if(!('speechSynthesis' in window))GROUPS[2][1]=GROUPS[2][1].filter(function(r){return r[0]!=='tts'&&r[0]!=='rd'});
+if(!('speechSynthesis' in window))GROUPS[3][1]=[];
 
 var NP=':not(#a11yPanel):not(#a11yPanel *):not(#a11yBtn):not(#a11yBtn *):not(#a11yMask *)';
 var css=''+
@@ -80,6 +84,21 @@ var css=''+
 '#a11yPanel .a1bt{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px 16px calc(14px + env(safe-area-inset-bottom));background:#05060c;color:#fff;font-size:14.5px;font-weight:600;text-align:center}'+
 '#a11yPanel .a1bt b{color:#fff;-webkit-text-fill-color:#fff;border-bottom:2px dashed #fff}#a11yPanel .a1bt kbd{font:700 12px inherit;font-family:inherit;padding:1px 6px;border-radius:6px;background:#ffffff26;color:#fff}'+
 '#a11yPanel .a1hh{width:40px;height:40px}#a11yPanel .a1hh svg{width:24px;height:24px}'+
+'#a11yPanel .a1tabs{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 12px;padding:5px;background:#dde1f4;border-radius:18px;box-shadow:0 6px 12px -6px #eef0fb}'+
+'#a11yPanel .a1tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:0;border-radius:14px;background:transparent;color:#4a4e63;-webkit-text-fill-color:#4a4e63;font:700 13.5px inherit;font-family:inherit;cursor:pointer;transition:background .18s,color .18s}#a11yPanel .a1tab svg{width:22px;height:22px}'+
+'#a11yPanel .a1tab[aria-selected="true"]{background:#fff;color:#3145dd;-webkit-text-fill-color:#3145dd;box-shadow:0 2px 8px #2a3ccc26}'+
+'#a11yPanel .a1tab .a1dot{display:none}#a11yPanel .a1tab{position:relative}#a11yPanel .a1tab.a1has::after{content:"";position:absolute;top:6px;left:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:#22c55e}'+
+'#a11yPanel .a1gps .a1gp{display:none}#a11yPanel .a1gps .a1gp.a1cur{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}#a11yPanel .a1gps .a1gp h3{display:none}'+
+'#a11yPanel .a1gps .a1rw{position:relative;flex-direction:column;justify-content:center;gap:8px;min-height:118px;margin:0;padding:14px 8px 12px;text-align:center}'+
+'#a11yPanel .a1gps .a1rw .a1ri{width:48px;height:48px}#a11yPanel .a1gps .a1rw .a1ri svg{width:25px;height:25px}'+
+'#a11yPanel .a1gps .a1rw .a1rt{flex:none;align-items:center;text-align:center}#a11yPanel .a1gps .a1rw .a1rn{font-size:15px;font-weight:600;text-align:center}#a11yPanel .a1gps .a1rw .a1rs{font-size:12.5px}'+
+'#a11yPanel .a1gps .a1rw .a1lv i{width:20px;height:6px}#a11yPanel .a1gps .a1rw .a1lv[data-n="2"] i{width:30px}'+
+'#a11yPanel .a1gps .a1rw .a1tg{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #c3c5d0}'+
+'#a11yPanel .a1gps .a1rw .a1tg::after{top:3px;right:6px;width:5px;height:10px;border-radius:0;background:transparent;box-shadow:none;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:none}'+
+'#a11yPanel .a1gps .a1rw.a1on .a1tg{background:#3145dd;border-color:#3145dd}#a11yPanel .a1gps .a1rw.a1on .a1tg::after{right:6px}'+
+'#a11yPanel .a1gps .a1rw .a1go{position:absolute;top:10px;left:10px;width:20px;height:20px}'+
+'#a11yPanel .a1note{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:2px 0 0;padding:12px 14px;border-radius:16px;background:#eef0fb;color:#3a3e52;-webkit-text-fill-color:#3a3e52;font-size:14px;line-height:1.4}#a11yPanel .a1note svg{width:22px;height:22px;flex:none;color:#3145dd}#a11yPanel .a1note b{color:#3145dd;-webkit-text-fill-color:#3145dd}'+
+
 '#a11yPanel .a1sv{display:none}#a11yPanel.a1st .a1gps{display:none}#a11yPanel.a1st .a1sv{display:block}'+
 '#a11yPanel .a1sv .a1bk{display:inline-flex;align-items:center;gap:6px;margin:4px 4px 12px;padding:8px 14px;border:0;border-radius:18px;background:#fff;color:#3145dd;-webkit-text-fill-color:#3145dd;font:700 15px inherit;font-family:inherit;cursor:pointer}#a11yPanel .a1sv .a1bk svg{width:20px;height:20px}'+
 '#a11yPanel .a1sv ul{list-style:none;margin:0;padding:0}#a11yPanel .a1sv li button{width:100%;display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:12px 14px;border:0;border-radius:16px;background:#f1f2f6;color:#1c1f2e;-webkit-text-fill-color:#1c1f2e;font:500 15.5px inherit;font-family:inherit;cursor:pointer;text-align:right}#a11yPanel .a1sv li button:hover{background:#e6e9ff}'+
@@ -122,11 +141,12 @@ var skip=el('a',{href:'#main',class:'a11y-skip',id:'a11ySkip'},'דילוג לת�
 var btn=el('button',{type:'button',id:'a11yBtn','data-keep':'','data-rbw':'','aria-label':'תפריט נגישות','aria-haspopup':'dialog','aria-expanded':'false','aria-controls':'a11yPanel',title:'נגישות (Alt+A)'},'<span class="a1ic">'+ICON.hand+'</span><span class="a1on"></span>');
 var scrim=el('div',{id:'a11yScrim','aria-hidden':'true'});
 var h='<div class="a1hd"><span class="a1ic" aria-hidden="true">'+ICON.hand+'</span><h2 id="a11yTitle">נגישות</h2><button type="button" class="a1hx a1hh" id="a11yHide" aria-label="הסתרת כפתור הנגישות" title="הסתר את כפתור הנגישות">'+ICON.hide+'</button><button type="button" class="a1hx" id="a11yClose" aria-label="סגירת תפריט הנגישות">'+ICON.x+'</button></div><div class="a1bd"><div class="a1gps">';
-GROUPS.forEach(function(g){h+='<section class="a1gp" aria-label="'+g[0]+'"><h3>'+g[0]+'</h3>';g[1].forEach(function(r){var n=r[3];
+var TI=['tabT','tabV','tabN','tts'];h+='<div class="a1tabs" role="tablist" aria-label="קטגוריות נגישות">';GROUPS.forEach(function(g,gi){h+='<button type="button" class="a1tab" role="tab" id="a11yT'+gi+'" aria-controls="a11yG'+gi+'" aria-selected="false" tabindex="-1" data-g="'+gi+'">'+ICON[TI[gi]]+'<span>'+g[0]+'</span></button>'});h+='</div>';
+GROUPS.forEach(function(g,gi){h+='<section class="a1gp" role="tabpanel" id="a11yG'+gi+'" aria-labelledby="a11yT'+gi+'"><h3>'+g[0]+'</h3>';if(gi===3)h+=(g[1].length?'':'<p class="a1note">הדפדפן הזה לא תומך בהקראה.</p>')+'<p class="a1note">'+ICON.mic+'<span>לפקודות קוליות לחצו על המיקרופון למטה ואמרו <b>"עזרה"</b></span></p>';g[1].forEach(function(r){var n=r[3];
  h+='<button type="button" class="a1rw" data-k="'+r[0]+'"'+(n===0?' role="switch" aria-checked="false"':'')+'><span class="a1ri" aria-hidden="true">'+ICON[r[2]]+'</span><span class="a1rt"><span class="a1rn">'+r[1]+'</span><span class="a1rs"></span></span>';
  if(n>0){h+='<span class="a1lv" data-n="'+n+'" aria-hidden="true">';for(var i=0;i<n;i++)h+='<i></i>';h+='</span>'}else if(n===0)h+='<span class="a1tg" aria-hidden="true"></span>';else h+='<span class="a1go" aria-hidden="true">'+ICON.back+'</span>';
  h+='</button>'});h+='</section>'});
-h+='</div><div class="a1sv"><button type="button" class="a1bk" id="a11yBack">'+ICON.back+'חזרה להגדרות</button><section class="a1gp"><h3>מבנה העמוד</h3><div id="a11yStruct"></div></section></div></div>';
+h+='</div><div class="a1sv"><button type="button" class="a1bk" id="a11yBack">'+ICON.back+'חזרה להגדרות</button><section class="a1gp a1cur"><h3>מבנה העמוד</h3><div id="a11yStruct"></div></section></div></div>';
 h+='<div class="a1ft"><button type="button" class="a1fa" id="a11yReset">'+ICON.sync+'<span>איפוס<br>הגדרות</span></button><button type="button" class="a1mic" id="a11yMic" aria-pressed="false" aria-label="פקודות קוליות: לחצו ואמרו פקודה, למשל הגדל טקסט או הקרא תפריט">'+ICON.mic+'</button><a class="a1fa" href="/accessibility.html">'+ICON.mega+'<span>הצהרת<br>נגישות</span></a></div>';
 h+='<div class="a1bt"><span id="a11yHint">לחצו על המיקרופון ואמרו <b>"עזרה"</b></span><span aria-hidden="true">·</span><span><kbd dir="ltr">Alt+A</kbd></span></div>';
 var pan=el('div',{id:'a11yPanel','data-keep':'','data-rbw':'',role:'dialog','aria-modal':'true','aria-labelledby':'a11yTitle',hidden:''},h);
@@ -143,10 +163,16 @@ function apply(){var any=false;
   var b=pan.querySelector('[data-k="'+k+'"]');if(!b)return;b.classList.toggle('a1on',!!v);
   if(r[3]>0){[].forEach.call(b.querySelectorAll('.a1lv i'),function(x,i){x.classList.toggle('a1f',i<v)});b.querySelector('.a1rs').textContent=v?r[4][v-1]:'';b.setAttribute('aria-label',r[1]+': '+(v?r[4][v-1]:'כבוי')+'. לחיצה לשינוי רמה')}
   else b.setAttribute('aria-checked',v?'true':'false')});
- btn.classList.toggle('a1act',any);
+ btn.classList.toggle('a1act',any);if(typeof marks==='function')marks();
  var z=ZM[S.fs|0]||100;[].forEach.call(d.body.children,function(c){if(W[c.id]||/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(c.tagName))return;c.style.zoom=z===100?'':String(z/100)});
  guide.style.display=S.guide?'block':'none';mask.style.display=S.mask?'block':'none';if(S.mask)setMask(innerHeight*.4);
  if(!S.tts&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
+var tabs=[].slice.call(pan.querySelectorAll('.a1tab')),gps=[].slice.call(pan.querySelectorAll('.a1gps .a1gp')),cur=0;try{cur=+(sessionStorage.getItem('lironA11yTab')||0)||0}catch(e){}
+function tab(i,f){cur=i;tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1});gps.forEach(function(g,j){g.classList.toggle('a1cur',j===i)});try{sessionStorage.setItem('lironA11yTab',i)}catch(e){}if(f)tabs[i].focus();if(S.rd&&f!==2){var g=GROUPS[i],t='קטגוריה '+g[0]+': ';g[1].forEach(function(r){t+=r[1]+', '+stateOf(r[0])+'. '});speak(t)}}
+pan.querySelector('.a1tabs').addEventListener('click',function(e){var t=e.target.closest('.a1tab');if(t)tab(+t.getAttribute('data-g'))});
+pan.querySelector('.a1tabs').addEventListener('keydown',function(e){var k=e.key,n=tabs.length;if(k==='ArrowLeft'){e.preventDefault();tab((cur+1)%n,1)}else if(k==='ArrowRight'){e.preventDefault();tab((cur+n-1)%n,1)}else if(k==='Home'){e.preventDefault();tab(0,1)}else if(k==='End'){e.preventDefault();tab(n-1,1)}});
+tab(cur,2);
+function marks(){tabs.forEach(function(t,i){t.classList.toggle('a1has',GROUPS[i][1].some(function(r){return r[3]>=0&&(S[r[0]]|0)}))})}
 function setMask(y){var h=110;mask.firstChild.style.height=Math.max(0,y-h/2)+'px';mask.lastChild.style.height=Math.max(0,innerHeight-y-h/2)+'px'}
 function open(){last=d.activeElement;pan.hidden=false;scrim.classList.add('a1show');btn.setAttribute('aria-expanded','true');requestAnimationFrame(function(){requestAnimationFrame(function(){pan.classList.add('a1open')})});setTimeout(function(){d.getElementById('a11yClose').focus()},60)}
 function close(){pan.classList.remove('a1open');pan.classList.remove('a1st');scrim.classList.remove('a1show');btn.setAttribute('aria-expanded','false');setTimeout(function(){if(!pan.classList.contains('a1open'))pan.hidden=true},280);(btn.classList.contains('a1hid')?(last||d.body):btn).focus&&(btn.classList.contains('a1hid')?null:btn.focus())}
