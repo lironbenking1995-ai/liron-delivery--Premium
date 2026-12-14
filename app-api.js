@@ -733,7 +733,7 @@ export default async (req, context) => {
   if (req.method === 'POST') {
     if (!originOk(req, url)) { secLog('blocked cross-site POST', ip, req.headers.get('origin')); return json(403, { error: 'בקשה ממקור לא מורשה' }); }
     if (!/^application\/json/i.test(req.headers.get('content-type') || '')) return json(415, { error: 'בקשה לא תקינה' });
-    if (Number(req.headers.get('content-length') || 0) > (a === 'admin-product-save' ? 480000 : 20000)) return json(413, { error: a === 'admin-product-save' ? 'התמונה גדולה מדי' : 'בקשה גדולה מדי' });
+    if (Number(req.headers.get('content-length') || 0) > (a === 'admin-product-save' ? 480000 : a === 'pay-proof' ? 1000000 : 20000)) return json(413, { error: a === 'admin-product-save' || a === 'pay-proof' ? 'התמונה גדולה מדי' : 'בקשה גדולה מדי' });
     try { body = await req.json(); } catch { return json(400, { error: 'בקשה לא תקינה' }); }
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json(400, { error: 'בקשה לא תקינה' });
   }
@@ -820,6 +820,35 @@ export default async (req, context) => {
     const list = (await s.get('leads', { type: 'json' })) || []; list.unshift(lead); await s.setJSON('leads', list.slice(0, 1000));
     await waBg(['📨 ליד חדש מהאתר', '👤 ' + name + ' · ' + phone, biz ? '🏢 ' + biz : null, topic ? '🏷 ' + topic : null, msg ? '💬 ' + msg : null, '', '📞 https://wa.me/972' + phone.slice(1)].filter(x => x !== null).join('\n'), s);
     return json(200, { ok: true });
+  }
+  // ---------- אישור תשלום: הלקוח מצרף צילום של התשלום ----------
+  if (a === 'pay-proof' && req.method === 'POST') {
+    if (str(body.website, 50)) return json(200, { ok: true });
+    const rk = await ipKey('pp:', ip); const rr = await rlGet(s, rk, 864e5);
+    if (rr.n >= 10) return json(429, { error: 'כבר קיבלנו כמה אישורים מהמכשיר הזה. אם צריך, שלחו לנו בוואטסאפ.' });
+    const name = str(body.name, 60), phone = ilPhone(str(body.phone, 20)), note = str(body.note, 300);
+    const orderId = str(body.orderId, 20).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const amt = body.amount === '' || body.amount == null ? null : Math.round(Number(body.amount) * 100) / 100;
+    if (name.length < 2) return json(400, { error: 'נא לכתוב שם' });
+    if (!phone) return json(400, { error: 'נא לכתוב מספר נייד תקין' });
+    if (amt !== null && !(amt > 0 && amt <= MAX_AMOUNT)) return json(400, { error: 'סכום לא תקין' });
+    const m = /^data:(image\/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=]+)$/.exec(String(body.img || ''));
+    if (!m) return json(400, { error: 'נא לצרף תמונה של אישור התשלום' });
+    if (m[2].length > 940000) return json(400, { error: 'התמונה גדולה מדי' });
+    rr.n++; await s.setJSON(rk, rr);
+    const id = 'Q' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase();
+    let linked = false;
+    if (orderId && ID_RE.test(orderId)) {
+      const o = await s.get('o:' + orderId, { type: 'json' });
+      if (o && o.customer && ilPhone(o.customer.phone || '') === phone) {
+        o.pay = o.pay || {}; o.pay.proofs = [...(o.pay.proofs || []), id].slice(-5); await s.setJSON('o:' + orderId, o); linked = true;
+      }
+    }
+    await s.setJSON('ppimg:' + id, { t: m[1], d: m[2] });
+    const rec = { id, name, phone, amount: amt, orderId: orderId || null, linked, note, at: Date.now(), st: 'new' };
+    const list = (await s.get('payProofs', { type: 'json' })) || []; list.unshift(rec); await s.setJSON('payProofs', list.slice(0, 3000));
+    await waBg(['🧾 אישור תשלום חדש מהאתר', '👤 ' + name + ' · ' + phone, amt !== null ? '💰 ' + amt + '₪' : null, orderId ? '📦 הזמנה ' + orderId + (linked ? '' : ' (לא תואם לטלפון)') : null, note ? '💬 ' + note : null, '', 'הצילום נמצא באפליקציה: ניהול ← אישורי תשלום'].filter(x => x !== null).join('\n'), s);
+    return json(200, { ok: true, id, linked });
   }
   // ---------- קופון: בדיקה ----------
   if (a === 'coupon-check' && req.method === 'POST') {
@@ -1272,6 +1301,22 @@ export default async (req, context) => {
     if (!role) { await sleep(400); return json(401, { error: 'צריך להתחבר מחדש' }); }
     // ניהול קודי מנהל: רק למפתח
     if (a.startsWith('admin-manager') && role.role !== 'dev') return json(403, { error: 'רק המפתח יכול לנהל קודי מנהל' });
+    // ---------- אישורי תשלום ----------
+    if (a === 'admin-proofs') { const list = (await s.get('payProofs', { type: 'json' })) || []; return json(200, { proofs: list.slice(0, 300) }); }
+    if (a === 'admin-proof-img') {
+      const id = String(url.searchParams.get('id') || ''); if (!/^Q[A-Z0-9]{4,20}$/.test(id)) return json(404, { error: 'לא נמצא' });
+      const im = await s.get('ppimg:' + id, { type: 'json' }); if (!im || !im.d) return json(404, { error: 'לא נמצא' });
+      const bin = Uint8Array.from(atob(im.d), c => c.charCodeAt(0));
+      return new Response(bin, { status: 200, headers: { 'content-type': im.t, 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } });
+    }
+    if (a === 'admin-proof-set' && req.method === 'POST') {
+      const id = str(body.id, 24), st = ['new', 'ok', 'bad'].includes(body.st) ? body.st : null;
+      if (!/^Q[A-Z0-9]{4,20}$/.test(id) || !st) return json(400, { error: 'לא תקין' });
+      const list = (await s.get('payProofs', { type: 'json' })) || []; const p = list.find(x => x.id === id);
+      if (!p) return json(404, { error: 'לא נמצא' });
+      p.st = st; p.by = role.name || role.role; p.checkedAt = Date.now(); await s.setJSON('payProofs', list);
+      return json(200, { ok: true, proof: p });
+    }
     // ---------- מסד נתונים ----------
     if (a === 'admin-db') { try { return json(200, await dbStats()); } catch (e) { console.error('db stats', e); return json(500, { error: 'לא הצלחנו לקרוא את מסד הנתונים' }); } }
     if (a === 'admin-db-migrate' && req.method === 'POST') {

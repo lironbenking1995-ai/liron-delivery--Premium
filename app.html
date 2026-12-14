@@ -799,7 +799,12 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
 <div class="field"><label for="mkMsg">תוכן ההודעה</label><textarea id="mkMsg" maxlength="700" rows="4" placeholder="מה המבצע או העדכון?"></textarea></div>
 <p class="muted small">תצוגה מקדימה:</p><pre id="mkPrev" style="white-space:pre-wrap;background:rgba(127,127,127,.1);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;margin:0 0 10px"></pre>
 <div class="seg" id="mkSeg"><button type="button" class="on" data-mf="active">ברשימה</button><button type="button" data-mf="removed">הוסרו</button><button type="button" data-mf="cancels">בקשות ביטול</button></div>
-<div id="mkList"></div></details><details class="card biz" id="dbCard"><summary><h2>🗄️ מסד נתונים</h2><span class="badge" id="dbN"></span></summary>
+<div id="mkList"></div></details><details class="card biz" id="ppCard"><summary><h2>🧾 אישורי תשלום</h2><span class="badge" id="ppN"></span></summary>
+<p class="muted small">צילומים שלקוחות צירפו אחרי ששילמו. בודקים שהתשלום באמת נכנס לחשבון, ואז מאשרים. אישור של צילום שמשויך להזמנה מסמן את ההזמנה כשולמה.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="btn ghost" data-ppf="new">ממתינים</button><button type="button" class="btn ghost" data-ppf="all">הכול</button></div>
+<div id="ppList" class="muted small">טוען…</div>
+<dialog id="ppDlg" style="max-width:min(96vw,720px);padding:0;border:0;border-radius:16px;background:#000"><img id="ppBig" alt="צילום אישור התשלום" style="display:block;max-width:100%;max-height:85vh"><form method="dialog" style="text-align:center;padding:8px"><button class="btn">סגירה</button></form></dialog>
+</details><details class="card biz" id="dbCard"><summary><h2>🗄️ מסד נתונים</h2><span class="badge" id="dbN"></span></summary>
 <p class="muted small">כל המידע של האתר שמור במסד נתונים מסודר: הזמנות, לקוחות, בנק משלוחים, שליחים, ביקורות, לידים, קופונים וביטולים. פריט שיורד מרשימה עובר לארכיון ונשמר 7 שנים, ופניות (לידים) נמחקות אחרי שנה לפי מדיניות הפרטיות. מידע זמני (קודי אימות, התחברויות, מיקום חי) נמחק לבד אחרי התוקף.</p>
 <div id="dbView" class="muted small">טוען…</div>
 <p class="muted small" style="margin-top:12px">ייצוא לאקסל (קובץ CSV):</p>
@@ -1904,10 +1909,32 @@ document.addEventListener('DOMContentLoaded',function(){var c=$i('mkCard');if(!c
   if(a.hasAttribute('data-send'))a.href='https://wa.me/972'+cc.replace(/\D/g,'').replace(/^0/,'')+'?text='+encodeURIComponent(body(cc));
   else{e.preventDefault();location.href='mailto:'+cc+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(body(cc))}});
 });})();</script>
+<script>(function(){var $i=function(i){return document.getElementById(i)},F='new',L=[],urls={};
+function tok(){try{return JSON.parse(localStorage.getItem('dtok')||'""')}catch(e){return ''}}
+function api(q,b){return fetch('/.netlify/functions/app-api?'+q,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-admin-token':tok()},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
+function img(id){if(urls[id])return Promise.resolve(urls[id]);return fetch('/.netlify/functions/app-api?a=admin-proof-img&id='+id,{headers:{'x-admin-token':tok()},cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return urls[id]=URL.createObjectURL(b)})}
+var ST={new:['ממתין','#ffd12c'],ok:['אושר','#4ade80'],bad:['לא תקין','#f87171']};
+function draw(){var v=$i('ppList'),n=L.filter(function(p){return p.st==='new'}).length;$i('ppN').textContent=n?n+' ממתינים':'';
+ var a=L.filter(function(p){return F==='all'||p.st==='new'});if(!a.length){v.textContent=F==='new'?'אין אישורים שממתינים לבדיקה.':'עוד לא התקבלו אישורי תשלום.';return}
+ v.innerHTML=a.map(function(p){var s=ST[p.st]||ST.new;return '<div class="ppi" data-id="'+p.id+'" style="display:flex;gap:12px;align-items:flex-start;padding:10px;margin:0 0 8px;border-radius:12px;border:1px solid rgba(127,127,127,.3)">'+
+ '<button type="button" data-big="'+p.id+'" style="flex:none;width:76px;height:76px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#222;cursor:zoom-in" aria-label="הגדלת הצילום של '+esc(p.name)+'"><img data-th="'+p.id+'" alt="" style="width:100%;height:100%;object-fit:cover"></button>'+
+ '<div style="flex:1;min-width:0"><b>'+esc(p.name)+'</b> · <a href="tel:'+esc(p.phone)+'" dir="ltr">'+esc(p.phone)+'</a><br>'+(p.amount!=null?'💰 '+esc(p.amount)+'₪ · ':'')+(p.orderId?'📦 '+esc(p.orderId)+(p.linked?'':' (לא תואם)')+' · ':'')+new Date(p.at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})+(p.note?'<br>💬 '+esc(p.note):'')+
+ '<br><span style="color:'+s[1]+';font-weight:800">'+s[0]+'</span>'+(p.by&&p.st!=='new'?' <span class="muted">('+esc(p.by)+')</span>':'')+
+ '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+(p.st!=='ok'?'<button type="button" class="btn" data-set="ok">✓ התשלום התקבל</button>':'')+(p.st!=='bad'?'<button type="button" class="btn ghost" data-set="bad">✗ לא תקין</button>':'')+(p.st!=='new'?'<button type="button" class="btn ghost" data-set="new">החזרה לממתינים</button>':'')+'</div></div></div>'}).join('');
+ [].forEach.call(v.querySelectorAll('img[data-th]'),function(im){img(im.getAttribute('data-th')).then(function(u){im.src=u}).catch(function(){})})}
+function load(){api('a=admin-proofs').then(function(j){L=j.proofs||[];draw()}).catch(function(e){$i('ppList').textContent=e.message})}
+document.addEventListener('DOMContentLoaded',function(){var c=$i('ppCard');if(!c)return;c.addEventListener('toggle',function(){if(c.open)load()});
+ if(tok())api('a=admin-proofs').then(function(j){L=j.proofs||[];var n=L.filter(function(p){return p.st==='new'}).length;$i('ppN').textContent=n?n+' ממתינים':''}).catch(function(){});
+ c.addEventListener('click',function(e){var f=e.target.closest('[data-ppf]');if(f){F=f.getAttribute('data-ppf');draw();return}
+  var bg=e.target.closest('[data-big]');if(bg){img(bg.getAttribute('data-big')).then(function(u){$i('ppBig').src=u;$i('ppDlg').showModal()});return}
+  var b=e.target.closest('[data-set]');if(!b)return;var row=b.closest('.ppi'),id=row.getAttribute('data-id'),st=b.getAttribute('data-set'),p=L.find(function(x){return x.id===id});b.disabled=true;
+  api('a=admin-proof-set',{id:id,st:st}).then(function(r){Object.assign(p,r.proof);if(st==='ok'&&p.orderId&&p.linked)return api('a=admin-update',{id:p.orderId,paid:true}).catch(function(){})}).then(draw).catch(function(x){b.disabled=false;alert(x.message)})})});
+})();</script>
 <script>(function(){var $i=function(i){return document.getElementById(i)};
 function tok(){try{return JSON.parse(localStorage.getItem('dtok')||'""')}catch(e){return ''}}
 function api(q,b){return fetch('/.netlify/functions/app-api?'+q,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-admin-token':tok()},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
-var NM={orders:'הזמנות',customers:'לקוחות',bank_accounts:'חשבונות בנק משלוחים',couriers:'שליחים',managers:'מנהלים',reviews:'ביקורות',products:'מוצרים בחנות',product_images:'תמונות מוצרים',leads:'לידים',coupons:'קופונים',cancel_requests:'בקשות ביטול',bank_requests:'בקשות לבנק',coupon_seeds:'קופונים אוטומטיים',lookups:'אינדקסים',settings:'הגדרות',temp_data:'מידע זמני',kv:'שונות'};
+var NM={orders:'הזמנות',pay_proofs:'אישורי תשלום',payment_files:'צילומי תשלום',customers:'לקוחות',bank_accounts:'חשבונות בנק משלוחים',couriers:'שליחים',managers:'מנהלים',reviews:'ביקורות',products:'מוצרים בחנות',product_images:'תמונות מוצרים',leads:'לידים',coupons:'קופונים',cancel_requests:'בקשות ביטול',bank_requests:'בקשות לבנק',coupon_seeds:'קופונים אוטומטיים',lookups:'אינדקסים',settings:'הגדרות',temp_data:'מידע זמני',kv:'שונות'};
 function n(x){return Number(x||0).toLocaleString('he-IL')}
 function render(d){var v=$i('dbView');if(!d.enabled){$i('dbN').textContent='';v.innerHTML='<p>מסד הנתונים עוד לא פעיל באתר, והמידע נשמר באחסון הקודם. הוא יופעל אוטומטית אחרי העלאה לאתר.</p>';return}
  var m=d.migration||{},h='';$i('dbN').textContent=m.done?'פעיל':'מעביר מידע…';

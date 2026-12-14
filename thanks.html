@@ -24,7 +24,7 @@ section.hero,.stage{overflow-x:clip}
 @media (max-width:360px){.wrap.in{grid-template-columns:minmax(0,1fr)!important}.wrap.in>*{min-width:0}h1,h2{overflow-wrap:anywhere}table{display:block;overflow-x:auto;max-width:100%}.btn,a.btn{white-space:normal;max-width:100%;text-align:center}.ctas,.acts{flex-wrap:wrap}}
 </style><!--/LIGHTSKIP--><link rel="stylesheet" href="/assets/theme.css"><meta name="theme-color" content="#050b18">
 </head><body>
-<main class="box" id="box"><div class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".3"></circle></svg></div><h1 id="t">בודקים את התשלום…</h1><p id="m">רק רגע.</p><dl id="d" hidden></dl><section id="trk" class="trk" hidden aria-live="polite"></section><div class="btns" id="b" hidden></div><p style="margin:18px 0 0"><a id="toCard" href="/app.html#/card" style="display:none;margin-bottom:14px;padding:14px 22px;border-radius:14px;background:#ffd12c;color:#0a0a0a;font-weight:900;text-decoration:none">👤 חזרה לכרטיס הלקוח שלי</a><br><a href="https://www.liron-delivery.com/" style="color:#7e6200;font-weight:800">🏠 יציאה לדף הראשי</a><script>try{if(new URLSearchParams(location.search).get("back")==="app")document.getElementById("toCard").style.display="inline-block"}catch(e){}</script></p></main>
+<main class="box" id="box"><div class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".3"></circle></svg></div><h1 id="t">בודקים את התשלום…</h1><p id="m">רק רגע.</p><dl id="d" hidden></dl><section id="trk" class="trk" hidden aria-live="polite"></section><div class="btns" id="b" hidden></div><div data-payproof id="ppBox"></div><p style="margin:18px 0 0"><a id="toCard" href="/app.html#/card" style="display:none;margin-bottom:14px;padding:14px 22px;border-radius:14px;background:#ffd12c;color:#0a0a0a;font-weight:900;text-decoration:none">👤 חזרה לכרטיס הלקוח שלי</a><br><a href="https://www.liron-delivery.com/" style="color:#7e6200;font-weight:800">🏠 יציאה לדף הראשי</a><script>try{if(new URLSearchParams(location.search).get("back")==="app")document.getElementById("toCard").style.display="inline-block"}catch(e){}</script></p></main>
 <script>
 if(window.top!==window.self){try{window.top.location.href=location.href}catch(e){}}
 (function(){
@@ -37,7 +37,7 @@ function done(ok,info){
   document.getElementById('t').textContent=ok?'התשלום התקבל!':'התשלום לא הושלם';
   document.getElementById('m').textContent=ok?(info&&info.track?'תודה! ההזמנה נקלטה. כאן מספר ההזמנה, הזמנים המשוערים וקישור למעקב חי אחרי המשלוח.':'תודה! שלחו לנו את פרטי ההזמנה בוואטסאפ (אם עוד לא שלחתם), ונתאם איתכם איסוף.'):'לא חויבתם. אפשר לנסות שוב או לשלם ב-bit.';
   var d=document.getElementById('d');
-  if(ok&&info){[['סכום',info.amount!=null?info.amount+'₪':''],['מספר הזמנה',info.track?'':(info.ref||'')],['אסמכתא',info.deal||''],['כרטיס',info.last4?'**** '+info.last4:'']].forEach(function(r){if(!r[1])return;var x=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];x.appendChild(a);x.appendChild(b);d.appendChild(x);});d.hidden=false;}
+  if(ok&&info){[['סכום',info.amount!=null?info.amount+'₪':''],['מספר הזמנה',info.track?'':(info.ref||'')],['אסמכתא',info.deal||''],['כרטיס',info.last4?'**** '+info.last4:'']].forEach(function(r){if(!r[1])return;var x=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1];x.appendChild(a);x.appendChild(b);d.appendChild(x);});d.hidden=false;try{var pb=document.getElementById('ppBox');if(pb&&!pb.getAttribute('data-pp-done')){var oref=info.track?(info.id||info.order||''):(info.ref||'');if(oref)pb.setAttribute('data-order',oref);if(info.amount!=null)pb.setAttribute('data-amount',info.amount)}}catch(e){}}
   var saved='';try{saved=sessionStorage.getItem('ordMsg')||''}catch(e){}
   var msg=ok&&saved?saved+'\n✅ התשלום התקבל'+(info&&info.deal?' · אסמכתא '+info.deal:''):ok?'שלום לירון, שילמתי באשראי '+(info&&info.amount?info.amount+'₪':'')+' על משלוח. מספר הזמנה: '+((info&&info.ref)||''):'שלום לירון, ניסיתי לשלם באשראי והתשלום לא עבר.';
   var b=document.getElementById('b');b.innerHTML='';
@@ -97,5 +97,6 @@ function showTrk(url,info){
   load();setInterval(load,30000);
 }
 </script><script src="/assets/theme.js" defer></script>
+<script src="/assets/payproof.js" defer></script>
 <script src="/assets/a11y.js" defer></script>
 </body></html>
