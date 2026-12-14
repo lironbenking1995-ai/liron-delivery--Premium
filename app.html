@@ -1865,7 +1865,7 @@ input::placeholder,textarea::placeholder{color:#6f85a6!important}
 </style>
 <script id="fxAppJs">/* ממיר משטחים בהירים וטקסט כהה לגרסה הכהה, גם במסכים שנבנים תוך כדי */
 (function(){function L(c){var m=c&&c.match(/[\d.]+/g);if(!m)return null;return{l:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255,a:m.length>3?+m[3]:1,s:Math.max(m[0],m[1],m[2])-Math.min(m[0],m[1],m[2])}}
-var SKIP='svg,img,video,canvas,.leaflet-pane,.leaflet-control,iframe,.btn.primary,.paybtn,.cx-pin,.hx-cta,.tbx a.mid .ti,.cx-sw';
+var SKIP='svg,img,video,canvas,.leaflet-pane,.leaflet-control,iframe,.btn.primary,.paybtn,.cx-pin,.hx-cta,.tbx a.mid .ti,.cx-sw,#a11yPanel,#a11yBtn,#a11yScrim,#a11ySay,[data-keep]';
 function fix(e){if(e.nodeType!==1||e.closest(SKIP))return;var cs=getComputedStyle(e);
  var bg=L(cs.backgroundColor);if(bg&&bg.a>.25&&bg.l>.7&&bg.s<80)e.style.setProperty('background-color','rgba(13,28,54,'+Math.min(.9,Math.max(.6,bg.a))+')','important');
  var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>-1&&!(cs.webkitBackgroundClip==='text')){var cl=bi.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/gi)||[],n=0;cl.forEach(function(c){if(c[0]==='#'){var h=c.slice(1);if(h.length<6)h=h.split('').map(function(x){return x+x}).join('');c='rgb('+parseInt(h.substr(0,2),16)+','+parseInt(h.substr(2,2),16)+','+parseInt(h.substr(4,2),16)+')'}var o=L(c);if(o&&o.l>.75&&o.a>.3)n++});if(n&&n>=cl.length/2)e.style.setProperty('background-image','linear-gradient(160deg,rgba(16,36,70,.85),rgba(8,18,38,.92))','important');}
