@@ -1,0 +1,140 @@
+/* לירון משלוחים · שכבת עיצוב "אמיתית": כחול כהה רגוע, זהב אחד כצבע פעולה, בלי ניאון, קשת או הבהובים.
+   נטען אחרון בכל הדפים, אחרי theme.css ו-btnfx.css. */
+:root{
+  --r-bg:#0b1220;--r-bg2:#0f1729;--r-card:#121b2e;--r-card2:#172238;
+  --r-line:rgba(255,255,255,.08);--r-line2:rgba(255,255,255,.14);
+  --r-ink:#eef2f7;--r-ink2:#b4bdcc;--r-mute:#8792a6;
+  --r-gold:#f5b81c;--r-gold2:#e3a200;--r-on-gold:#1a1405;--r-link:#f2c14e;
+  --r-rad:16px;--r-rad-s:12px;
+  --r-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px -18px rgba(0,0,0,.7);
+  --fx-bg:#0b1220;--fx-card:#121b2e;--fx-card2:#172238;--fx-line:rgba(255,255,255,.08);--fx-line2:rgba(255,255,255,.14);
+  --fx-ink:#eef2f7;--fx-ink2:#b4bdcc;--fx-mute:#8792a6;--fx-cyan:#f2c14e;--fx-blue:#e3a200;--fx-glow:none;--muted:#b4bdcc;
+  color-scheme:dark
+}
+
+/* בסיס */
+html{background:var(--r-bg)!important}
+html body{background:linear-gradient(180deg,#0e1729 0,var(--r-bg) 520px)!important;background-attachment:scroll!important;color:var(--r-ink)!important;font-family:Heebo,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body ::selection{background:rgba(245,184,28,.35);color:#fff}
+html body :is(h1,h2,h3,h4){text-shadow:none!important;filter:none!important;letter-spacing:-.015em;font-style:normal!important}
+html body :is(h2,h3,h4){color:#fff}
+html body h2{font-weight:800!important;line-height:1.2}
+html body h2 :is(em,span,b,strong){font-style:normal!important;text-shadow:none!important}
+html body p{text-shadow:none!important}
+html body a:not([class]){color:var(--r-link)}
+html body :is(.section-label,.eyebrow,.bk-k,.pk-k,.bz-tag,.mc-k,.wc-tag,.fx-vip-k){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--r-gold)!important;-webkit-text-fill-color:var(--r-gold)!important;font-weight:700!important;letter-spacing:.04em;text-shadow:none!important}
+html body .lead{color:var(--r-ink2)!important}
+
+/* כותרת עליונה */
+html body header.top{background:rgba(11,18,32,.92)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--r-line)!important;box-shadow:none!important}
+html body header.top::after,html body header.top::before{display:none!important}
+html body header.top .brand img{border-radius:12px!important;box-shadow:0 0 0 1px rgba(245,184,28,.45)!important;animation:none!important;padding:0!important;background:none!important}
+html body header.top .brand-copy{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:800!important;text-shadow:none!important}
+html body header.top .brand-copy small{color:var(--r-mute)!important;-webkit-text-fill-color:var(--r-mute)!important;font-weight:500!important}
+html body header.top .links a{color:var(--r-ink2)!important;-webkit-text-fill-color:var(--r-ink2)!important;text-shadow:none!important;font-weight:500!important}
+html body header.top .links a:hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body header.top .navbtns .nav-c{display:inline-flex!important;align-items:center;gap:6px;min-height:40px!important;padding:0 16px!important;border-radius:10px!important;font-weight:700!important;animation:none!important;transform:none!important;box-shadow:none!important;text-shadow:none!important;background-image:none!important}
+html body header.top .navbtns .nav-c::before,html body header.top .navbtns .nav-c::after{display:none!important}
+html body header.top .navbtns .nav-cu{background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid var(--r-line2)!important}
+html body header.top .navbtns .nav-cu:hover{background:rgba(255,255,255,.06)!important}
+html body header.top .navbtns .nav-c:not(.nav-cu){background:var(--r-gold)!important;color:var(--r-on-gold)!important;-webkit-text-fill-color:var(--r-on-gold)!important;border:0!important}
+html body header.top .navbtns .nav-c:not(.nav-cu):hover{background:#ffc83a!important}
+html body header.top :is(.sbtn,.mbtn,.burger){background:transparent!important;border:1px solid var(--r-line2)!important;color:var(--r-ink)!important;box-shadow:none!important;animation:none!important;transform:none!important}
+html body .svcsw{padding:2px 12px 10px!important;background:transparent!important}
+html body .svcsw .sw-in{background:rgba(255,255,255,.04)!important;border:1px solid var(--r-line)!important;box-shadow:none!important;padding:3px!important}
+html body .svcsw .sw-in::before,html body .svcsw .sw-k::after{display:none!important}
+html body .svcsw .sw{min-height:38px!important;font-size:.95rem!important;font-weight:600!important;color:var(--r-ink2)!important;-webkit-text-fill-color:var(--r-ink2)!important;text-shadow:none!important}
+html body .svcsw .sw.on{color:var(--r-on-gold)!important;-webkit-text-fill-color:var(--r-on-gold)!important;font-weight:700!important}
+html body .svcsw .sw.on::before{content:none!important}
+html body .svcsw .sw-k{background:var(--r-gold)!important;box-shadow:none!important}
+html body .svcsw .sw em{animation:none!important;background:rgba(255,255,255,.12)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important}
+html body .svcsw .sw.web span{color:inherit!important;text-shadow:none!important}
+
+/* הירו */
+html body .hero h1{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;font-style:normal!important;font-weight:900!important;letter-spacing:-.025em;line-height:1.05!important;animation:none!important;text-shadow:0 2px 24px rgba(0,0,0,.45)!important}
+html body .hero h1 em{color:var(--r-gold)!important;-webkit-text-fill-color:var(--r-gold)!important;background:none!important;font-style:normal!important;animation:none!important;text-shadow:none!important;filter:none!important}
+html body .hero h1 em::after,html body .hero h1::after{display:none!important}
+html body .hero p{color:var(--r-ink2)!important;text-shadow:none!important}
+html body .fx-car img{filter:saturate(.82) brightness(.9) contrast(1.04)}
+html body .hq-pill{background:rgba(255,255,255,.05)!important;color:var(--r-ink2)!important;-webkit-text-fill-color:var(--r-ink2)!important;border:1px solid var(--r-line2)!important;box-shadow:none!important}
+html body .fx-feat span{color:var(--r-ink)!important;-webkit-text-fill-color:var(--r-ink)!important;background:none!important;font-weight:600!important;animation:none!important;filter:none!important}
+html body .fx-feat span svg{color:var(--r-gold)!important;stroke:var(--r-gold)!important;filter:none!important}
+html body .fx-feat span+span{border-color:var(--r-line2)!important}
+html body .lmstat>*{background:rgba(255,255,255,.04)!important;border:1px solid var(--r-line)!important;box-shadow:none!important;color:var(--r-ink)!important;-webkit-text-fill-color:var(--r-ink)!important;font-weight:600!important}
+html body .lmstat b,html body .lmstat b bdi{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;animation:none!important}
+html body .lmstat .lmrv{border-color:rgba(245,184,28,.45)!important;background:rgba(245,184,28,.08)!important}
+html body .fx-vip-in{animation:none!important}
+
+/* כרטיסים, תיבות וטפסים */
+html body :is(.card,.svc,.pc,.price-card,.rv-card,.review,.gd-card,.bento-sec .card,article,.hq-card,.bk-box,.lq-card,.pk-card,.bz-form,.rtx-card,.mc-in,.wc-in,.fx-vip-in,.ord-box,.cc-card){background:var(--r-card)!important;border:1px solid var(--r-line)!important;border-radius:var(--r-rad)!important;box-shadow:var(--r-shadow)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body :is(.card,article,.price-card,.rv-card,.review,.gd-card):hover{border-color:var(--r-line2)!important;box-shadow:var(--r-shadow)!important}
+html body :is(.card,.lq-card,.bk-box,.hq-card)::before,html body :is(.bk-box,.lq-card)::after{display:none!important;animation:none!important}
+html body :is(.card,article) p{color:var(--r-ink2)!important}
+html body :is(.bk-box,.hq-card,.lq-card) :is(h3,b){text-shadow:none!important}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{background-color:#0d1526!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:var(--r-rad-s)!important;box-shadow:none!important}
+html body input::placeholder,html body textarea::placeholder{color:#6f7a8e!important;-webkit-text-fill-color:#6f7a8e!important}
+html body :is(input,select,textarea):focus{border-color:var(--r-gold)!important;box-shadow:0 0 0 3px rgba(245,184,28,.18)!important;outline:0}
+html body .hq-in{background:#0d1526!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;border-radius:var(--r-rad-s)!important}
+html body .hq-in input{border:0!important;background:transparent!important;box-shadow:none!important}
+html body .hq-in svg{color:var(--r-mute)!important}
+html body .hq-in:focus-within{border-color:var(--r-gold)!important;box-shadow:0 0 0 3px rgba(245,184,28,.18)!important}
+html body .hq-trust span{background:rgba(255,255,255,.04)!important;border-color:var(--r-line)!important;color:var(--r-ink2)!important}
+html body table th{background:rgba(255,255,255,.04)!important}
+html body :is(table td,table th,hr){border-color:var(--r-line)!important}
+
+/* כפתורים */
+html body :is(.btn.primary,.fx-b1,.bz-cta,.btn.pri,.ct-go,main .go:not(.ord-opt),#ldGo,.hq-go,.bk-go:not(.ghost),.lq-btn.gold,.vbtn.g,.btn.gold,.fx-vip-go,.wc-go,.bz-go,.pk-cta){background:var(--r-gold)!important;background-image:none!important;color:var(--r-on-gold)!important;-webkit-text-fill-color:var(--r-on-gold)!important;border:0!important;border-radius:var(--r-rad-s)!important;font-weight:800!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px -8px rgba(245,184,28,.55)!important;text-shadow:none!important;animation:none!important;filter:none!important}
+html body :is(.btn.primary,.fx-b1,.bz-cta,.btn.pri,.ct-go,main .go:not(.ord-opt),#ldGo,.hq-go,.bk-go:not(.ghost),.lq-btn.gold,.vbtn.g,.btn.gold,.fx-vip-go,.wc-go,.bz-go,.pk-cta):hover{background:#ffc83a!important;transform:translateY(-1px)}
+html body :is(.btn.primary,.fx-b1,.bz-cta,.btn.pri,.ct-go,main .go,#ldGo,.hq-go,.lq-btn.gold,.vbtn.g,.btn.gold,.hq-wa,#mnav .go)::after{display:none!important;animation:none!important}
+html body :is(.btn.primary,.fx-b1,.bz-cta,.btn.pri,.ct-go,main .go:not(.ord-opt),#ldGo)::before{display:none!important}
+html body :is(.btn.outline:not(.nav-c),.fx-b2,.vbtn.o,.btn.gh,.bk-go.ghost){background:transparent!important;border:1px solid var(--r-line2)!important;border-radius:var(--r-rad-s)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font-weight:700!important}
+html body :is(.btn.outline:not(.nav-c),.fx-b2,.vbtn.o,.btn.gh,.bk-go.ghost):hover{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.24)!important;transform:translateY(-1px)}
+html body .fx-b2 svg{color:var(--r-gold)!important}
+html body .hq-wa{animation:none!important;box-shadow:none!important;border-radius:var(--r-rad-s)!important}
+html body .nav .btn.primary{animation:none!important}
+
+/* קישורים וטקסט מודגש שהיו בצבעי ניאון */
+html body .hq-alt a,html body .bk-note a{color:var(--r-link)!important;text-shadow:none!important}
+
+/* עצירת אפקטים מהבהבים (רק קישוט; אנימציות שמראות מידע נשארות) */
+html body :is(.lv-rays,.lv-shine,.vs-glow,.hb-glow,.hb-shine,.hb-spark,.lq-fx,#vip .spark,#vip .poster::after,.abar::after,.ticker::after,.gb>.gbr){animation:none!important}
+html body :is(.lv-shine,.hb-shine,.hb-spark,#vip .spark,.vs-glow){display:none!important}
+html body :is(.lv-logo,.lv-chip,.lv-sp,.lv-ring::after,.hb-frame,#quick .lq-big,#vip .gt,.lst-r){animation:none!important}
+html body #vip .gt{background:none!important;-webkit-text-fill-color:var(--r-gold)!important;color:var(--r-gold)!important}
+
+/* כפתור וואטסאפ צף: בלי טבעות מהבהבות */
+html body #wawBtn .r{display:none!important}
+html body #wawBtn{background:#25d366!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px -8px rgba(0,0,0,.7)!important;animation:none!important}
+html body #wawBtn svg{color:#fff!important;fill:#fff!important}
+
+/* מקטעים שנכתבו בהיר: צבע כהה קבוע ב-CSS (לא תלוי בסקריפט ההמרה) */
+html body :is(.lq-sec,.lq-sec.alt,#quick,#calc){background:transparent!important;background-image:none!important}
+html body .lq-fx{display:none!important}
+html body #quick :is(.lq-card,.lq-big,h2 span){text-shadow:none!important;animation:none!important}
+html body #quick .lq-f input{border-color:rgba(255,255,255,.14)!important;background-color:#0d1526!important;box-shadow:none!important}
+html body #quick .lq-btn.gold{box-shadow:0 6px 16px -8px rgba(245,184,28,.55)!important}
+
+/* שדה בתוך מסגרת: בלי מסגרת כפולה */
+html body .hq-in input:not([type=checkbox]):not([type=radio]):not([type=range]){border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+
+/* כפתור הזמנה צף: זהב אחיד בלי הילה */
+html body #lpill{background:var(--r-gold)!important;color:var(--r-on-gold)!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)!important;border-radius:14px!important}
+html body #lpill .cnt i{animation:none!important}
+
+/* דפים פנימיים: צבע מותג אחד במקום צבע שונה לכל דף */
+html:root{--a1:#d9a21a;--a2:#e3a200;--t1:#f5b81c;--t2:#e3a200}
+html body h1 :is(span,b){background:none!important;color:var(--r-gold)!important;-webkit-text-fill-color:var(--r-gold)!important}
+html body .kick{background:rgba(245,184,28,.12)!important;color:var(--r-gold)!important;-webkit-text-fill-color:var(--r-gold)!important;border:1px solid rgba(245,184,28,.35)!important}
+html body :is(.card,.box,.lg,.toc nav){border-top-width:1px!important}
+
+/* טלפון: בלי בועת "צריך עזרה?" מעל התוכן (כפתור הוואטסאפ נשאר) */
+@media (max-width:700px){html body #wawLbl{display:none!important}}
+
+/* פס ההודעות העליון: רקע אחיד */
+html body .tt{background:#080e1a!important;box-shadow:inset 0 -1px 0 var(--r-line)!important}
+html body .tt::before,html body .tt::after{display:none!important}
+
+/* פוטר */
+html body footer{border-top:1px solid var(--r-line)!important}
+
+@media (prefers-reduced-motion:reduce){html body *{scroll-behavior:auto!important}}
