@@ -2,7 +2,7 @@
    כל כפתור/קישור של bit באתר פותח חלון עם המספר, כפתור העתקה וכפתור לפתיחת אפליקציית bit. */
 (function(){
 if(window.LironBit)return;
-var d=document,NUM='0507441996',SHOW='050-744-1996',APP='https://www.bitpay.co.il/app/';
+var d=document,NUM='0507441996',SHOW='050-744-1996',APP='https://www.bitpay.co.il/app/me/2ED1CA70-A6BD-C40F-8D68-84DD3604E9C2D6CD';
 var css='#bitSheet{position:fixed;inset:0;z-index:2147483604;display:flex;align-items:flex-end;justify-content:center;background:#000a;direction:rtl}#bitSheet[hidden]{display:none}'+
 '#bitSheet .bs{width:min(460px,100%);margin:0 auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#000;color:#fff;box-shadow:0 -20px 60px #000c,0 0 0 1px #ffffff33;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Heebo,Arial,sans-serif;text-align:center}'+
 '@media (min-width:601px){#bitSheet{align-items:center}#bitSheet .bs{border-radius:26px}}'+
@@ -14,13 +14,13 @@ var css='#bitSheet{position:fixed;inset:0;z-index:2147483604;display:flex;align-
 var el,last;
 function build(){if(el)return;var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
  el=d.createElement('div');el.id='bitSheet';el.hidden=true;el.setAttribute('data-keep','');el.setAttribute('data-rbw','');
- el.innerHTML='<div class="bs" role="dialog" aria-modal="true" aria-labelledby="bitT"><h2 id="bitT">תשלום ב-bit</h2><p>מעבירים את התשלום ב-bit למספר של לירון משלוחים:</p><b class="bn" id="bitN">'+SHOW+'</b><div class="bam" id="bitAm" hidden></div>'+
- '<ol><li>פותחים את bit ובוחרים "העברת כסף".</li><li>מקלידים או מדביקים את המספר '+SHOW+'.</li><li>מקלידים את הסכום ושולחים.</li></ol>'+
- '<div class="ba"><button type="button" class="bc" id="bitCp">העתקת המספר</button><a class="bo" id="bitGo" href="'+APP+'" target="_blank" rel="noopener noreferrer">פתיחת bit</a></div><button type="button" class="bx" id="bitX">סגירה</button></div>';
+ el.innerHTML='<div class="bs" role="dialog" aria-modal="true" aria-labelledby="bitT"><h2 id="bitT">תשלום ב-bit</h2><p>לוחצים על "פתיחת bit" ו-bit נפתח ישר לתשלום ללירון משלוחים. אפשר גם להעביר ב-bit למספר:</p><b class="bn" id="bitN">'+SHOW+'</b><div class="bam" id="bitAm" hidden></div>'+
+ 
+ '<div class="ba"><a class="bo" id="bitGo" href="'+APP+'" target="_blank" rel="noopener noreferrer">פתיחת bit</a><button type="button" class="bc" id="bitCp">העתקת המספר</button></div><button type="button" class="bx" id="bitX">סגירה</button></div>';
  d.body.appendChild(el);
  el.addEventListener('click',function(e){if(e.target===el)close()});d.getElementById('bitX').addEventListener('click',close);
  d.getElementById('bitCp').addEventListener('click',function(){var b=this;copy(NUM).then(function(){b.textContent='✓ המספר הועתק';setTimeout(function(){b.textContent='העתקת המספר'},2200)})});
- d.getElementById('bitGo').addEventListener('click',function(){copy(NUM)});
+ 
  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!el.hidden)close()})}
 function copy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).catch(fb)}catch(e){}return Promise.resolve(fb());function fb(){var a=d.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';d.body.appendChild(a);a.select();try{d.execCommand('copy')}catch(x){}a.remove()}}
 function open(amount){build();last=d.activeElement;var am=d.getElementById('bitAm');if(amount){am.hidden=false;am.textContent='סכום לתשלום: '+amount+' ₪'}else am.hidden=true;el.hidden=false;setTimeout(function(){d.getElementById('bitCp').focus()},30)}
