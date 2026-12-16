@@ -1108,7 +1108,7 @@ window.addEventListener('hashchange',route);
 
 
 /* ---------- כרטיס לקוח ---------- */
-var BIZ_WA='972525068475';var BIT='https://www.bitpay.co.il/app/me/2ED1CA70-A6BD-C40F-8D68-84DD3604E9C2D6CD';
+var BIZ_WA='972525068475';var BIT='https://www.bitpay.co.il/app/';
 var HYP='https://pay.hyp.co.il/p3/?Masof=5604214327&action=QrSimple&signature=2f0dc3f6e4ca8735f6ab620e329f5182cb31a2b1fd82558f28c97cab2820a5a3';
 /* תשלום בדף המאובטח של HYP: מעתיקים את הסכום ופותחים את דף התשלום */
 function hypPay(amount,id){var s=(Math.round(amount*100)/100).toFixed(amount%1?2:0);var fb=function(){try{navigator.clipboard.writeText(s)}catch(e){}toast('הסכום '+s+'₪ הועתק. מדביקים אותו בדף התשלום'+(id?' · הזמנה '+id:''));setTimeout(function(){location.href=HYP},900)};if(!id)return fb();fetch('/.netlify/functions/hyp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orderId:id})}).then(function(r){return r.json()}).then(function(d){if(d&&d.url){toast('פותחים דף תשלום מאובטח · '+s+'₪');location.href=d.url}else if(d&&d.error){toast(d.error)}else fb()}).catch(fb);}
@@ -1985,6 +1985,7 @@ document.addEventListener('DOMContentLoaded',function(){var c=$i('bkCard');if(!c
    devApi('a=admin-bank-cfg',{pkgs:P,note:$i('pkNote').value}).then(function(j){D.cfg={pkgs:j.pkgs,note:$i('pkNote').value};flash='<p>✅ נשמר. '+j.pkgs.length+' חבילות מוצגות באתר.</p>';render()}).catch(function(x){alert(x.message)})}
  });});})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('oBank');if(c)c.addEventListener('change',function(){document.getElementById('oBankF').hidden=!c.checked})});</script><script src="/assets/consent.js" defer></script>
+<script src="/assets/bitpay.js" defer></script>
 <script src="/assets/a11y.js" defer></script>
 <script src="/assets/lang.js" defer></script>
 </body>
