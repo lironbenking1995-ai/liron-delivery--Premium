@@ -1,7 +1,7 @@
 // שרת האפליקציה של לירון משלוחים: הזמנות, סטטוסים ומיקום חי של השליח.
 // הנתונים נשמרים ב-Netlify Blobs (אחסון מובנה של Netlify, בלי שרת נוסף).
 // משתנה סביבה נדרש ב-Netlify: COURIER_PIN – קוד הכניסה לשליח.
-import { getStore, migrateChunk, dbStats, dbCsv } from './lib/datastore.mjs';
+import { getStore, migrateChunk, dbStats, dbCsv, ordersFor, ordersDelivered } from './lib/datastore.mjs';
 
 const CITIES = {
   'אשקלון': 0, 'ברכיה': 5, 'בת הדר': 6, 'גיאה': 6, 'הודיה': 7, 'מבקיעים': 7, 'זיקים': 8, 'באר גנים': 8, 'ניצן': 8,
@@ -545,6 +545,30 @@ async function who(req, s) {
     }
   }
   return null;
+}
+
+// ---------- הכנסות שליחים ----------
+const EARN_DEF = { min: 100, pct: 10, vat: 18 };
+async function earnCfg(s) { return { ...EARN_DEF, ...((await s.get('earn-cfg', { type: 'json' })) || {}) }; }
+const ilMonth = t => new Date(t + 2 * 3600e3).toISOString().slice(0, 7); // חודש לפי שעון ישראל (בקירוב)
+function monthRange(m) { const [y, mo] = m.split('-').map(Number); return [Date.UTC(y, mo - 1, 1) - 3 * 3600e3, Date.UTC(y, mo, 1) - 3 * 3600e3]; }
+const deliveredAt = o => { const h = (o.history || []).filter(x => x.s === 'delivered').pop(); return h ? h.at : o.createdAt; };
+const ownerOf = o => o.assignedTo || 'main';
+function earnRow(o, c) {
+  const total = r2(Number(o.price && o.price.total) || 0);
+  const fee = total >= c.min ? r2(total * c.pct / 100 * (1 + c.vat / 100)) : 0;
+  return { id: o.id, at: deliveredAt(o), total, fee, net: r2(total - fee), from: (o.from && o.from.city) || '', to: (o.to && o.to.city) || '', kind: o.kind || '' };
+}
+async function deliveredFor(s, cid, m) {
+  const [a, b] = monthRange(m);
+  let list = cid ? await ordersFor(cid, a, b) : await ordersDelivered(a, b);
+  if (!list) list = (await readOrders(s, 1000)).filter(o => o.status === 'delivered' && (!cid || ownerOf(o) === cid));
+  return list.filter(o => { const t = deliveredAt(o); return t >= a && t < b; });
+}
+function sumUp(rows, payouts) {
+  const g = r2(rows.reduce((n, r) => n + r.total, 0)), f = r2(rows.reduce((n, r) => n + r.fee, 0)), net = r2(g - f);
+  const sent = r2(payouts.reduce((n, p) => n + p.amount, 0)), got = r2(payouts.filter(p => p.st === 'ok').reduce((n, p) => n + p.amount, 0));
+  return { gross: g, fee: f, net, sent, received: got, pending: r2(Math.max(0, net - sent)), count: rows.length };
 }
 
 // ---------- מתכנן מסלול לשליחים ----------
@@ -1357,6 +1381,27 @@ export default async (req, context) => {
     if (!role) { await sleep(400); return json(401, { error: 'צריך להתחבר מחדש' }); }
     // ניהול קודי מנהל: רק למפתח
     if (a.startsWith('admin-manager') && role.role !== 'dev') return json(403, { error: 'רק המפתח יכול לנהל קודי מנהל' });
+    // ---------- הכנסות שליחים ----------
+    if (a === 'admin-earn') {
+      const m = /^\d{4}-\d{2}$/.test(url.searchParams.get('m') || '') ? url.searchParams.get('m') : ilMonth(Date.now());
+      const c = await earnCfg(s), orders = await deliveredFor(s, null, m), by = {};
+      for (const o of orders) { const k = ownerOf(o); (by[k] = by[k] || { cid: k, name: o.courierName || (k === 'main' ? 'שליח ראשי' : k), rows: [] }).rows.push(earnRow(o, c)); }
+      const pays = (await s.get('payouts', { type: 'json' })) || [];
+      const list = Object.values(by).map(x => ({ cid: x.cid, name: x.name, ...sumUp(x.rows, pays.filter(p => p.cid === x.cid && p.month === m)) }));
+      return json(200, { month: m, cfg: c, couriers: list, payouts: pays.filter(p => p.month === m) });
+    }
+    if (a === 'admin-earn-cfg' && req.method === 'POST') {
+      const c = { min: Math.max(0, Math.min(5000, Number(body.min) || 0)), pct: Math.max(0, Math.min(50, Number(body.pct) || 0)), vat: Math.max(0, Math.min(30, Number(body.vat) || 0)) };
+      await s.setJSON('earn-cfg', c); return json(200, { ok: true, cfg: c });
+    }
+    if (a === 'admin-payout' && req.method === 'POST') {
+      const cid = str(body.cid, 40), m = /^\d{4}-\d{2}$/.test(body.month || '') ? body.month : ilMonth(Date.now()), amount = r2(Number(body.amount) || 0);
+      if (!cid || !(amount > 0 && amount <= MAX_AMOUNT * 50)) return json(400, { error: 'סכום לא תקין' });
+      const list = (await s.get('payouts', { type: 'json' })) || [];
+      const p = { id: 'T' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase(), cid, month: m, amount, note: str(body.note, 120), method: str(body.method, 20), at: Date.now(), by: role.name || role.role, st: 'sent' };
+      list.unshift(p); await s.setJSON('payouts', list.slice(0, 5000)); return json(200, { ok: true, payout: p });
+    }
+
     // ---------- מתכנן מסלול: מנויים ----------
     if (a === 'admin-rp') {
       const reqs = ((await s.get('rpReqs', { type: 'json' })) || []).slice(0, 200);
@@ -1799,6 +1844,21 @@ export default async (req, context) => {
   if (!me) { await sleep(700); return json(401, { error: 'צריך להתחבר מחדש' }); }
 
   if (a === 'me') return json(200, { courier: { id: me.id, name: me.name, phone: me.phone } });
+
+  // ---------- ההכנסות שלי ----------
+  if (a === 'earn') {
+    const cid = me.admin ? 'main' : me.id, m = /^\d{4}-\d{2}$/.test(url.searchParams.get('m') || '') ? url.searchParams.get('m') : ilMonth(Date.now());
+    const c = await earnCfg(s), rows = (await deliveredFor(s, cid, m)).map(o => earnRow(o, c)).sort((x, y) => y.at - x.at);
+    const all = ((await s.get('payouts', { type: 'json' })) || []).filter(p => p.cid === cid);
+    const mp = all.filter(p => p.month === m);
+    return json(200, { month: m, cfg: c, rows, ...sumUp(rows, mp), open: all.filter(p => p.st !== 'ok').slice(0, 30), done: all.filter(p => p.st === 'ok').slice(0, 50) });
+  }
+  if (a === 'earn-ok' && req.method === 'POST') {
+    const cid = me.admin ? 'main' : me.id, list = (await s.get('payouts', { type: 'json' })) || [], p = list.find(x => x.id === str(body.id, 30) && x.cid === cid);
+    if (!p) return json(404, { error: 'לא נמצא' }); p.st = 'ok'; p.okAt = Date.now(); await s.setJSON('payouts', list);
+    await waBg('✅ ' + (me.name || cid) + ' אישר/ה שקיבל/ה ' + p.amount + '₪ (' + p.month + ')', s);
+    return json(200, { ok: true });
+  }
 
   // ---------- מתכנן מסלול ----------
   if (a === 'rp-status') return json(200, { ...(await rpState(s, me)), plans: RP_PLANS });
