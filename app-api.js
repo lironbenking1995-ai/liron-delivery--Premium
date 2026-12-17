@@ -87,11 +87,14 @@ function bankUnitsFor(o, fromCity, toCity) {
 function addMonth(t, day) { const d = new Date(t); const m = new Date(d.getFullYear(), d.getMonth() + 1, 1); const last = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(); m.setDate(Math.min(day || d.getDate(), last)); m.setHours(6, 0, 0, 0); return m.getTime(); }
 // חבילות ברירת מחדל (עד שהמנהל שומר חבילות משלו). יחידה = משלוח מקומי (50 ₪ כולל מע"מ במחירון).
 const BANK_DEFAULT = { note: 'מחירים כולל מע"מ. יחידה = משלוח מקומי.', pkgs: [
-  { id: 'S10', name: 'היכרות', qty: 10, price: 450, monthly: false, on: true },
-  { id: 'S25', name: 'עסק קטן', qty: 25, price: 1050, monthly: false, on: true },
-  { id: 'S50', name: 'עסק פעיל', qty: 50, price: 1950, monthly: false, on: true },
-  { id: 'M20', name: 'חודשי 20', qty: 20, price: 840, monthly: true, on: true },
-  { id: 'M50', name: 'חודשי 50', qty: 50, price: 1900, monthly: true, on: true } ] };
+  { id: 'S10', name: 'היכרות', qty: 10, price: 470, monthly: false, on: true },
+  { id: 'S25', name: 'עסק קטן', qty: 25, price: 1125, monthly: false, on: true },
+  { id: 'S50', name: 'עסק פעיל', qty: 50, price: 2150, monthly: false, on: true },
+  { id: 'S100', name: 'עסק גדול', qty: 100, price: 4000, monthly: false, on: true },
+  { id: 'M20', name: 'חודשי 20', qty: 20, price: 880, monthly: true, on: true },
+  { id: 'M50', name: 'חודשי 50', qty: 50, price: 2100, monthly: true, on: true } ] };
+// מחירון מעודכן (משלוח מקומי = 50₪): הנחה מדורגת 6%–20% לפי הכמות
+const BANK_PRICES_V2 = { S10: [450, 470], S25: [1050, 1125], S50: [1950, 2150], M20: [840, 880], M50: [1900, 2100] };
 // מבצע: יתרה בשקלים (משלמים 500₪ ומקבלים 580₪ לשימוש במשלוחים)
 const BANK_PROMO = [
   { id: 'V580', name: 'מבצע: 580₪ ב-500₪', qty: 0, value: 580, price: 500, monthly: false, on: true, promo: 'מבצע' },
@@ -101,6 +104,12 @@ async function bankCfgGet(s) {
   const c = await s.get('bankCfg', { type: 'json' });
   if (!(c && Array.isArray(c.pkgs) && c.pkgs.length)) return BANK_DEFAULT;
   // הוספת חבילות המבצע פעם אחת גם לחבילות שהמנהל כבר שמר
+  if (!c.prices2) {
+    // עדכון חד-פעמי של המחירים הישנים (רק חבילות שהמחיר שלהן לא שונה ידנית), והוספת חבילת 100
+    c.pkgs.forEach(p => { const v = BANK_PRICES_V2[p.id]; if (v && p.price === v[0]) p.price = v[1]; });
+    if (!c.pkgs.some(p => p.id === 'S100')) { const i = c.pkgs.findIndex(p => p.id === 'S50'); c.pkgs.splice(i >= 0 ? i + 1 : c.pkgs.length, 0, { id: 'S100', name: 'עסק גדול', qty: 100, price: 4000, monthly: false, on: true }); }
+    c.prices2 = true; await s.setJSON('bankCfg', c);
+  }
   if (!c.promo580) { const have = new Set(c.pkgs.map(p => p.id)); c.pkgs = [...BANK_PROMO.filter(p => !have.has(p.id)).map(x => ({ ...x })), ...c.pkgs].slice(0, 14); c.promo580 = true; await s.setJSON('bankCfg', c); }
   return c;
 }
@@ -1360,7 +1369,7 @@ export default async (req, context) => {
     }
     if (a === 'admin-bank-cfg' && req.method === 'POST') {
       const pk = (Array.isArray(body.pkgs) ? body.pkgs : []).slice(0, 14).map((p, i) => ({ id: str(p.id, 20) || 'P' + (i + 1), name: str(p.name, 40), qty: Math.max(0, Math.min(5000, parseInt(p.qty, 10) || 0)), value: r2(Math.max(0, Math.min(MAX_AMOUNT, Number(p.value) || 0))), price: r2(Math.max(0, Math.min(MAX_AMOUNT, Number(p.price) || 0))), monthly: !!p.monthly, on: p.on !== false, promo: str(p.promo, 20) })).filter(p => p.name && p.price && (p.qty || p.value)).map(p => p.value ? { ...p, qty: 0 } : p);
-      await s.setJSON('bankCfg', { pkgs: pk, note: str(body.note, 300), promo580: true }); return json(200, { ok: true, pkgs: pk });
+      await s.setJSON('bankCfg', { pkgs: pk, note: str(body.note, 300), promo580: true, prices2: true }); return json(200, { ok: true, pkgs: pk });
     }
     if (a === 'admin-bank-add' && req.method === 'POST') {
       const ph = ilPhone(str(body.phone, 20)), units = parseInt(body.units, 10) || 0, money = r2(Number(body.money) || 0);
