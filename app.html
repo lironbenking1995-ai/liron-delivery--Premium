@@ -699,15 +699,18 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
       <h4 class="cx-sub">חשבון</h4>
       <div class="cx-list">
         <button type="button" class="cx-it" id="cxToCust"><span class="ic" aria-hidden="true">🛍️</span><b>מעבר למצב לקוח</b><i aria-hidden="true">‹</i></button>
+        <button type="button" class="cx-it" id="cxToHelp"><span class="ic" aria-hidden="true">💬</span><b>עזרה ותמיכה</b><i aria-hidden="true">‹</i></button>
         <button type="button" class="cx-it red" id="logout"><span class="ic" aria-hidden="true">🚪</span><b>התנתקות</b><i aria-hidden="true">‹</i></button>
       </div>
     </div>
+
+    <div class="cx-pane" data-p="route" hidden id="cxRoute"></div>
 
     <nav class="cx-nav" aria-label="ניווט שליח">
       <button type="button" data-cx="home" class="on"><span aria-hidden="true">🏠</span>ראשי</button>
       <button type="button" data-cx="list"><span aria-hidden="true">📋</span>משלוחים<em id="cxNavN" hidden></em></button>
       <button type="button" data-cx="active" class="mid"><span aria-hidden="true">🛵</span>משלוח פעיל</button>
-      <button type="button" data-cx="help"><span aria-hidden="true">💬</span>עזרה</button>
+      <button type="button" data-cx="route"><span aria-hidden="true">🧭</span>מסלול</button>
       <button type="button" data-cx="me"><span aria-hidden="true">👤</span>פרופיל</button>
     </nav>
   </section>
@@ -799,7 +802,9 @@ html.cxa .toast{bottom:calc(175px + env(safe-area-inset-bottom))!important}
 <div class="field"><label for="mkMsg">תוכן ההודעה</label><textarea id="mkMsg" maxlength="700" rows="4" placeholder="מה המבצע או העדכון?"></textarea></div>
 <p class="muted small">תצוגה מקדימה:</p><pre id="mkPrev" style="white-space:pre-wrap;background:rgba(127,127,127,.1);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;margin:0 0 10px"></pre>
 <div class="seg" id="mkSeg"><button type="button" class="on" data-mf="active">ברשימה</button><button type="button" data-mf="removed">הוסרו</button><button type="button" data-mf="cancels">בקשות ביטול</button></div>
-<div id="mkList"></div></details><details class="card biz" id="ppCard"><summary><h2>🧾 אישורי תשלום</h2><span class="badge" id="ppN"></span></summary>
+<div id="mkList"></div></details><details class="card biz" id="rpCard"><summary><h2>🧭 מתכנן מסלול</h2><span class="badge" id="rpN"></span></summary>
+<p class="muted small">שליחים שביקשו מנוי למתכנן המסלול (50₪ לחודש, 280₪ לחצי שנה, 550₪ לשנה). אחרי שהתשלום נכנס לוחצים "הפעלה", והמנוי נפתח לשליח מיד. השליח הראשי ואתם משתמשים בחינם.</p>
+<div id="rpList" class="muted small">טוען…</div></details><details class="card biz" id="ppCard"><summary><h2>🧾 אישורי תשלום</h2><span class="badge" id="ppN"></span></summary>
 <p class="muted small">צילומים שלקוחות צירפו אחרי ששילמו. בודקים שהתשלום באמת נכנס לחשבון, ואז מאשרים. אישור של צילום שמשויך להזמנה מסמן את ההזמנה כשולמה.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="btn ghost" data-ppf="new">ממתינים</button><button type="button" class="btn ghost" data-ppf="all">הכול</button></div>
 <div id="ppList" class="muted small">טוען…</div>
@@ -1985,7 +1990,20 @@ document.addEventListener('DOMContentLoaded',function(){var c=$i('bkCard');if(!c
   if(t.id==='pkSave'){var P=[].map.call(document.querySelectorAll('#pkRows .pkr'),function(rw,i){var g=function(k){return rw.querySelector('[data-k="'+k+'"]')};return{id:g('id').value||('P'+Date.now().toString(36)+i),name:g('name').value.trim(),qty:+g('qty').value||0,value:+g('value').value||0,promo:g('promo').value,price:+g('price').value,monthly:g('monthly').checked}});
    devApi('a=admin-bank-cfg',{pkgs:P,note:$i('pkNote').value}).then(function(j){D.cfg={pkgs:j.pkgs,note:$i('pkNote').value};flash='<p>✅ נשמר. '+j.pkgs.length+' חבילות מוצגות באתר.</p>';render()}).catch(function(x){alert(x.message)})}
  });});})();</script>
-<script>document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('oBank');if(c)c.addEventListener('change',function(){document.getElementById('oBankF').hidden=!c.checked})});</script><script src="/assets/consent.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded',function(){var c=document.getElementById('oBank');if(c)c.addEventListener('change',function(){document.getElementById('oBankF').hidden=!c.checked})});</script><script>(function(){var $i=function(i){return document.getElementById(i)};
+function tok(){try{return JSON.parse(localStorage.getItem('dtok')||'""')}catch(e){return ''}}
+function api(q,b){return fetch('/.netlify/functions/app-api?'+q,{method:b?'POST':'GET',headers:{'content-type':'application/json','x-admin-token':tok()},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function d8(t){return t?new Date(t).toLocaleDateString('he-IL'):''}
+function load(){api('a=admin-rp').then(function(j){var R=j.reqs||[],n=R.filter(function(r){return r.st!=='done'}).length;$i('rpN').textContent=n?n+' ממתינות':'';
+ $i('rpList').innerHTML=R.length?R.map(function(r){var p=j.plans[r.cid];return '<div style="padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2)"><b>'+esc(r.id)+' · '+esc(r.planName)+' · '+r.price+'₪</b><br><span class="muted small">'+esc(r.name||r.cid)+(r.phone?' · '+esc(r.phone):'')+' · '+d8(r.at)+(p&&p.until?' · מנוי פעיל עד '+d8(p.until):'')+'</span><br>'+(r.st==='done'?'<span class="muted small">✓ הופעל '+d8(r.doneAt)+' · עד '+d8(r.until)+'</span>':'<button type="button" class="btn" data-rpa="'+esc(r.id)+'">התשלום התקבל · הפעלה</button>')+'</div>'}).join(''):'עוד אין בקשות.'}).catch(function(e){$i('rpList').textContent=e.message})}
+document.addEventListener('DOMContentLoaded',function(){var c=$i('rpCard');if(c){c.addEventListener('toggle',function(){if(c.open)load()});if(tok())load();
+ c.addEventListener('click',function(e){var b=e.target.closest('[data-rpa]');if(!b)return;b.disabled=true;api('a=admin-rp-activate',{id:b.getAttribute('data-rpa')}).then(load).catch(function(x){alert(x.message);b.disabled=false})})}
+ var h=$i('cxToHelp');if(h)h.addEventListener('click',function(){document.querySelectorAll('.cx-pane').forEach(function(x){x.hidden=x.getAttribute('data-p')!=='help'});document.querySelectorAll('.cx-nav button').forEach(function(x){x.classList.remove('on')});window.scrollTo(0,0)});
+});})();</script>
+<script src="/assets/payproof.js" defer></script>
+<script src="/assets/routeplan.js" defer></script>
+<script src="/assets/consent.js" defer></script>
 <script src="/assets/bitpay.js" defer></script>
 <script src="/assets/a11y.js" defer></script>
 <script src="/assets/lang.js" defer></script>

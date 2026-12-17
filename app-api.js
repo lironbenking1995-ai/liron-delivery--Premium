@@ -547,6 +547,31 @@ async function who(req, s) {
   return null;
 }
 
+// ---------- מתכנן מסלול לשליחים ----------
+const RP_PLANS = { m: { name: 'מנוי חודשי', price: 50, months: 1 }, h: { name: 'מנוי חצי-שנתי', price: 280, months: 6 }, y: { name: 'מנוי שנתי', price: 550, months: 12 } };
+const addMonths = (t, n) => { const d = new Date(t); d.setMonth(d.getMonth() + n); return d.getTime(); };
+async function rpState(s, me) {
+  if (me.admin || me.id === 'main') return { active: true, free: true, until: null };
+  const p = (await s.get('rpPlan:' + me.id, { type: 'json' })) || null;
+  const reqs = ((await s.get('rpReqs', { type: 'json' })) || []).filter(r => r.cid === me.id && r.st === 'new');
+  return { active: !!(p && p.until > Date.now()), until: p ? p.until : null, plan: p ? p.plan : null, pending: reqs[0] ? { id: reqs[0].id, plan: reqs[0].plan, price: reqs[0].price } : null };
+}
+async function geocodeText(s, text) {
+  const q = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 160); if (q.length < 3) return null;
+  const key = 'geo:' + (await sha('g:' + q)).slice(0, 32);
+  const c = await s.get(key, { type: 'json' }); if (c) return c.miss ? null : c;
+  let out = null;
+  try {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 4000);
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=il&q=' + encodeURIComponent(/ישראל|israel/i.test(q) ? q : q + ', ישראל'),
+      { headers: { 'user-agent': 'LironDelivery/1.0 (liron@liron-delivery.com)', 'accept-language': 'he' }, signal: ac.signal });
+    clearTimeout(t); const d = await r.json();
+    if (d && d[0]) out = { lat: +(+d[0].lat).toFixed(6), lng: +(+d[0].lon).toFixed(6), label: String(d[0].display_name || '').split(',').slice(0, 3).join(',').trim() };
+  } catch {}
+  await s.setJSON(key, out || { miss: true, at: Date.now() });
+  return out;
+}
+
 async function geocode(street, city) {
   if (!city) return null;
   const q = [street, city, 'ישראל'].filter(Boolean).join(', ');
@@ -1332,6 +1357,23 @@ export default async (req, context) => {
     if (!role) { await sleep(400); return json(401, { error: 'צריך להתחבר מחדש' }); }
     // ניהול קודי מנהל: רק למפתח
     if (a.startsWith('admin-manager') && role.role !== 'dev') return json(403, { error: 'רק המפתח יכול לנהל קודי מנהל' });
+    // ---------- מתכנן מסלול: מנויים ----------
+    if (a === 'admin-rp') {
+      const reqs = ((await s.get('rpReqs', { type: 'json' })) || []).slice(0, 200);
+      const cids = [...new Set(reqs.map(r => r.cid))]; const plans = {};
+      await Promise.all(cids.map(async c => { plans[c] = await s.get('rpPlan:' + c, { type: 'json' }); }));
+      return json(200, { reqs, plans, prices: RP_PLANS });
+    }
+    if (a === 'admin-rp-activate' && req.method === 'POST') {
+      const list = (await s.get('rpReqs', { type: 'json' })) || [], it = list.find(x => x.id === str(body.id, 30));
+      if (!it) return json(404, { error: 'לא נמצא' }); if (it.st === 'done') return json(400, { error: 'כבר הופעל' });
+      const cur = (await s.get('rpPlan:' + it.cid, { type: 'json' })) || null, pl = RP_PLANS[it.plan] || RP_PLANS.m;
+      const from = cur && cur.until > Date.now() ? cur.until : Date.now();
+      const plan = { plan: it.plan, until: addMonths(from, pl.months), by: role.name || role.role, at: Date.now() };
+      await s.setJSON('rpPlan:' + it.cid, plan); it.st = 'done'; it.doneAt = Date.now(); it.until = plan.until; await s.setJSON('rpReqs', list);
+      return json(200, { ok: true, until: plan.until });
+    }
+
     // ---------- אישורי תשלום ----------
     if (a === 'admin-proofs') { const list = (await s.get('payProofs', { type: 'json' })) || []; return json(200, { proofs: list.slice(0, 300) }); }
     if (a === 'admin-proof-img') {
@@ -1757,6 +1799,39 @@ export default async (req, context) => {
   if (!me) { await sleep(700); return json(401, { error: 'צריך להתחבר מחדש' }); }
 
   if (a === 'me') return json(200, { courier: { id: me.id, name: me.name, phone: me.phone } });
+
+  // ---------- מתכנן מסלול ----------
+  if (a === 'rp-status') return json(200, { ...(await rpState(s, me)), plans: RP_PLANS });
+  if (a === 'rp-buy' && req.method === 'POST') {
+    const pl = RP_PLANS[body.plan]; if (!pl) return json(400, { error: 'בחרו מנוי' });
+    const list = (await s.get('rpReqs', { type: 'json' })) || [];
+    if (list.filter(r => r.cid === me.id && r.st === 'new' && Date.now() - r.at < 864e5).length >= 3) return json(429, { error: 'כבר יש בקשה פתוחה. אחרי התשלום נפעיל אותה.' });
+    const id = 'R' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase();
+    list.unshift({ id, cid: me.id, name: me.name || '', phone: me.phone || '', plan: body.plan, planName: pl.name, price: pl.price, at: Date.now(), st: 'new' });
+    await s.setJSON('rpReqs', list.slice(0, 1000));
+    await waBg(['🧭 בקשת מנוי למתכנן המסלול · ' + id, '🛵 ' + (me.name || me.id) + (me.phone ? ' · ' + me.phone : ''), '📅 ' + pl.name + ' · ' + pl.price + '₪', 'אחרי שהתשלום מתקבל: ניהול ← מתכנן מסלול ← הפעלה'].join('\n'), s);
+    return json(200, { ok: true, id, amount: pl.price });
+  }
+  if (a === 'rp-geo' && req.method === 'POST') {
+    const st = await rpState(s, me); if (!st.active) return json(402, { error: 'צריך מנוי פעיל למתכנן המסלול' });
+    const items = (Array.isArray(body.q) ? body.q : []).slice(0, 6).map(x => str(x, 160));
+    const out = []; for (const q of items) out.push(await geocodeText(s, q));
+    return json(200, { out });
+  }
+  if (a === 'rp-ocr' && req.method === 'POST') {
+    const st = await rpState(s, me); if (!st.active) return json(402, { error: 'צריך מנוי פעיל למתכנן המסלול' });
+    const m = /^data:(image\/(?:jpeg|png|webp)|application\/pdf);base64,([A-Za-z0-9+/=]+)$/.exec(String(body.file || ''));
+    if (!m || m[2].length > 5.5e6) return json(400, { error: 'אפשר להעלות תמונה או PDF עד 4MB' });
+    const rk = await ipKey('ocr:', ip); const rr = await rlGet(s, rk, 864e5); if (rr.n >= 60) return json(429, { error: 'הגעתם למגבלת הקריאות היומית' }); rr.n++; await s.setJSON(rk, rr);
+    try {
+      const { default: Anthropic } = await import('@anthropic-ai/sdk'); const cl = new Anthropic();
+      const part = m[1] === 'application/pdf' ? { type: 'document', source: { type: 'base64', media_type: m[1], data: m[2] } } : { type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } };
+      const r = await cl.messages.create({ model: process.env.OCR_MODEL || 'claude-haiku-5-5', max_tokens: 3000, messages: [{ role: 'user', content: [part, { type: 'text', text: 'Extract every delivery address (street, house number, city) from this document. Reply ONLY with a JSON array of strings, one full address per item, in the original language (usually Hebrew). Include the city in each item. Max 25 items. If none, reply [].' }] }] });
+      const t = (r.content || []).map(x => x.text || '').join('');
+      const arr = JSON.parse(t.slice(t.indexOf('['), t.lastIndexOf(']') + 1) || '[]');
+      return json(200, { lines: (Array.isArray(arr) ? arr : []).filter(x => typeof x === 'string').map(x => x.trim().slice(0, 160)).filter(Boolean).slice(0, 25) });
+    } catch (e) { console.error('rp-ocr', e && e.message); return json(500, { error: 'לא הצלחנו לקרוא את הקובץ. נסו תמונה ברורה יותר או הקלידו את הכתובות' }); }
+  }
 
   if (a === 'logout' && req.method === 'POST') {
     const tok = String(req.headers.get('x-courier-token') || '');
