@@ -1,8 +1,8 @@
 /* "ההכנסות שלי" לשליח: כמה הרוויח בחודש, כמה קיבל, כמה ממתין, עמלת לירון משלוחים ותשלומים לאישור. */
 (function(){
-var d=document,API='/.netlify/functions/app-api',root,data=null,month=null,showDone=false;
+var d=document,API='/.netlify/functions/app-api',root,data=null,month=null,showDone=false,adm=null,cid=null,cname='',home=null;
 function tok(){try{return JSON.parse(localStorage.getItem('ctok')||'null')}catch(e){return null}}
-function api(q,b){var h={'content-type':'application/json'},t=tok();if(t)h['x-courier-token']=t;return fetch(API+'?a='+q,{method:b?'POST':'GET',headers:h,body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
+function api(q,b){var h={'content-type':'application/json'},t=tok();if(adm)h['x-admin-token']=adm;else if(t)h['x-courier-token']=t;return fetch(API+'?a='+q,{method:b?'POST':'GET',headers:h,body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'שגיאה');return j})})}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function m(n){n=Math.round((+n||0)*100)/100;return '₪'+n.toLocaleString('he-IL',{maximumFractionDigits:2})}
 var MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -35,15 +35,15 @@ var css='#cxEarn{padding:10px 14px 110px;direction:rtl;color:#e9eefb}#cxEarn *{b
 '.ea-load{max-width:640px;margin:30px auto;text-align:center;color:#9fb0cc}';
 function ring(pct){var r=88,c=2*Math.PI*r,v=Math.max(0,Math.min(1,pct||0));return '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="'+r+'" fill="none" stroke="#ffffff22" stroke-width="14"/><circle cx="100" cy="100" r="'+r+'" fill="none" stroke="url(#eaG)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(c*v)+' '+c+'"/><defs><linearGradient id="eaG" x1="0" x2="1"><stop offset="0" stop-color="#6ee7a0"/><stop offset="1" stop-color="#5fd3ea"/></linearGradient></defs></svg>'}
 function render(){var j=data,mn=mName(j.month),now=curM(),c=j.cfg;
- var h='<div class="ea-top" data-keep data-rbw><a class="ea-chat" href="https://wa.me/972525068475?text='+encodeURIComponent('היי לירון, שאלה לגבי התשלום על המשלוחים של '+mn)+'" target="_blank" rel="noopener">'+ic('chat')+'שיחה עם לירון</a>'+
- '<div class="ea-hd"><span class="ea-ico">'+ic('card')+'</span><div><small>שליח · תשלומים</small><h2>ההכנסות שלי</h2><p>מה קיבלת, מה ממתין לתשלום ועמלת לירון משלוחים</p></div></div>'+
+ var h='<div class="ea-top" data-keep data-rbw>'+(adm?'':'<a class="ea-chat" href="https://wa.me/972525068475?text='+encodeURIComponent('היי לירון, שאלה לגבי התשלום על המשלוחים של '+mn)+'" target="_blank" rel="noopener">'+ic('chat')+'שיחה עם לירון</a>')+
+ '<div class="ea-hd"><span class="ea-ico">'+ic('card')+'</span><div><small>'+(adm?'חשבון שליח · מבט מנהל':'שליח · תשלומים')+'</small><h2>'+(adm?esc(cname):'ההכנסות שלי')+'</h2><p>'+(adm?'הכנסות, תשלומים ועמלה של השליח בחודש':'מה קיבלת, מה ממתין לתשלום ועמלת לירון משלוחים')+'</p></div></div>'+
  '<div class="ea-mo"><button type="button" data-mo="-1" aria-label="חודש קודם">'+ic('r')+'</button><b>'+mn+'</b><button type="button" data-mo="1" aria-label="חודש הבא"'+(j.month>=now?' disabled':'')+'>'+ic('l')+'</button></div>'+
  '<div class="ea-ring">'+ring(j.net?j.received/j.net:0)+'<div class="c"><small>הכנסות '+MN[+j.month.split('-')[1]-1]+'</small><b>'+m(j.gross)+'</b><span>'+(j.count?j.count+' משלוחים שנמסרו':'עוד אין משלוחים שנמסרו החודש')+'</span></div></div>'+
  '<div class="ea-2"><div class="ea-st o"><b>'+m(j.pending)+'</b><span>ממתין לתשלום</span></div><div class="ea-st g"><b>'+m(j.received)+'</b><span>קיבלתי</span></div></div>'+
  '<div class="ea-fee"><div class="r"><i>'+ic('pct')+'</i><div><b>עמלת לירון משלוחים</b><small>'+mn+'</small></div><b>'+m(j.fee)+'</b></div><p>מקוזזת מהתשלום שמגיע לך</p><p>'+(j.fee?'נטו לתשלום החודש: '+m(j.net):'אין עמלה לחודש הזה')+'</p></div>'+
  '<p class="ea-vat">הסכומים לפי מחירי המשלוחים באתר, כולל מע"מ</p></div>';
  h+='<div class="ea-box" data-keep data-rbw><div class="ea-bh"><i class="ea-g">'+ic('down')+'</i><div><b>תשלומים שמגיעים לי</b><small>כשהכסף אצלך, אשר/י קבלה והתשלום ייסגר</small></div></div>'+
- (j.open.length?j.open.map(function(p){return '<div class="ea-it"><i>'+ic('card')+'</i><div><b>'+m(p.amount)+' · '+mName(p.month)+'</b><small>נשלח '+new Date(p.at).toLocaleDateString('he-IL')+(p.method?' · '+esc(p.method):'')+(p.note?' · '+esc(p.note):'')+'</small></div><button type="button" data-ok="'+esc(p.id)+'">קיבלתי</button></div>'}).join(''):'<div class="ea-it"><i>'+ic('ok')+'</i><div><b style="font-weight:600">אין תשלומים פתוחים שמגיעים לך.</b></div></div>')+'</div>';
+ (j.open.length?j.open.map(function(p){return '<div class="ea-it"><i>'+ic('card')+'</i><div><b>'+m(p.amount)+' · '+mName(p.month)+'</b><small>נשלח '+new Date(p.at).toLocaleDateString('he-IL')+(p.method?' · '+esc(p.method):'')+(p.note?' · '+esc(p.note):'')+'</small></div>'+(adm?'<span style="color:#ff9e5c;font-weight:800;font-size:13px">ממתין לאישור השליח</span>':'<button type="button" data-ok="'+esc(p.id)+'">קיבלתי</button>')+'</div>'}).join(''):'<div class="ea-it"><i>'+ic('ok')+'</i><div><b style="font-weight:600">אין תשלומים פתוחים שמגיעים לך.</b></div></div>')+'</div>';
  h+='<div class="ea-box" data-keep data-rbw><div class="ea-bh"><i class="ea-c">'+ic('box')+'</i><div><b>פירוט משלוחים</b><small>'+mn+' · כל משלוח שמסרת, הסכום והעמלה</small></div></div>'+
  (j.rows.length?j.rows.map(function(r){return '<div class="ea-it"><i>'+ic('box')+'</i><div><b>'+esc(r.from||'')+(r.to?' ← '+esc(r.to):'')+'</b><small>'+new Date(r.at).toLocaleDateString('he-IL')+' · '+esc(r.id)+(r.fee?' · עמלה '+m(r.fee):'')+'</small></div><b>'+m(r.total)+'</b></div>'}).join(''):'<div class="ea-emp"><i>'+ic('inbox')+'</i><b>עוד אין משלוחים שנמסרו החודש.</b><small>כשתמסור משלוח, הוא יופיע כאן עם הסכום.</small></div>')+'</div>';
  h+='<div class="ea-h" data-keep data-rbw><i class="ea-o">'+ic('pct')+'</i><div><b>עמלת לירון משלוחים</b><small>מקוזזת מהתשלום החודשי שמגיע לך</small></div></div>'+
@@ -52,20 +52,28 @@ function render(){var j=data,mn=mName(j.month),now=curM(),c=j.cfg;
  '<button type="button" class="ea-more" id="eaDone" data-keep>'+ic('arch')+(showDone?'הסתרת התשלומים שהושלמו':'תשלומים שהושלמו')+'</button>'+
  (showDone?'<div class="ea-box" data-keep data-rbw>'+(j.done.length?j.done.map(function(p){return '<div class="ea-it"><i>'+ic('ok')+'</i><div><b>'+m(p.amount)+' · '+mName(p.month)+'</b><small>אושר '+new Date(p.okAt||p.at).toLocaleDateString('he-IL')+'</small></div></div>'}).join(''):'<div class="ea-emp"><b>עוד אין תשלומים שהושלמו.</b></div>')+'</div>':'');
  root.innerHTML=h}
-function load(mo){if(!root)return;month=mo||month||curM();root.innerHTML='<p class="ea-load">טוען…</p>';api('earn&m='+month).then(function(j){data=j;render()}).catch(function(e){root.innerHTML='<p class="ea-load">'+esc(e.message)+'</p>'})}
-function show(){d.querySelectorAll('.cx-pane').forEach(function(x){x.hidden=x!==root});d.querySelectorAll('.cx-nav button').forEach(function(x){x.classList.remove('on')});window.scrollTo(0,0);load()}
-function init(){root=d.getElementById('cxEarn');if(!root)return;var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
- d.addEventListener('click',function(e){var t=e.target.closest('[data-earn-open]');if(t){e.preventDefault();show()}});
- root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+function onClick(e){var b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-mo')){load(shift(month,+b.getAttribute('data-mo')));return}
   if(b.hasAttribute('data-ok')){b.disabled=true;api('earn-ok',{id:b.getAttribute('data-ok')}).then(function(){load()}).catch(function(x){alert(x.message);b.disabled=false});return}
-  if(b.id==='eaDone'){showDone=!showDone;render()}});
+  if(b.id==='eaDone'){showDone=!showDone;render()}}
+function load(mo){if(!root)return;month=mo||month||curM();root.innerHTML='<p class="ea-load">טוען…</p>';api('earn&m='+month+(cid?'&cid='+encodeURIComponent(cid):'')).then(function(j){data=j;render()}).catch(function(e){root.innerHTML='<p class="ea-load">'+esc(e.message)+'</p>'})}
+function openFor(id,name,admTok,m){var ov=d.getElementById('eaOv');if(!ov){ov=d.createElement('div');ov.id='eaOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('data-keep','');ov.setAttribute('data-rbw','');
+  ov.style.cssText='position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#070b18;padding-top:58px';
+  ov.innerHTML='<button type="button" id="eaOvX" style="position:fixed;top:10px;left:10px;z-index:2;min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid #2c4c8c;background:#111d3b;color:#fff;font:inherit;font-weight:800;cursor:pointer">✕ סגירה</button><div id="eaOvIn" style="direction:rtl;color:#e9eefb;padding:0 14px 40px"></div>';d.body.appendChild(ov);
+  d.getElementById('eaOvIn').addEventListener('click',onClick);d.getElementById('eaOvX').addEventListener('click',function(){ov.hidden=true;adm=null;cid=null;root=home;month=null;d.documentElement.style.overflow=''})}
+ if(!d.getElementById('eaCss')){var st=d.createElement('style');st.id='eaCss';st.textContent=css;d.head.appendChild(st)}
+ ov.hidden=false;d.documentElement.style.overflow='hidden';home=home||root;root=d.getElementById('eaOvIn');adm=admTok;cid=id;cname=name||id;month=m||null;showDone=false;load()}
+function show(){d.querySelectorAll('.cx-pane').forEach(function(x){x.hidden=x!==root});d.querySelectorAll('.cx-nav button').forEach(function(x){x.classList.remove('on')});window.scrollTo(0,0);load()}
+function init(){root=d.getElementById('cxEarn');home=root;if(!d.getElementById('eaCss')){var st=d.createElement('style');st.id='eaCss';st.textContent=css;d.head.appendChild(st)}
+ d.addEventListener('click',function(e){var t=e.target.closest('[data-earn-open]');if(t){e.preventDefault();show()}});
+ if(!root)return;root.addEventListener('click',onClick);
+
  /* כרטיס קטן במסך הראשי של השליח */
- var home=d.querySelector('.cx-pane[data-p="home"]');if(home&&!d.getElementById('eaHome')){var a=d.createElement('button');a.type='button';a.id='eaHome';a.setAttribute('data-earn-open','');a.setAttribute('data-keep','');
+ var hp=d.querySelector('.cx-pane[data-p="home"]');if(hp&&!d.getElementById('eaHome')){var a=d.createElement('button');a.type='button';a.id='eaHome';a.setAttribute('data-earn-open','');a.setAttribute('data-keep','');
   a.style.cssText='display:flex;align-items:center;gap:12px;width:calc(100% - 28px);max-width:640px;margin:12px auto;padding:14px 16px;border-radius:20px;border:1.5px solid #2c4c8c;background:linear-gradient(120deg,#152a5c,#101e45);color:#fff;font:inherit;text-align:right;cursor:pointer';
   a.innerHTML='<span style="width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:#5fd3ea;color:#0b1a33">'+ic('card').replace('<svg','<svg style="width:24px;height:24px"')+'</span><span style="flex:1"><b style="display:block;font-size:16px">ההכנסות שלי</b><small id="eaHomeTxt" style="color:#b8c4de">כמה הרווחתי החודש</small></span><span aria-hidden="true" style="font-size:20px;color:#5fd3ea">‹</span>';
-  home.insertBefore(a,home.children[1]||null);
+  hp.insertBefore(a,hp.children[1]||null);
   if(tok())api('earn').then(function(j){var t=d.getElementById('eaHomeTxt');if(t)t.textContent=mName(j.month)+': '+m(j.gross)+(j.pending?' · ממתין '+m(j.pending):'')}).catch(function(){})}}
-window.LironEarn={open:show};
+window.LironEarn={open:show,openFor:openFor};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -1385,9 +1385,11 @@ export default async (req, context) => {
     if (a === 'admin-earn') {
       const m = /^\d{4}-\d{2}$/.test(url.searchParams.get('m') || '') ? url.searchParams.get('m') : ilMonth(Date.now());
       const c = await earnCfg(s), orders = await deliveredFor(s, null, m), by = {};
-      for (const o of orders) { const k = ownerOf(o); (by[k] = by[k] || { cid: k, name: o.courierName || (k === 'main' ? 'שליח ראשי' : k), rows: [] }).rows.push(earnRow(o, c)); }
+      by.main = { cid: 'main', name: 'שליח ראשי (לירון)', rows: [] };
+      for (const x of [...(await envCouriersLive(s)), ...(await getCouriers(s))]) if (x && x.id && !by[x.id]) by[x.id] = { cid: x.id, name: x.name || x.id, phone: x.phone || '', rows: [] };
+      for (const o of orders) { const k = ownerOf(o); (by[k] = by[k] || { cid: k, name: o.courierName || k, rows: [] }).rows.push(earnRow(o, c)); }
       const pays = (await s.get('payouts', { type: 'json' })) || [];
-      const list = Object.values(by).map(x => ({ cid: x.cid, name: x.name, ...sumUp(x.rows, pays.filter(p => p.cid === x.cid && p.month === m)) }));
+      const list = Object.values(by).map(x => ({ cid: x.cid, name: x.name, phone: x.phone || '', ...sumUp(x.rows, pays.filter(p => p.cid === x.cid && p.month === m)) }));
       return json(200, { month: m, cfg: c, couriers: list, payouts: pays.filter(p => p.month === m) });
     }
     if (a === 'admin-earn-cfg' && req.method === 'POST') {
@@ -1847,7 +1849,7 @@ export default async (req, context) => {
 
   // ---------- ההכנסות שלי ----------
   if (a === 'earn') {
-    const cid = me.admin ? 'main' : me.id, m = /^\d{4}-\d{2}$/.test(url.searchParams.get('m') || '') ? url.searchParams.get('m') : ilMonth(Date.now());
+    const cid = me.admin ? (str(url.searchParams.get('cid'), 40) || 'main') : me.id, m = /^\d{4}-\d{2}$/.test(url.searchParams.get('m') || '') ? url.searchParams.get('m') : ilMonth(Date.now());
     const c = await earnCfg(s), rows = (await deliveredFor(s, cid, m)).map(o => earnRow(o, c)).sort((x, y) => y.at - x.at);
     const all = ((await s.get('payouts', { type: 'json' })) || []).filter(p => p.cid === cid);
     const mp = all.filter(p => p.month === m);
