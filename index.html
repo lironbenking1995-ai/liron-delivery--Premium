@@ -2132,7 +2132,7 @@ html body .hero .hero-content{z-index:1;padding:120px 0 70px!important}
 .hq-go{background:linear-gradient(90deg,#1478ff,#38c8ff)!important;color:#04101f!important;box-shadow:0 0 24px rgba(30,144,255,.55)!important;border:0!important}
 .hq-alt,.hq-line{color:var(--fx-ink2)!important}.hq-alt a{color:var(--fx-cyan)!important}
 .lmstat span,.lmstat a{background:rgba(14,30,58,.7)!important;color:#dbe8ff!important;border-color:var(--fx-line)!important}.lmstat b{color:var(--fx-cyan)!important}
-@media(max-width:900px){.fx-car{position:relative;width:100%;height:auto;aspect-ratio:800/458;inset:auto;-webkit-mask-image:linear-gradient(to top,transparent,#000 22%);mask-image:linear-gradient(to top,transparent,#000 22%)}.hero{display:block!important}html body .hero .hero-content{padding:0 0 50px!important;margin-top:-30px}.fx-feat span{padding:4px 10px;font-size:.92rem}.fx-cta{gap:10px}.fx-b1,.fx-b2{flex:1;justify-content:center;padding:0 14px;font-size:1rem}}
+@media(max-width:1279px){.fx-car{position:relative;width:100%;height:auto;aspect-ratio:800/458;inset:auto;-webkit-mask-image:linear-gradient(to top,transparent,#000 22%);mask-image:linear-gradient(to top,transparent,#000 22%)}.hero{display:block!important}html body .hero .hero-content{padding:0 0 50px!important;margin-top:-30px}.fx-feat span{padding:4px 10px;font-size:.92rem}.fx-cta{gap:10px}.fx-b1,.fx-b2{flex:1;justify-content:center;padding:0 14px;font-size:1rem}}
 /* כרטיסים: זכוכית עם מסגרת ניאון */
 .card,.svc,.pc,.price-card,.rv-card,.review,.gd-card,.bento-sec .card,article{background:var(--fx-card)!important;border:1px solid var(--fx-line)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--fx-ink)}
 .card:before{display:none!important}
@@ -2244,7 +2244,7 @@ html body .lmstat[data-rbw] .lmrv{background:linear-gradient(rgba(40,28,4,.9),rg
 <style id="lvCss">
 .fx-car.lv{overflow:hidden}
 .lv-cam{position:absolute;inset:0;transform-origin:62% 55%;animation:lvCam 22s ease-in-out infinite alternate;will-change:transform}
-@media(max-width:900px){.lv-cam{position:relative;inset:auto;height:100%}}
+@media(max-width:1279px){.lv-cam{position:relative;inset:auto;height:100%}}
 .fx-car.lv .lv-cam>img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
 @keyframes lvCam{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.1) translate3d(-1.5%,-1%,0)}}
 .lv-hs{position:absolute;left:var(--ox,0);top:var(--oy,0);width:var(--iw,100%);height:var(--ih,100%);pointer-events:none}
@@ -2272,7 +2272,7 @@ html body .lmstat[data-rbw] .lmrv{background:linear-gradient(rgba(40,28,4,.9),rg
 .lv-pp:hover{transform:scale(1.08);background:rgba(6,10,22,.75)}.lv-pp:focus-visible{outline:3px solid #ffd12c;outline-offset:2px}
 .lv-pp svg{width:20px;height:20px;fill:currentColor}.lv-pp .pl{display:none}.lv.paused .lv-pp .pa{display:none}.lv.paused .lv-pp .pl{display:block}
 .lv.paused *,.lv.paused *::after{animation-play-state:paused!important}
-@media(max-width:900px){.lv-pp{bottom:auto;top:12px;left:12px;width:40px;height:40px}}
+@media(max-width:1279px){.lv-pp{bottom:auto;top:12px;left:12px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.lv-cam,.lv-hs i,.lv-road,.lv-streaks i,.lv-dust i{animation:none!important}.lv-streaks,.lv-dust{display:none}.lv-pp{display:none}}
 </style>
 <style id="bkGlow">
@@ -2390,6 +2390,7 @@ html body .svcsw .sw em{animation:hpPulseN 2s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){html body header.top .brand img,html body header.top .navbtns .nav-c,html body header.top .navbtns .nav-c::before,html body .svcsw .sw.on::before,html body .svcsw .sw em{animation:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/btnfx.css"><script src="/assets/btnfx.js" defer></script>
+<style id="heroFit">@media(min-width:901px) and (max-width:1279px){#home>.hero-content{width:min(100% - 56px,860px)!important;margin-inline:auto}#home>.fx-vip{max-width:860px;margin:16px auto 0}}</style>
 <style id="lqDark">
 /* התאמת אזורי "הזמנה בוואטסאפ", המחשבון ו"השאירו פרטים" לצבעים הכהים של שאר האתר */
 #quick{background:radial-gradient(70% 45% at 50% 62%,#ffd12c1a,transparent 70%),radial-gradient(60% 30% at 50% 8%,#ffd12c12,transparent 70%),#050b18!important}
