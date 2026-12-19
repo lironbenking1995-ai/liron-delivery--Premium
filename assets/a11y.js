@@ -51,10 +51,10 @@ if(!('speechSynthesis' in window))GROUPS[3][1]=[];
 var NP=':not(#a11yPanel):not(#a11yPanel *):not(#a11yBtn):not(#a11yBtn *):not(#a11yMask *)';
 var css=''+
 '.a11y-skip{position:fixed;top:-80px;right:12px;z-index:100000;padding:12px 18px;border-radius:12px;background:#ffd12c;color:#000;font:800 16px Heebo,Arial,sans-serif;text-decoration:none;transition:top .15s}.a11y-skip:focus{top:12px;outline:3px solid #fff;outline-offset:2px}'+
-'#a11yBtn{position:fixed;left:10px;top:44%;z-index:2147483600;width:54px;height:54px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(145deg,#4a5cf0,#2335c4);color:#fff;cursor:pointer;box-shadow:0 8px 24px #1a2bb066,0 0 0 3px #ffffffd9;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;-webkit-tap-highlight-color:transparent}'+
+'#a11yBtn{position:fixed;right:10px;left:auto;top:44%;z-index:2147483600;width:54px;height:54px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(145deg,#4a5cf0,#2335c4);color:#fff;cursor:pointer;box-shadow:0 8px 24px #1a2bb066,0 0 0 3px #ffffffd9;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;-webkit-tap-highlight-color:transparent}'+
 '#a11yBtn .a1ic{width:34px;height:34px;border-radius:50%;background:#fff;color:#2a3ccc;display:grid;place-items:center}#a11yBtn .a1ic svg{width:24px;height:24px}'+
 '#a11yBtn:hover{transform:scale(1.07);box-shadow:0 10px 30px #1a2bb088,0 0 0 3px #fff}#a11yBtn:focus-visible{outline:3px solid #ffb300;outline-offset:3px}#a11yBtn.a1hid{display:none}'+
-'#a11yBtn .a1on{position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:2.5px solid #fff;display:none}#a11yBtn.a1act .a1on{display:block}'+
+'#a11yBtn .a1on{position:absolute;top:-2px;left:-2px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:2.5px solid #fff;display:none}#a11yBtn.a1act .a1on{display:block}'+
 '#a11yScrim{position:fixed;inset:0;z-index:2147483601;background:#0a0f2a59;opacity:0;transition:opacity .25s;pointer-events:none}#a11yScrim.a1show{opacity:1;pointer-events:auto}'+
 '#a11yPanel{position:fixed;left:14px;bottom:14px;z-index:2147483602;width:min(410px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;background:#eef0fb;color:#1c1f2e;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px #0b124a66,0 0 0 1px #ffffff80;font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Heebo,Arial,sans-serif;direction:rtl;text-align:right;transform:translateY(16px) scale(.98);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s;letter-spacing:normal;word-spacing:normal}'+
 '#a11yPanel.a1open{transform:none;opacity:1}#a11yPanel[hidden]{display:none}#a11yPanel *{box-sizing:border-box;line-height:1.35;letter-spacing:normal;word-spacing:normal;text-align:inherit}'+
@@ -104,7 +104,7 @@ var css=''+
 '#a11yPanel .a1sv ul{list-style:none;margin:0;padding:0}#a11yPanel .a1sv li button{width:100%;display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:12px 14px;border:0;border-radius:16px;background:#f1f2f6;color:#1c1f2e;-webkit-text-fill-color:#1c1f2e;font:500 15.5px inherit;font-family:inherit;cursor:pointer;text-align:right}#a11yPanel .a1sv li button:hover{background:#e6e9ff}'+
 '#a11yPanel .a1sv li b{flex:none;min-width:34px;padding:2px 6px;border-radius:8px;background:#3145dd;color:#fff;-webkit-text-fill-color:#fff;font-size:12px;text-align:center}#a11yPanel .a1sv li.l2 button{padding-right:26px}#a11yPanel .a1sv li.l3 button{padding-right:40px;font-size:14.5px}'+
 '#a11yPanel .a1sv .a1em{padding:16px;color:#5b5f73;text-align:center}'+
-'@media (max-width:600px){#a11yBtn{width:50px;height:50px;left:8px;top:40%}#a11yBtn .a1ic{width:32px;height:32px}'+
+'@media (max-width:600px){#a11yBtn{width:50px;height:50px;right:8px;left:auto;top:40%}#a11yBtn .a1ic{width:32px;height:32px}'+
 '#a11yPanel{left:0;right:0;bottom:0;width:100%;max-height:90vh;max-height:90dvh;border-radius:30px 30px 0 0;transform:translateY(100%);opacity:1}#a11yPanel.a1open{transform:none}#a11yPanel .a1hd{border-radius:30px 30px 34px 34px}}'+
 '@media (prefers-reduced-motion:reduce){#a11yPanel,#a11yBtn,#a11yScrim{transition:none}}'+
 /* ---- ערכת צבעים: שחור עם כתב לבן ---- */
