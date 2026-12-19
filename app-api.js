@@ -907,6 +907,52 @@ export default async (req, context) => {
   }
 
   // ---------- טופס לידים ----------
+  // ---------- חשבונות בניית אתרים: הרשמה, התחברות ובריף ----------
+  if (a.startsWith('sa-')) {
+    const SA_PLANS = { free: 'חינמי', solo: 'Solo · 60₪', pro: 'Pro · 120₪', studio: 'Studio · 250₪', ent: 'Enterprise' };
+    const mail = x => { const e = str(x, 120).toLowerCase(); return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) ? e : ''; };
+    const pwHash = async (pw, salt) => { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']); const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 120000 }, k, 256); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
+    const acctKey = async e => 'sacct:' + (await sha('sacct:' + e)).slice(0, 32);
+    const pub = u => ({ name: u.name, email: u.email, phone: u.phone, biz: u.biz || '', plan: u.plan, planName: SA_PLANS[u.plan] || u.plan, st: u.st || 'new', brief: u.brief || null, at: u.at });
+    const newSess = async u => { const t = rnd(24); await s.setJSON('sases:' + (await sha(t)).slice(0, 40), { k: u._k, exp: Date.now() + 30 * 864e5 }); return t; };
+    const auth = async () => { const t = str((req.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''), 80); if (!t) return null; const ss = await s.get('sases:' + (await sha(t)).slice(0, 40), { type: 'json' }); if (!ss || ss.exp < Date.now()) return null; const u = await s.get(ss.k, { type: 'json' }); return u ? Object.assign(u, { _k: ss.k, _t: t }) : null; };
+    if (a === 'sa-signup' && req.method === 'POST') {
+      if (str(body.website, 50)) return json(200, { ok: true });
+      const rk = await ipKey('sas:', ip); const rr = await rlGet(s, rk, 864e5); if (rr.n >= 5) return json(429, { error: 'נפתחו כבר כמה חשבונות מהמכשיר הזה היום. נסו מחר או כתבו לנו בוואטסאפ.' });
+      const name = str(body.name, 60), email = mail(body.email), phone = ilPhone(str(body.phone, 20)), pw = String(body.password || ''), plan = SA_PLANS[body.plan] ? body.plan : 'free', biz = str(body.biz, 80);
+      if (name.length < 2) return json(400, { error: 'נא לכתוב שם' });
+      if (!email) return json(400, { error: 'נא לכתוב כתובת אימייל תקינה' });
+      if (!phone) return json(400, { error: 'נא לכתוב מספר נייד תקין' });
+      if (pw.length < 8 || pw.length > 128) return json(400, { error: 'הסיסמה צריכה להיות באורך 8 תווים לפחות' });
+      if (!body.terms) return json(400, { error: 'צריך לאשר את תנאי השימוש ומדיניות הפרטיות' });
+      const k = await acctKey(email); if (await s.get(k, { type: 'json' })) return json(409, { error: 'כבר קיים חשבון עם האימייל הזה. אפשר להתחבר.' });
+      rr.n++; await s.setJSON(rk, rr);
+      const salt = rnd(16), u = { id: 'W' + Date.now().toString(36).toUpperCase(), name, email, phone, biz, plan, salt, pw: await pwHash(pw, salt), st: 'new', at: Date.now() };
+      await s.setJSON(k, u); u._k = k;
+      const list = (await s.get('leads', { type: 'json' })) || []; list.unshift({ id: 'D' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase(), name, phone, biz, topic: 'בניית אתר · חשבון חדש · ' + SA_PLANS[plan], msg: 'אימייל: ' + email, src: 'sites-signup', at: Date.now(), st: 'new' }); await s.setJSON('leads', list.slice(0, 1000));
+      await waBg(['🌐 חשבון חדש לבניית אתר', '👤 ' + name + ' · ' + phone, '📧 ' + email, biz ? '🏢 ' + biz : null, '📦 מסלול: ' + SA_PLANS[plan], '', '📞 https://wa.me/972' + phone.slice(1)].filter(x => x !== null).join('\n'), s);
+      return json(200, { ok: true, token: await newSess(u), user: pub(u) });
+    }
+    if (a === 'sa-login' && req.method === 'POST') {
+      const rk = await ipKey('sal:', ip); const rr = await rlGet(s, rk, 900e3); if (rr.n >= 10) return json(429, { error: 'יותר מדי ניסיונות. נסו שוב בעוד רבע שעה.' });
+      rr.n++; await s.setJSON(rk, rr);
+      const email = mail(body.email), pw = String(body.password || '').slice(0, 128);
+      const k = email ? await acctKey(email) : null; const u = k && await s.get(k, { type: 'json' });
+      if (!u || (await pwHash(pw, u.salt)) !== u.pw) return json(401, { error: 'האימייל או הסיסמה לא נכונים' });
+      u._k = k; return json(200, { ok: true, token: await newSess(u), user: pub(u) });
+    }
+    const u = await auth(); if (!u) return json(401, { error: 'צריך להתחבר' });
+    if (a === 'sa-me') return json(200, { user: pub(u) });
+    if (a === 'sa-logout' && req.method === 'POST') { await s.delete('sases:' + (await sha(u._t)).slice(0, 40)); return json(200, { ok: true }); }
+    if (a === 'sa-brief' && req.method === 'POST') {
+      const b = { bizName: str(body.bizName, 80), field: str(body.field, 80), about: str(body.about, 1500), pages: str(body.pages, 300), style: str(body.style, 200), domain: str(body.domain, 80), links: str(body.links, 400), at: Date.now() };
+      if (b.bizName.length < 2 || b.about.length < 10) return json(400, { error: 'נא למלא שם עסק וכמה מילים על העסק' });
+      const first = !u.brief; const k = u._k; delete u._k; delete u._t; u.brief = b; if (u.st === 'new') u.st = 'brief'; if (SA_PLANS[body.plan]) u.plan = body.plan; await s.setJSON(k, u);
+      await waBg([first ? '📝 בריף חדש לאתר' : '✏️ עדכון בריף לאתר', '👤 ' + u.name + ' · ' + u.phone + ' · ' + u.email, '📦 ' + SA_PLANS[u.plan], '🏢 ' + b.bizName + (b.field ? ' · ' + b.field : ''), '💬 ' + b.about.slice(0, 600), b.pages ? '📄 עמודים: ' + b.pages : null, b.style ? '🎨 סגנון: ' + b.style : null, b.domain ? '🌐 דומיין: ' + b.domain : null, b.links ? '🔗 ' + b.links : null].filter(x => x !== null).join('\n'), s);
+      return json(200, { ok: true, user: pub(u) });
+    }
+    return json(404, { error: 'not found' });
+  }
   if (a === 'lead-add' && req.method === 'POST') {
     if (str(body.website, 50)) return json(200, { ok: true });
     const rk = await ipKey('ld:', ip); const rr = await rlGet(s, rk, 864e5);

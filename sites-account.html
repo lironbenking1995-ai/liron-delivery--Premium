@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>צור חשבון · בניית אתרים | לירון</title>
+<meta name="description" content="פותחים חשבון חינמי לבניית אתר עם לירון: בוחרים מסלול, ממלאים בריף קצר ואנחנו בונים לכם את האתר.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b1d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="/assets/consent.js" defer></script>
+<script src="/assets/a11y.js" defer></script>
+<script src="/assets/lang.js" defer></script>
+<script src="/assets/aiagent.js" defer></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Heebo,Arial,sans-serif;color:#e8eeff;background:radial-gradient(900px 500px at 85% -10%,#3b2a9a55,transparent 60%),radial-gradient(800px 500px at -10% 110%,#0d6a8a44,transparent 60%),#070b1d;line-height:1.5}
+a{color:#7fb3ff}
+.wrap{max-width:460px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:0 auto;padding:14px 20px}
+.top a{text-decoration:none;color:#c9d3f2;font-weight:700}
+.brand{display:flex;align-items:center;gap:10px;color:#fff!important;font-weight:900;font-size:1.1rem}
+.bolt{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(135deg,#7b3fe4,#3a86c8);box-shadow:0 6px 18px #5b5bff55}
+.bolt svg{width:18px;height:18px}
+.card{margin-top:22px;padding:28px 22px;border-radius:24px;background:linear-gradient(170deg,#111a38f2,#0a1026f2);border:1px solid #ffffff1c;box-shadow:0 30px 70px #0008}
+h1{margin:0 0 6px;text-align:center;font-size:2rem;font-weight:900;color:#fff}
+.lead{margin:0 0 22px;text-align:center;color:#a9b6d8}
+label{display:block;margin-bottom:12px}
+label>span{display:block;font-size:.88rem;font-weight:700;color:#c3cdea;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:54px;padding:14px 16px;border-radius:16px;border:1px solid #ffffff26;background:#0d1530;color:#fff;font:500 1rem Heebo,Arial,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#7fb3ff;box-shadow:0 0 0 3px #7fb3ff33}
+input::placeholder,textarea::placeholder{color:#7f8db3}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.plans label{margin:0;cursor:pointer}
+.plans input{position:absolute;opacity:0;width:1px;height:1px}
+.plans b{display:block;padding:10px 12px;border-radius:14px;border:1px solid #ffffff26;background:#0d1530;font-size:.92rem;text-align:center;transition:all .2s}
+.plans b small{display:block;font-weight:500;color:#9fb0d8;font-size:.78rem}
+.plans input:checked+b{border-color:transparent;background:linear-gradient(135deg,#7b3fe4,#3a86c8);color:#fff;box-shadow:0 8px 20px #5b5bff44}
+.plans input:checked+b small{color:#e6e9ff}
+.plans input:focus-visible+b{outline:3px solid #ffd12c;outline-offset:2px}
+.pw{position:relative}.pw input{padding-left:78px}.pw button{position:absolute;left:8px;bottom:8px;height:38px;padding:0 12px;border-radius:10px;border:0;background:#ffffff14;color:#c9d3f2;font:700 .82rem Heebo,Arial,sans-serif;cursor:pointer}
+.ok{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:#a9b6d8;margin:6px 0 16px}
+.ok input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:#7b3fe4}
+.go{width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(100deg,#7b3fe4,#4f46e5 45%,#3a86c8);color:#fff;font:900 1.15rem Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 12px 30px #5b5bff55;transition:transform .2s,opacity .2s}
+.go:hover{transform:translateY(-1px)}.go:disabled{opacity:.55;cursor:default;transform:none}
+.alt{margin:18px 0 0;text-align:center;color:#a9b6d8}
+.alt button{background:none;border:0;color:#7fb3ff;font:800 1rem Heebo,Arial,sans-serif;cursor:pointer;padding:4px}
+.msg{min-height:22px;margin:10px 0 0;text-align:center;font-weight:700}
+.msg.err{color:#ff8fa3}.msg.good{color:#6ee7a8}
+.fine{margin:14px 0 0;text-align:center;font-size:.82rem;color:#8d9cc7}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0;pointer-events:none}
+[hidden]{display:none!important}
+.st{display:flex;gap:8px;margin:4px 0 20px}
+.st i{flex:1;height:6px;border-radius:4px;background:#ffffff1a}.st i.on{background:linear-gradient(90deg,#7b3fe4,#3a86c8)}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding:12px 14px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff14}
+.who b{display:block;color:#fff}.who small{color:#9fb0d8}
+.pill{padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#7b3fe4,#3a86c8);color:#fff;font-weight:800;font-size:.8rem;white-space:nowrap}
+.done{padding:16px;border-radius:16px;background:#12b76a1a;border:1px solid #12b76a55;color:#c8f5dc;margin-bottom:16px}
+.out{display:block;margin:16px auto 0;background:none;border:0;color:#9fb0d8;font:700 .9rem Heebo,Arial,sans-serif;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/sites.html"><span class="bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2L4 14h6.5L9 22l11-13h-7z"/></svg></span>לירון · בניית אתרים</a>
+  <a href="/sites.html">← חזרה</a>
+</header>
+<main class="wrap">
+
+<!-- הרשמה -->
+<section class="card" id="vSignup" aria-labelledby="hS">
+  <h1 id="hS">צור חשבון</h1>
+  <p class="lead">ההרשמה חינמית ולא צריך כרטיס אשראי.</p>
+  <form id="fS" novalidate>
+    <div class="plans" role="radiogroup" aria-label="מסלול">
+      <label><input type="radio" name="plan" value="free" checked><b>חינמי<small>0₪</small></b></label>
+      <label><input type="radio" name="plan" value="solo"><b>Solo<small>60₪ לחודש</small></b></label>
+      <label><input type="radio" name="plan" value="pro"><b>Pro<small>120₪ לחודש</small></b></label>
+      <label><input type="radio" name="plan" value="studio"><b>Studio<small>250₪ לחודש</small></b></label>
+    </div>
+    <div class="row2">
+      <label><span>שם מלא</span><input id="sN" autocomplete="name" maxlength="60" required></label>
+      <label><span>נייד</span><input id="sP" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" required></label>
+    </div>
+    <label><span>שם העסק <small>(לא חובה)</small></span><input id="sB" autocomplete="organization" maxlength="80"></label>
+    <label><span>כתובת אימייל</span><input id="sE" type="email" autocomplete="email" dir="ltr" maxlength="120" required placeholder="name@example.com"></label>
+    <label class="pw"><span>סיסמה</span><input id="sW" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="לפחות 8 תווים" dir="ltr"><button type="button" data-eye="sW">הצג</button></label>
+    <input id="sH" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ok"><input type="checkbox" id="sOk"><span>אני מסכים/ה ל<a href="/terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ול<a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
+    <button class="go" id="sGo" type="submit">צור חשבון חינם</button>
+    <p class="msg" id="sMsg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="alt">כבר יש לך חשבון? <button type="button" data-view="vLogin">התחבר</button></p>
+</section>
+
+<!-- התחברות -->
+<section class="card" id="vLogin" aria-labelledby="hL" hidden>
+  <h1 id="hL">התחברות</h1>
+  <p class="lead">ממשיכים מאיפה שעצרתם.</p>
+  <form id="fL" novalidate>
+    <label><span>כתובת אימייל</span><input id="lE" type="email" autocomplete="email" dir="ltr" maxlength="120" required></label>
+    <label class="pw"><span>סיסמה</span><input id="lW" type="password" autocomplete="current-password" maxlength="128" required dir="ltr"><button type="button" data-eye="lW">הצג</button></label>
+    <button class="go" id="lGo" type="submit">התחבר</button>
+    <p class="msg" id="lMsg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="alt">אין לך חשבון? <button type="button" data-view="vSignup">צור חשבון חינם</button></p>
+  <p class="fine">שכחת סיסמה? <a href="https://wa.me/972525068475?text=%D7%A9%D7%9B%D7%97%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%99%D7%A1%D7%9E%D7%94%20%D7%9C%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>
+</section>
+
+<!-- אזור אישי + בריף -->
+<section class="card" id="vDash" aria-labelledby="hD" hidden>
+  <h1 id="hD">האתר שלך</h1>
+  <p class="lead" id="dLead">ספרו לנו על העסק, ואנחנו מתחילים לבנות.</p>
+  <div class="st" aria-hidden="true"><i class="on"></i><i id="st2"></i><i id="st3"></i></div>
+  <div class="who"><div><b id="dName"></b><small id="dMail" dir="ltr"></small></div><span class="pill" id="dPlan"></span></div>
+  <div class="done" id="dDone" hidden>✅ קיבלנו את הבריף! לירון יחזור אליכם בוואטסאפ או בטלפון כדי לתאם את השלבים הבאים. אפשר לעדכן את הפרטים כאן בכל זמן.</div>
+  <form id="fB" novalidate>
+    <label><span>שם העסק</span><input id="bN" maxlength="80" required></label>
+    <label><span>תחום</span><input id="bF" maxlength="80" placeholder="למשל: מספרה, קבלן שיפוצים, חנות פרחים"></label>
+    <label><span>ספרו על העסק</span><textarea id="bA" maxlength="1500" required placeholder="מה אתם עושים, למי, ומה חשוב שהאתר יעשה (לידים, הזמנות, תורים…)"></textarea></label>
+    <label><span>אילו עמודים צריך?</span><input id="bP" maxlength="300" placeholder="בית, שירותים, אודות, גלריה, צור קשר"></label>
+    <label><span>סגנון וצבעים</span><input id="bS" maxlength="200" placeholder="למשל: כהה ויוקרתי, לבן ונקי, צבעי הלוגו"></label>
+    <div class="row2">
+      <label><span>דומיין <small>(אם יש)</small></span><input id="bD" maxlength="80" dir="ltr" placeholder="mybiz.co.il"></label>
+      <label><span>קישורים <small>(פייסבוק, אינסטגרם)</small></span><input id="bL" maxlength="400" dir="ltr"></label>
+    </div>
+    <button class="go" id="bGo" type="submit">שליחת הבריף</button>
+    <p class="msg" id="bMsg" role="status" aria-live="polite"></p>
+  </form>
+  <button class="out" id="out" type="button">התנתקות</button>
+</section>
+
+</main>
+<script>
+(function(){
+  'use strict';
+  var d=document,API='/.netlify/functions/app-api?a=',TK='lsaTok',tok='';
+  try{tok=localStorage.getItem(TK)||''}catch(e){}
+  function $(i){return d.getElementById(i)}
+  function v(i){return($(i).value||'').trim()}
+  function say(id,t,good){var m=$(id);m.textContent=t||'';m.className='msg'+(t?(good?' good':' err'):'')}
+  function show(id){['vSignup','vLogin','vDash'].forEach(function(x){$(x).hidden=x!==id});var h=$(id).querySelector('h1');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}scrollTo(0,0)}
+  function call(a,body,method){return fetch(API+a,{method:method||'POST',headers:Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{}),body:method==='GET'?undefined:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||'משהו השתבש, נסו שוב');e.code=r.status;throw e}return j})})}
+  function setTok(t){tok=t||'';try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}}
+  function dash(u){
+    $('dName').textContent=u.name;$('dMail').textContent=u.email;$('dPlan').textContent=u.planName;
+    var b=u.brief;$('dDone').hidden=!b;$('st2').className=b?'on':'';$('st3').className=u.st==='live'?'on':'';
+    $('dLead').textContent=b?'הבריף אצלנו. אפשר לעדכן אותו בכל זמן.':'ספרו לנו על העסק, ואנחנו מתחילים לבנות.';
+    $('bGo').textContent=b?'עדכון הבריף':'שליחת הבריף';
+    if(b){$('bN').value=b.bizName||'';$('bF').value=b.field||'';$('bA').value=b.about||'';$('bP').value=b.pages||'';$('bS').value=b.style||'';$('bD').value=b.domain||'';$('bL').value=b.links||''}
+    else if(u.biz&&!$('bN').value)$('bN').value=u.biz;
+    show('vDash');
+  }
+  // מסלול מהקישור: ?plan=pro
+  var qp=(new URLSearchParams(location.search).get('plan')||'').toLowerCase();
+  if(qp){var r=d.querySelector('.plans input[value="'+qp+'"]');if(r)r.checked=true}
+  if(location.hash==='#login')show('vLogin');
+  d.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-view'))})});
+  d.querySelectorAll('[data-eye]').forEach(function(b){b.addEventListener('click',function(){var i=$(b.getAttribute('data-eye')),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'הסתר':'הצג'})});
+  $('fS').addEventListener('submit',function(e){e.preventDefault();
+    if(v('sN').length<2)return say('sMsg','נא לכתוב שם');
+    if(!/^0?5\d[-\s]?\d{3}[-\s]?\d{4}$/.test(v('sP').replace(/^\+?972/,'0')))return say('sMsg','נא לכתוב מספר נייד תקין');
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('sE')))return say('sMsg','נא לכתוב כתובת אימייל תקינה');
+    if($('sW').value.length<8)return say('sMsg','הסיסמה צריכה להיות באורך 8 תווים לפחות');
+    if(!$('sOk').checked)return say('sMsg','צריך לאשר את תנאי השימוש ומדיניות הפרטיות');
+    $('sGo').disabled=true;say('sMsg','פותחים חשבון…',true);
+    call('sa-signup',{name:v('sN'),phone:v('sP'),biz:v('sB'),email:v('sE'),password:$('sW').value,plan:(d.querySelector('.plans input:checked')||{}).value,terms:true,website:v('sH')})
+      .then(function(j){setTok(j.token);say('sMsg','');dash(j.user)})
+      .catch(function(er){say('sMsg',er.message);if(er.code===409){$('lE').value=v('sE')}})
+      .then(function(){$('sGo').disabled=false});
+  });
+  $('fL').addEventListener('submit',function(e){e.preventDefault();
+    if(!v('lE')||!$('lW').value)return say('lMsg','נא למלא אימייל וסיסמה');
+    $('lGo').disabled=true;say('lMsg','מתחברים…',true);
+    call('sa-login',{email:v('lE'),password:$('lW').value}).then(function(j){setTok(j.token);say('lMsg','');dash(j.user)}).catch(function(er){say('lMsg',er.message)}).then(function(){$('lGo').disabled=false});
+  });
+  $('fB').addEventListener('submit',function(e){e.preventDefault();
+    if(v('bN').length<2||v('bA').length<10)return say('bMsg','נא למלא שם עסק וכמה מילים על העסק');
+    $('bGo').disabled=true;say('bMsg','שולחים…',true);
+    call('sa-brief',{bizName:v('bN'),field:v('bF'),about:v('bA'),pages:v('bP'),style:v('bS'),domain:v('bD'),links:v('bL')})
+      .then(function(j){say('bMsg','נשלח! ✅',true);dash(j.user)})
+      .catch(function(er){if(er.code===401){setTok('');show('vLogin')}say('bMsg',er.message)})
+      .then(function(){$('bGo').disabled=false});
+  });
+  $('out').addEventListener('click',function(){call('sa-logout',{}).catch(function(){}).then(function(){setTok('');show('vLogin')})});
+  if(tok)call('sa-me',null,'GET').then(function(j){dash(j.user)}).catch(function(){setTok('')});
+})();
+</script>
+</body>
+</html>
