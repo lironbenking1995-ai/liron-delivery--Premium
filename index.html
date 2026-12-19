@@ -2218,7 +2218,7 @@ function lin(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}fun
 function bgOf(e){var stack=[];while(e&&e.nodeType===1){var cs=getComputedStyle(e),c=P(cs.backgroundColor);if(cs.backgroundImage&&cs.backgroundImage!=='none'&&cs.backgroundImage.indexOf('url(')<0&&!/text/.test(cs.webkitBackgroundClip||'')){var g=cs.backgroundImage.match(/rgba?\([^)]*\)/g);if(g&&g.length){var s=[0,0,0],a=0;g.forEach(function(x){var q=P(x);s[0]+=q[0];s[1]+=q[1];s[2]+=q[2];a+=q[3]});c=[s[0]/g.length,s[1]/g.length,s[2]/g.length,a/g.length]}}
  if(c&&c[3]>0){stack.push(c);if(c[3]>=.95)break}e=e.parentElement}var r=[5,11,24];for(var i=stack.length-1;i>=0;i--){var k=stack[i],a=k[3];r=[k[0]*a+r[0]*(1-a),k[1]*a+r[1]*(1-a),k[2]*a+r[2]*(1-a)]}return r}
 function ratio(a,b){var x=Y(a),y=Y(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
-function run(){var all=document.querySelectorAll('main *,footer *,header *');for(var i=0;i<all.length;i++){var e=all[i];if(e.closest('svg,img,picture,video,canvas,iframe,.fx-car,.fx-map,.leaflet-container,#lpill,#waw'))continue;var has=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim()){has=true;break}if(!has)continue;
+function run(){var all=document.querySelectorAll('main *,footer *,header *');for(var i=0;i<all.length;i++){var e=all[i];if(e.closest('svg,img,picture,video,canvas,iframe,.fx-car,.fx-map,.leaflet-container,#lpill,#waw,#lia,#liaP'))continue;var has=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim()){has=true;break}if(!has)continue;
  var cs=getComputedStyle(e);if(/text/.test(cs.webkitBackgroundClip||''))continue;var fc=P(cs.color);if(!fc)continue;var bg=bgOf(e);var r=ratio(fc,bg);var big=parseFloat(cs.fontSize)>=24;if(r>=(big?3:4.5)&&fc[3]>.6)continue;
  e.setAttribute('data-fxc','');var dark=Y(bg)<.25;e.style.setProperty('color',dark?(big?'#ffffff':'#e6efff'):'#0b1220','important');if(dark&&fc[3]<.6)e.style.setProperty('opacity','1','important');}}
  function icons(){document.querySelectorAll('main svg,footer svg,header svg').forEach(function(s){if(s.closest('.fx-car,.fx-map,.lmap'))return;var cs=getComputedStyle(s);if(cs.stroke==='none'&&cs.fill==='none')return;var fc=P(cs.color);if(!fc)return;var bg=bgOf(s.parentElement);if(Y(bg)<.25&&Y(fc)<.2&&(s.getAttribute('stroke')==='currentColor'||s.getAttribute('fill')==='currentColor'||cs.stroke.indexOf('rgb(8')===0))s.style.setProperty('color','#38c8ff','important')})}
@@ -2426,5 +2426,5 @@ html body .svcsw .sw em{animation:hpPulseN 2s ease-in-out infinite!important}
 <script src="/assets/payproof.js" defer></script>
 <script src="/assets/bitpay.js" defer></script>
 <script src="/assets/a11y.js" defer></script>
-<script src="/assets/lang.js" defer></script>
+<script src="/assets/lang.js" defer></script><script src="/assets/aiagent.js" defer></script>
 </body></html>
