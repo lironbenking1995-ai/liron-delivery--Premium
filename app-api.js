@@ -100,6 +100,19 @@ const BANK_PROMO = [
   { id: 'V580', name: 'מבצע: 580₪ ב-500₪', qty: 0, value: 580, price: 500, monthly: false, on: true, promo: 'מבצע' },
   { id: 'VM580', name: 'הוראת קבע: 580₪ כל חודש', qty: 0, value: 580, price: 500, monthly: true, on: true, promo: 'מבצע' }];
 BANK_DEFAULT.pkgs.unshift(...BANK_PROMO.map(x => ({ ...x })));
+// מנוי משלוחים: מכסת חבילות בכל חודש. חבילות שלא נוצלו עוברות לחודש הבא בלבד. שנתי = משלמים 10 חודשים ומקבלים 12.
+const SUB_TIERS = [{ k: '10', name: 'בסיס', qty: 10, m: 450 }, { k: '25', name: 'עסקי', qty: 25, m: 1050, star: true }, { k: '50', name: 'פרו', qty: 50, m: 2000 }];
+const SUB_PLANS = SUB_TIERS.flatMap(t => [
+  { id: 'SB' + t.k + 'M', tier: t.k, name: 'מנוי ' + t.name + ' · חודשי', qty: t.qty, price: t.m, sub: 'month', monthly: true, star: !!t.star, on: true },
+  { id: 'SB' + t.k + 'Y', tier: t.k, name: 'מנוי ' + t.name + ' · שנתי', qty: t.qty, price: t.m * 10, perMonth: Math.round(t.m * 10 / 12), save: t.m * 2, sub: 'year', monthly: false, star: !!t.star, on: true }]);
+function subAvail(b) { const x = b && b.sub; return x ? (x.cur || 0) + (x.prev || 0) : 0; }
+function bankAvail(b) { return (b.balance || 0) + subAvail(b); }
+// מוריד יחידות: קודם מה שעבר מהחודש הקודם (פג ראשון), אחר כך מכסת החודש, ובסוף יתרת הבנק
+function bankTake(b, units) {
+  let left = units; const x = b.sub, took = { prev: 0, cur: 0, bal: 0 };
+  if (x) { took.prev = Math.min(left, x.prev || 0); x.prev -= took.prev; left -= took.prev; took.cur = Math.min(left, x.cur || 0); x.cur -= took.cur; left -= took.cur; }
+  took.bal = left; b.balance -= left; return took;
+}
 async function bankCfgGet(s) {
   const c = await s.get('bankCfg', { type: 'json' });
   if (!(c && Array.isArray(c.pkgs) && c.pkgs.length)) return BANK_DEFAULT;
@@ -119,6 +132,15 @@ async function bankGet(s, phone) {
   if (b.plan && b.plan.type === 'monthly' && b.plan.active && b.plan.next) {
     let n = 0; while (b.plan.next <= now && n < 24) { if (b.plan.value) { b.credit = r2((b.credit || 0) + b.plan.value); b.log.unshift({ at: b.plan.next, m: b.plan.value, why: 'מילוי חודשי (הוראת קבע) · ' + b.plan.value + '₪' }); } if (b.plan.qty) { b.balance += b.plan.qty; b.log.unshift({ at: b.plan.next, d: b.plan.qty, why: 'מילוי חודשי (הוראת קבע)' }); } b.plan.next = addMonth(b.plan.next, b.plan.day); n++; ch = true; }
   }
+  if (b.sub && b.sub.next) {
+    const x = b.sub; let n = 0;
+    while (x.next && x.next <= now && n < 30) {
+      if (x.prev > 0) b.log.unshift({ at: x.next, d: 0, why: 'פגו ' + x.prev + ' חבילות שלא נוצלו מהחודש הקודם' });
+      x.prev = x.cur || 0; const more = x.active && (!x.until || x.next < x.until);
+      x.cur = more ? x.qty : 0; if (more) b.log.unshift({ at: x.next, d: x.qty, why: 'מכסה חודשית · ' + x.name + (x.prev ? ' (+' + x.prev + ' שעברו מהחודש הקודם)' : '') });
+      x.next = (more || x.prev) ? addMonth(x.next, x.day) : null; if (!more) x.active = false; n++; ch = true;
+    }
+  }
   if (ch) { b.log = b.log.slice(0, 300); await s.setJSON('bank:' + phone, b); }
   return b;
 }
@@ -133,7 +155,7 @@ async function bankAuth(s, phone, code) {
   if (b.fails) { b.fails = 0; await s.setJSON('bank:' + ph, b); }
   return { b, ph };
 }
-const bankPub = b => ({ phone: b.phone, name: b.name, balance: b.balance, credit: r2(b.credit || 0), plan: b.plan ? { type: b.plan.type, qty: b.plan.qty, value: b.plan.value || 0, active: !!b.plan.active, next: b.plan.next || null } : null, log: (b.log || []).slice(0, 15) });
+const bankPub = b => ({ phone: b.phone, name: b.name, balance: b.balance, avail: bankAvail(b), sub: b.sub ? { name: b.sub.name, type: b.sub.type, qty: b.sub.qty, cur: b.sub.cur || 0, prev: b.sub.prev || 0, active: !!b.sub.active, next: b.sub.next || null, until: b.sub.until || null } : null, credit: r2(b.credit || 0), plan: b.plan ? { type: b.plan.type, qty: b.plan.qty, value: b.plan.value || 0, active: !!b.plan.active, next: b.plan.next || null } : null, log: (b.log || []).slice(0, 15) });
 async function bankNewCode(ph) { const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); return { code, hash: await sha('bank:' + ph + ':' + code) }; }
 async function bankCredit(s, ph, name, units, why, plan, money) {
   let b = await bankGet(s, ph), code = null;
@@ -209,7 +231,7 @@ const ST_HE = { new: 'התקבלה, ממתינה לשיבוץ שליח', assigne
 async function chatTool(s, u, ip) {
   const i = u.input || {};
   if (u.name === 'quote_price') return chatQuote(i);
-  if (u.name === 'bank_packages') { const cfg = await bankCfgGet(s); return { packages: (cfg.pkgs || []).filter(p => p.on !== false).map(p => ({ name: p.name, price_ils: p.price, deliveries: p.qty || null, credit_ils: p.value || null, monthly: !!p.monthly })), buy_link: 'https://www.liron-delivery.com/#bank', note: cfg.note || '' }; }
+  if (u.name === 'bank_packages') { const cfg = await bankCfgGet(s); return { packages: (cfg.pkgs || []).filter(p => p.on !== false).map(p => ({ name: p.name, price_ils: p.price, deliveries: p.qty || null, credit_ils: p.value || null, monthly: !!p.monthly })), buy_link: 'https://www.liron-delivery.com/#bank', subscriptions: SUB_PLANS.map(p => ({ name: p.name, deliveries_per_month: p.qty, price_ils: p.price, billing: p.sub === 'year' ? 'שנתי מראש (10 חודשים במחיר, 12 בפועל)' : 'חודשי בהוראת קבע' })), subscriptions_rules: 'חבילות שלא נוצלו עוברות לחודש הבא בלבד ואז פגות. מנוי ובנק אפשר לשלב: קודם יורדות חבילות מהמנוי ואז מהבנק.', subscribe_link: 'https://www.liron-delivery.com/#subs', note: cfg.note || '' }; }
   if (u.name === 'track_order') {
     const id = String(i.order_id || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), ph = ilPhone(String(i.phone || ''));
     const rk = await ipKey('ctk:', ip); const rr = await rlGet(s, rk, 3600e3); if (rr.n >= 10) return { found: false, reason: 'too_many_attempts' }; rr.n++; await s.setJSON(rk, rr);
@@ -1132,22 +1154,22 @@ export default async (req, context) => {
   // ---------- בנק משלוחים: ציבורי ----------
   if (a === 'bank-pkgs') {
     const cfg = await bankCfgGet(s);
-    return json(200, { pkgs: (cfg.pkgs || []).filter(p => p.on !== false), note: cfg.note || '' });
+    return json(200, { pkgs: (cfg.pkgs || []).filter(p => p.on !== false), subs: cfg.subsOff ? [] : SUB_PLANS, note: cfg.note || '' });
   }
   if (a === 'bank-buy' && req.method === 'POST') {
     if (str(body.website, 50)) return json(200, { ok: true });
     const rk = await ipKey('bb:', ip); const rr = await rlGet(s, rk, 864e5);
     if (rr.n >= 8) return json(429, { error: 'נשלחו הרבה בקשות מהמכשיר הזה. כתבו לנו בוואטסאפ.' });
-    const cfg = await bankCfgGet(s), pk = (cfg.pkgs || []).find(p => p.id === str(body.pkg, 20) && p.on !== false);
+    const cfg = await bankCfgGet(s), pk = (cfg.pkgs || []).find(p => p.id === str(body.pkg, 20) && p.on !== false) || (cfg.subsOff ? null : SUB_PLANS.find(p => p.id === str(body.pkg, 20)));
     if (!pk) return json(400, { error: 'בחרו חבילה' });
     const name = str(body.name, 60), ph = ilPhone(str(body.phone, 20));
     if (name.length < 2) return json(400, { error: 'נא לכתוב שם' }); if (!ph) return json(400, { error: 'נא לכתוב מספר נייד תקין' });
     rr.n++; await s.setJSON(rk, rr);
     const id = 'B' + Date.now().toString(36).toUpperCase() + rnd(2).toUpperCase();
     const pay = !pk.monthly && body.pay === 'bit' ? 'bit' : 'link';
-    const req0 = { id, pkg: pk.id, pkgName: pk.name, qty: pk.qty || 0, value: pk.value || 0, price: pk.price, monthly: !!pk.monthly, pay, name, phone: ph, at: Date.now(), st: 'new' };
+    const req0 = { id, pkg: pk.id, pkgName: pk.name, qty: pk.qty || 0, value: pk.value || 0, price: pk.price, monthly: !!pk.monthly, pay, name, phone: ph, at: Date.now(), st: 'new' }; if (pk.sub) req0.sub = pk.sub;
     const list = (await s.get('bankReqs', { type: 'json' })) || []; list.unshift(req0); await s.setJSON('bankReqs', list.slice(0, 1000));
-    await waBg(['🏦 בקשה לבנק משלוחים · ' + id, '👤 ' + name + ' · ' + ph, '📦 ' + pk.name + ' · ' + (pk.value ? pk.value + '₪ יתרה' : pk.qty + ' משלוחים') + (pk.monthly ? ' בחודש (הוראת קבע)' : ''), '💰 ' + pk.price + '₪ כולל מע"מ · ' + (pay === 'bit' ? 'bit' : 'אשראי (HYP)'), 'אחרי שהתשלום מתקבל: באפליקציה ← ניהול ← בנק משלוחים ← "הפעלה".'].join('\n'), s);
+    await waBg(['🏦 בקשה לבנק משלוחים · ' + id, '👤 ' + name + ' · ' + ph, '📦 ' + pk.name + ' · ' + (pk.value ? pk.value + '₪ יתרה' : pk.qty + ' משלוחים') + (pk.sub ? ' בחודש' + (pk.sub === 'year' ? ' × 12 חודשים (שנתי, תשלום מראש)' : ' (מנוי חודשי, הוראת קבע)') : pk.monthly ? ' בחודש (הוראת קבע)' : ''), '💰 ' + pk.price + '₪ כולל מע"מ · ' + (pay === 'bit' ? 'bit' : 'אשראי (HYP)'), 'אחרי שהתשלום מתקבל: באפליקציה ← ניהול ← בנק משלוחים ← "הפעלה".'].join('\n'), s);
     return json(200, { ok: true, id, amount: pk.price });
   }
   if (a === 'bank-bal' && req.method === 'POST') {
@@ -1229,22 +1251,23 @@ export default async (req, context) => {
       const au = await bankAuth(s, o.bankPhone || phone, str(o.bankCode, 6)); if (au.error) return json(400, { error: au.error, bank: true });
       const units = bankUnitsFor({ vip: order.vip, qty: order.pkg.qty }, fromCity, toCity);
       const pr0 = order.price, credit = r2(au.b.credit || 0);
-      if (au.b.balance < units && credit >= pr0.total) {
+      const avail = bankAvail(au.b);
+      if (avail < units && credit >= pr0.total) {
         // תשלום מיתרת השקלים של הבנק (חבילות מבצע)
         au.b.credit = r2(credit - pr0.total); au.b.log.unshift({ at: Date.now(), m: -pr0.total, why: 'משלוח ' + order.id + ' · ' + (canon(fromCity) || fromCity) + ' ← ' + (canon(toCity) || toCity) }); au.b.log = au.b.log.slice(0, 300);
         await s.setJSON('bank:' + au.ph, au.b);
-        order.bank = { phone: au.ph, units: 0, money: pr0.total, left: au.b.balance, leftMoney: au.b.credit, full: pr0.total };
+        order.bank = { phone: au.ph, units: 0, money: pr0.total, left: bankAvail(au.b), leftMoney: au.b.credit, full: pr0.total };
         order.price = { ...pr0, text: 'שולם מיתרת הבנק: ' + pr0.total + '₪ · נשארו ' + au.b.credit + '₪' };
         order.pay = { method: 'bank', paid: true, deal: null, bankMoney: pr0.total };
       } else {
-      if (au.b.balance < units) return json(400, { error: 'בבנק נשארו ' + au.b.balance + ' משלוחים' + (credit ? ' ו-' + credit + '₪' : '') + ', וההזמנה הזו צריכה ' + units + ' משלוחים' + (credit ? ' או ' + pr0.total + '₪' : '') + '. אפשר להוסיף לבנק או לבחור תשלום אחר.', bank: true });
+      if (avail < units) return json(400, { error: 'בבנק ובמנוי נשארו ' + avail + ' משלוחים' + (credit ? ' ו-' + credit + '₪' : '') + ', וההזמנה הזו צריכה ' + units + ' משלוחים' + (credit ? ' או ' + pr0.total + '₪' : '') + '. אפשר להוסיף לבנק או לבחור תשלום אחר.', bank: true });
       const pr = order.price, remain = order.vip ? 0 : r2((pr.rush || 0) + (order.extra || 0) * (1 + VAT_RATE / 100));
       const rushNow = p && !p.needExtra ? r2((p.rush || 0) + (p.extra || 0) * (1 + VAT_RATE / 100)) : 0;
       const rest = order.vip ? 0 : Math.min(pr.total, rushNow || remain);
-      au.b.balance -= units; au.b.log.unshift({ at: Date.now(), d: -units, why: 'משלוח ' + order.id + ' · ' + (canon(fromCity) || fromCity) + ' ← ' + (canon(toCity) || toCity) }); au.b.log = au.b.log.slice(0, 300);
+      const took = bankTake(au.b, units); au.b.log.unshift({ at: Date.now(), d: -units, why: (took.prev + took.cur ? 'מהמנוי ' + (took.prev + took.cur) + (took.bal ? ' + מהבנק ' + took.bal : '') + ' · ' : '') + 'משלוח ' + order.id + ' · ' + (canon(fromCity) || fromCity) + ' ← ' + (canon(toCity) || toCity) }); au.b.log = au.b.log.slice(0, 300);
       await s.setJSON('bank:' + au.ph, au.b);
-      order.bank = { phone: au.ph, units, left: au.b.balance, full: pr.total };
-      order.price = { ...pr, total: rest, net: r2(rest / (1 + VAT_RATE / 100)), vat: r2(rest - rest / (1 + VAT_RATE / 100)), text: 'מהבנק: ' + units + ' משלוחים' + (rest > 0 ? ' + ' + rest + '₪ תוספות כולל מע"מ' : ' · שולם במלואו') };
+      order.bank = { phone: au.ph, units, took, left: bankAvail(au.b), full: pr.total };
+      order.price = { ...pr, total: rest, net: r2(rest / (1 + VAT_RATE / 100)), vat: r2(rest - rest / (1 + VAT_RATE / 100)), text: (took.bal ? 'מהבנק' : 'מהמנוי') + ': ' + units + ' משלוחים' + (rest > 0 ? ' + ' + rest + '₪ תוספות כולל מע"מ' : ' · שולם במלואו') };
       order.pay = { method: rest > 0 ? 'link' : 'bank', paid: rest <= 0, deal: null, bankUnits: units };
       }
     }
@@ -1553,9 +1576,25 @@ export default async (req, context) => {
       const ph = ilPhone(str(body.phone, 20)), b = ph && await bankGet(s, ph); if (!b) return json(404, { error: 'לא נמצא' });
       const nc = await bankNewCode(ph); b.codeHash = nc.hash; b.fails = 0; b.lockUntil = 0; await s.setJSON('bank:' + ph, b); return json(200, { ok: true, code: nc.code });
     }
+    if (a === 'admin-bank-sub' && req.method === 'POST') {
+      const ph = ilPhone(str(body.phone, 20)); const b = ph && await bankGet(s, ph); if (!b || !b.sub) return json(404, { error: 'אין מנוי על המספר הזה' });
+      if (body.op === 'stop') { b.sub.active = false; b.log.unshift({ at: Date.now(), d: 0, why: 'המנוי הופסק · מה שכבר במכסה נשאר עד סוף החודש' }); }
+      else if (body.op === 'resume') { b.sub.active = true; if (!b.sub.next) b.sub.next = addMonth(Date.now(), b.sub.day); if (b.sub.type === 'year' && b.sub.until && b.sub.until <= Date.now()) { let u = Date.now(); for (let i = 0; i < 12; i++) u = addMonth(u, b.sub.day); b.sub.until = u; } b.log.unshift({ at: Date.now(), d: 0, why: 'המנוי חודש' }); }
+      else return json(400, { error: 'op' });
+      await s.setJSON('bank:' + ph, b); return json(200, { ok: true, bank: bankPub(b) });
+    }
     if (a === 'admin-bank-activate' && req.method === 'POST') {
       const list = (await s.get('bankReqs', { type: 'json' })) || [], it = list.find(x => x.id === str(body.id, 30));
       if (!it) return json(404, { error: 'לא נמצא' }); if (it.st === 'done') return json(400, { error: 'הבקשה כבר הופעלה' });
+      if (it.sub) {
+        const r = await bankCredit(s, it.phone, it.name, 0, 'רכישה ' + it.id + ' · ' + it.pkgName + ' (' + it.price + '₪)');
+        const day = Math.min(28, new Date().getDate()), b = r.b, old = b.sub;
+        let until = null; if (it.sub === 'year') { until = Date.now(); for (let i = 0; i < 12; i++) until = addMonth(until, day); }
+        b.sub = { id: it.pkg, name: it.pkgName, type: it.sub, qty: it.qty, day, start: Date.now(), next: addMonth(Date.now(), day), until, cur: it.qty, prev: old ? (old.cur || 0) + (old.prev || 0) : 0, active: true };
+        b.log.unshift({ at: Date.now(), d: it.qty, why: 'מכסה חודשית · ' + it.pkgName }); await s.setJSON('bank:' + it.phone, b);
+        it.st = 'done'; it.doneAt = Date.now(); await s.setJSON('bankReqs', list);
+        return json(200, { ok: true, bank: bankPub(b), code: r.code });
+      }
       const plan = it.monthly ? { type: 'monthly', qty: it.value ? 0 : it.qty, value: it.value || 0, day: Math.min(28, new Date().getDate()), active: true, next: addMonth(Date.now(), Math.min(28, new Date().getDate())) } : null;
       const r = await bankCredit(s, it.phone, it.name, it.value ? 0 : it.qty, 'רכישה ' + it.id + ' · ' + it.pkgName + ' (' + it.price + '₪)', plan, it.value || 0);
       it.st = 'done'; it.doneAt = Date.now(); await s.setJSON('bankReqs', list);

@@ -2,6 +2,7 @@
 (function(){
 var d=document;
 var CATS=[
+ {k:'subs',t:'מנוי משלוחים',s:'חדש: מכסה חודשית · חודשי או שנתי',ids:['subs'],ic:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M9 15l2 2 4-4"/>'},
  {k:'bank',t:'בנק משלוחים',s:'🔥 מבצע: 580₪ ב-500₪',ids:['bank'],ic:'<rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10.5h19M16 15h2.5"/><path d="M6 6V4.5h12V6"/>'},
  {k:'svc',t:'השירותים שלנו',s:'מיידי, עסקים, אוכל, VIP',ids:['services','business','food','vip'],ic:'<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>'},
  {k:'pick',t:'ליקוט הזמנות',s:'איסוף מכמה חנויות',ids:['picking'],ic:'<path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'},
