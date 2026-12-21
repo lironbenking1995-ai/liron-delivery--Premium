@@ -410,7 +410,7 @@ function waOrderText(o, title, site) {
   const sch = [dt, o.schedule && o.schedule.window].filter(Boolean).join(' · ');
   return [title, '🔖 ' + o.id + (o.vip ? ' · ⭐ VIP' : ''), o.custId ? '🪪 כרטיס ' + o.custId + (o.customer.biz ? ' (' + o.customer.biz + ')' : '') + (o.customer.repName ? ' · נציג: ' + o.customer.repName : '') : null,
     '👤 ' + o.customer.name + ' · ' + o.customer.phone, o.customer.receiver ? '🙋 מקבל: ' + o.customer.receiver : null, '',
-    '📦 ' + (o.pkg.mix || ((o.pkg.qty || 1) + ' × ' + (o.pkg.size || ''))) + (o.pkg.kind ? ' · ' + o.pkg.kind : '') + (o.pkg.care && o.pkg.care !== 'רגיל' ? ' · ' + o.pkg.care : ''),
+    '📦 ' + (o.pkg.mix || ((o.pkg.qty || 1) + ' × ' + (o.pkg.size || ''))) + (o.pkg.kind ? ' · ' + o.pkg.kind : '') + (o.rushAck ? '\n✅ הלקוח אישר בכתב: איסוף באותו יום כפוף לזמינות ומתומחר גבוה יותר (' + new Date(o.rushAck.at).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ')' : '') + (o.pkg.care && o.pkg.care !== 'רגיל' ? ' · ' + o.pkg.care : ''),
     '📍 איסוף: ' + adr(o.from), '🏁 מסירה: ' + adr(o.to), sch ? '🗓 ' + sch : null, o.notes ? '📝 ' + o.notes : null, '',
     '💰 ' + money, '💳 תשלום: ' + (o.pay.paid ? '✅ שולם' : '⏳ ממתין') + ' · ' + (PAY_TXT[o.pay.method] || o.pay.method) + (o.pay.amount ? ' · ' + o.pay.amount + '₪' : ''),
     '', '🔗 ' + (site || 'https://www.liron-delivery.com') + '/app.html#/devorder/' + o.id
@@ -1214,6 +1214,7 @@ export default async (req, context) => {
       to: { city: canon(toCity) || toCity, street: str(o.toStreet, 80), floor: str(o.toFloor, 10), apt: str(o.toApt, 10), lat: gt?.lat ?? null, lng: gt?.lng ?? null },
       pkg: { size, qty: Math.min(150, Math.max(1, parseInt(qty, 10) || 1)), mix, care: str(o.care, 20), kind: str(o.kind, 30) },
       extra, extraTxt: EXTRA_TXT[extra] || '', price: priceRec,
+      ...(o.rushAck === true && /להיום|מיידית/.test(str(o.kind, 30)) ? { rushAck: { at: now, ip: ip || '', text: 'הלקוח אישר: איסוף באותו יום כפוף לזמינות שליח ומתומחר גבוה יותר; המחיר המחייב הוא המחיר שהוצג לפני התשלום.' } } : {}),
       schedule: { date: str(o.date, 12), window: str(o.window, 20) }, notes: str(o.details, 400),
       pay: { method: ['card', 'bit', 'link'].includes(o.payMethod) ? o.payMethod : 'pending', paid: false, deal: null },
       assignedTo: null, courierName: null, courierPhone: null
