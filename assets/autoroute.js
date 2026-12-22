@@ -5,7 +5,7 @@
   'use strict';
   var d = document, API = '/.netlify/functions/app-api';
   var SPEED = 30, ROAD = 1.35, SERVICE = 4, FAILK = 'arFail:' + new Date().toISOString().slice(0, 10), ORDK = 'arOrder';
-  var orders = [], me = null, stops = [], route = [], pos = null, endMode = 'none', endPt = null, map = null, lay = null, area = null, drawing = false, cur = 0, ov = null, busy = false;
+  var curTab = 'map', q = '', orders = [], me = null, stops = [], route = [], pos = null, endMode = 'none', endPt = null, map = null, lay = null, area = null, drawing = false, cur = 0, ov = null, busy = false;
 
   function tok() { try { return JSON.parse(localStorage.getItem('ctok') || 'null'); } catch (e) { return null; } }
   function api(q, b) {
@@ -29,10 +29,10 @@
     '.ar-ch{pointer-events:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ar-ch::-webkit-scrollbar{display:none}' +
     '.ar-ch button{flex:none;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff26;background:#0d1633f2;color:#dfe6ff;font:800 14px Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 16px #0006}' +
     '.ar-ch button[aria-pressed=true]{border-color:#5b8cff;color:#fff;background:#1b3a8a}' +
-    '.ar-fab{position:absolute;z-index:500;left:12px;display:flex;flex-direction:column;gap:10px;bottom:calc(var(--sheet,170px) + 12px)}' +
+    '.ar-fab{position:absolute;z-index:500;left:12px;display:flex;flex-direction:column;gap:10px;bottom:calc(var(--sheet,170px) + 84px + env(safe-area-inset-bottom))}' +
     '.ar-fab button{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:999px;border:0;font:900 15px Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 26px #0009}' +
     '.ar-fab .pri{background:linear-gradient(135deg,#3b6cf6,#2457e6);color:#fff}.ar-fab .sec{background:#fff;color:#2457e6}.ar-fab .sec[aria-pressed=true]{background:#2457e6;color:#fff}' +
-    '.ar-sh{position:absolute;right:0;left:0;bottom:0;z-index:600;max-height:46vh;display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:#0d1633;border-top:1px solid #ffffff1f;box-shadow:0 -14px 40px #000a;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}' +
+    '.ar-sh{position:absolute;right:0;left:0;bottom:calc(70px + env(safe-area-inset-bottom));z-index:600;max-height:40vh;display:flex;flex-direction:column;border-radius:24px 24px 0 0;background:#0d1633;border-top:1px solid #ffffff1f;box-shadow:0 -14px 40px #000a;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}' +
     '.ar-grip{width:44px;height:5px;border-radius:3px;background:#ffffff33;margin:2px auto 10px;cursor:pointer}' +
     '.ar-sum{display:flex;align-items:center;gap:10px}.ar-sum .t{flex:1;min-width:0}.ar-sum b{display:block;font-size:18px}.ar-sum small{display:block;color:#9fb0d6;font-size:13px}' +
     '.ar-go{min-height:52px;padding:0 20px;border-radius:999px;border:0;background:linear-gradient(135deg,#3b6cf6,#2457e6);color:#fff;font:900 16px Heebo,Arial,sans-serif;cursor:pointer;white-space:nowrap}.ar-go[disabled]{opacity:.5}' +
@@ -51,6 +51,11 @@
     '.ar-pin.st{background:#1f6b3a;width:40px;height:40px}.ar-pin.en{background:#e0701e;width:40px;height:40px}' +
     '#arScan{position:absolute;inset:0;z-index:950;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}#arScan video{width:100%;max-height:70vh;object-fit:cover}#arScan .fr{position:absolute;width:70vw;max-width:320px;aspect-ratio:1.6;border:3px solid #5b8cff;border-radius:18px;box-shadow:0 0 0 2000px #0007}' +
     '#arScan form{display:flex;gap:8px;width:min(92vw,420px)}#arScan input{flex:1;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid #ffffff40;background:#111a33;color:#fff;font:600 16px Heebo,Arial,sans-serif;direction:ltr;text-align:center}' +
+    '.ar-srch{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:999px;background:#fff;box-shadow:0 10px 30px #0006}.ar-srch input{flex:1;min-width:0;border:0!important;outline:0;background:transparent!important;font:600 16px Heebo,Arial,sans-serif;color:#1b2540!important;-webkit-text-fill-color:#1b2540!important;padding:8px 6px;box-shadow:none!important}.ar-srch input::placeholder{color:#6b7591!important;-webkit-text-fill-color:#6b7591!important}.ar-srch .ic{width:36px;height:36px;display:grid;place-items:center;color:#2457e6;font-size:18px}.ar-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#2457e6;color:#fff;font-weight:900;font-size:14px;border:0;cursor:pointer}' +
+    '.ar-nav{position:absolute;right:0;left:0;bottom:0;z-index:700;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px #0005}' +
+    '.ar-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;justify-content:center;border:0;background:transparent;color:#2a3350;font:700 12.5px Heebo,Arial,sans-serif;cursor:pointer;border-radius:16px}.ar-nav button .i{font-size:22px;line-height:1;padding:4px 16px;border-radius:999px}.ar-nav button[aria-current=page]{color:#2457e6}.ar-nav button[aria-current=page] .i{background:#e3ebff}' +
+    '.ar-nav .sc .i{width:64px;height:64px;margin-top:-34px;display:grid;place-items:center;border-radius:50%;background:#2457e6;color:#fff;font-size:28px;box-shadow:0 0 0 6px #fff,0 10px 24px #2457e688;padding:0}.ar-nav .bd{position:absolute;top:2px;right:calc(50% - 26px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#c2283f;color:#fff;font:800 11px/20px Heebo,Arial,sans-serif}' +
+    '.ar-prof{padding:6px 2px}.ar-prof .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ar-prof .hd .ar-av{width:54px;height:54px;font-size:18px}.ar-prof .hd b{display:block;font-size:19px}.ar-prof .hd small{color:#9fb0d6}.ar-stt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.ar-stt div{padding:12px 6px;border-radius:16px;background:#ffffff0d;text-align:center}.ar-stt b{display:block;font-size:22px}.ar-stt small{color:#9fb0d6;font-size:12px}' +
     'body.ar-open #a11yBtn,body.ar-open #langBtn,body.ar-open #a11yPanel,body.ar-open #lia{display:none!important}.ar-btn-open{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;margin:0 0 12px;border-radius:20px;border:0;background:linear-gradient(135deg,#3b6cf6,#7c5cf0);color:#fff;font:900 17px Heebo,Arial,sans-serif;cursor:pointer;box-shadow:0 14px 30px #3b6cf655}.ar-btn-open small{display:block;font-size:12px;font-weight:700;opacity:.85}';
 
   /* ---------- נתונים ---------- */
@@ -107,18 +112,46 @@
     if (ov) return; if (!tok()) { alert('צריך להתחבר כשליח קודם'); return; }
     if (!d.getElementById('arCss')) { var st = d.createElement('style'); st.id = 'arCss'; st.textContent = css; d.head.appendChild(st); }
     ov = d.createElement('div'); ov.id = 'arOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'סידור קו אוטומטי'); ov.setAttribute('data-keep', '');
-    ov.innerHTML = '<div id="arMap" role="application" aria-label="מפת המסלול"></div><div class="ar-top"><div class="ar-bar"><button class="ar-x" id="arX" type="button" aria-label="סגירה">✕</button><b>סידור קו אוטומטי</b><span id="arCnt" style="font-size:13px;color:#9fb0d6"></span></div><div class="ar-ch" id="arCh"></div></div>' +
-      '<div class="ar-fab" id="arFab"><button class="pri" type="button" id="arAll">⚡ מסלול מהכל</button><button class="sec" type="button" id="arDraw" aria-pressed="false">✏️ ציור אזור</button><button class="sec" type="button" id="arScanB">▦ סורק</button></div>' +
-      '<div class="ar-sh" id="arSh"><div class="ar-grip" id="arGrip" role="button" aria-label="הגדלה או הקטנה"></div><div id="arBody"></div></div><div id="arToast" role="status" aria-live="polite"></div>';
+    ov.innerHTML = '<div id="arMap" role="application" aria-label="מפת המסלול"></div><div class="ar-top"><div class="ar-srch"><button class="ar-x" id="arX" type="button" aria-label="חזרה לאפליקציה" style="background:#eef2ff;color:#2457e6">✕</button><input id="arQ" type="search" placeholder="חיפוש משלוחים" aria-label="חיפוש משלוחים לפי כתובת, שם או מספר"><span class="ic" aria-hidden="true">⇄</span><button class="ar-av" id="arAv" type="button" aria-label="פרופיל"></button></div><div class="ar-ch" id="arCh"></div></div>' +
+      '<div class="ar-fab" id="arFab"><button class="sec" type="button" id="arMine">☰ המסלול שלי</button><button class="pri" type="button" id="arAll">⚡ מסלול מהכל</button><button class="sec" type="button" id="arDraw" aria-pressed="false">✏️ ציור אזור</button></div>' +
+      '<div class="ar-sh" id="arSh"><div class="ar-grip" id="arGrip" role="button" aria-label="הגדלה או הקטנה"></div><div id="arBody"></div></div>' +
+      '<nav class="ar-nav" aria-label="ניווט באפליקציה"><button type="button" data-tab="tasks"><span class="i" aria-hidden="true">☰</span>משימות<span class="bd" id="arBd" hidden></span></button><button type="button" data-tab="map" aria-current="page"><span class="i" aria-hidden="true">🗺️</span>מפה</button><button type="button" class="sc" data-tab="scan" aria-label="סורק"><span class="i" aria-hidden="true">▦</span>סורק</button><button type="button" data-tab="stop"><span class="i" aria-hidden="true">📍</span>עצירה</button><button type="button" data-tab="me"><span class="i" aria-hidden="true">👤</span>פרופיל</button></nav>' +
+      '<div id="arToast" role="status" aria-live="polite"></div>';
     d.body.appendChild(ov); d.body.style.overflow = 'hidden'; d.body.classList.add('ar-open');
     d.getElementById('arX').onclick = close;
-    d.getElementById('arAll').onclick = function () { area = null; if (lay && lay.area) { map.removeLayer(lay.area); lay.area = null; } plan(true); };
+    d.getElementById('arAll').onclick = function () { area = null; if (lay && lay.area) { map.removeLayer(lay.area); lay.area = null; } tab('map'); plan(true); };
     d.getElementById('arDraw').onclick = toggleDraw;
-    d.getElementById('arScanB').onclick = scan;
-    d.getElementById('arGrip').onclick = function () { var sh = d.getElementById('arSh'); sh.style.maxHeight = sh.style.maxHeight === '80vh' ? '30vh' : '80vh'; setSheet(); };
+    d.getElementById('arMine').onclick = function () { tab('tasks'); };
+    d.getElementById('arAv').onclick = function () { tab('me'); };
+    d.getElementById('arQ').oninput = function () { q = this.value.trim(); if (curTab !== 'tasks') tab('tasks'); else render(); };
+    d.getElementById('arGrip').onclick = function () { var sh = d.getElementById('arSh'); sh.style.maxHeight = sh.style.maxHeight === '75vh' ? '28vh' : '75vh'; setSheet(); };
+    ov.querySelector('.ar-nav').onclick = function (e) { var b = e.target.closest('button[data-tab]'); if (b) tab(b.getAttribute('data-tab')); };
     d.addEventListener('keydown', onKey);
     initMap(); locate(); load();
   }
+  function tab(t) {
+    if (t === 'scan') { scan(); return; }
+    curTab = t; [].forEach.call(ov.querySelectorAll('.ar-nav button[data-tab]'), function (b) { if (b.getAttribute('data-tab') === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    var sh = d.getElementById('arSh'); d.getElementById('arFab').style.display = t === 'map' ? '' : 'none';
+    sh.style.maxHeight = t === 'tasks' || t === 'me' ? '75vh' : t === 'stop' ? '60vh' : '40vh';
+    if (t === 'stop') { if (route.length) nav(); else { d.getElementById('arBody').innerHTML = '<p class="ar-empty">אין עצירה פעילה. סדרו מסלול במסך המפה.</p>'; setSheet(); } }
+    else if (t === 'me') profile(); else render();
+  }
+  function profile() {
+    var dn = doneToday(), f = Object.keys(fails()).length, nm = (me && me.name) || 'שליח';
+    d.getElementById('arBody').innerHTML = '<div class="ar-prof"><div class="hd"><span class="ar-av">' + esc(ini(nm)) + '</span><div><b>' + esc(nm) + '</b><small>' + (pos ? 'המיקום שלך פעיל' : 'המיקום לא זמין') + '</small></div></div>' +
+      '<div class="ar-stt"><div><b>' + route.length + '</b><small>במסלול</small></div><div><b>' + dn + '</b><small>נמסרו היום</small></div><div><b>' + f + '</b><small>נכשלו היום</small></div></div>' +
+      '<div class="ar-g2"><button class="ar-b blue" type="button" id="arRe">↻ רענון משלוחים</button><button class="ar-b" type="button" id="arBk">חזרה לאפליקציה</button></div>' +
+      '<div class="ar-g2"><button class="ar-b" type="button" id="arLoc">📍 עדכון מיקום</button><button class="ar-b bad" type="button" id="arClr">איפוס סדר המסלול</button></div>' +
+      '<p class="ar-empty" style="font-size:13px">רווחים, תשלומים ועזרה נמצאים בפרופיל באפליקציה הרגילה.</p></div>';
+    d.getElementById('arRe').onclick = function () { load(); tab('map'); };
+    d.getElementById('arBk').onclick = close;
+    d.getElementById('arLoc').onclick = function () { locate(); toast('מעדכנים מיקום…'); };
+    d.getElementById('arClr').onclick = function () { try { localStorage.removeItem(ORDK); } catch (e) {} plan(true); tab('map'); };
+    setSheet();
+  }
+  function ini(n) { var p = String(n).trim().split(/\s+/); return (p[0] ? p[0][0] : '') + (p[1] ? p[1][0] : ''); }
+  function doneToday() { return orders.filter(function (o) { return o.status === 'delivered' && (o.assignedTo === me.id || (me.id === 'main' && !o.assignedTo)) && (o.history || []).some(function (h) { return h.s === 'delivered' && new Date(h.at).toDateString() === new Date().toDateString(); }); }).length; }
   function close() { if (!ov) return; stopScan(); d.removeEventListener('keydown', onKey); try { map && map.remove(); } catch (e) {} map = null; lay = null; ov.remove(); ov = null; d.body.style.overflow = ''; d.body.classList.remove('ar-open'); }
   function onKey(e) { if (e.key === 'Escape') { if (d.getElementById('arScan')) stopScan(); else close(); } }
   function initMap() {
@@ -140,10 +173,10 @@
   }
   function chips() {
     var all = stops.length, inR = route.length, f = fails(), failed = Object.keys(f).length;
-    var dn = orders.filter(function (o) { return o.status === 'delivered' && (o.assignedTo === me.id || (me.id === 'main' && !o.assignedTo)) && (o.history || []).some(function (h) { return h.s === 'delivered' && new Date(h.at).toDateString() === new Date().toDateString(); }); }).length;
+    var dn = doneToday(); var av = d.getElementById('arAv'); if (av) av.textContent = ini((me && me.name) || 'ש'); var bd = d.getElementById('arBd'); if (bd) { bd.textContent = route.length; bd.hidden = !route.length; }
     d.getElementById('arCh').innerHTML = '<button type="button" aria-pressed="' + !area + '" data-c="all">📍 פעילים · ' + all + '</button><button type="button" aria-pressed="false" data-c="route">➤ במסלול · ' + inR + '</button><button type="button" aria-pressed="false" data-c="fail">⊗ נכשלו · ' + failed + '</button><button type="button" aria-pressed="false" data-c="done">✓ נמסרו היום · ' + dn + '</button>';
-    d.getElementById('arCnt').textContent = (me && me.name) ? me.name : '';
-    d.getElementById('arCh').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var c = b.getAttribute('data-c'); if (c === 'all') { area = null; if (lay && lay.area) { map.removeLayer(lay.area); lay.area = null; } plan(true); } else if (c === 'fail') listFails(); else if (c === 'route') fit(); else toast('נמסרו היום: ' + dn); };
+    
+    d.getElementById('arCh').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var c = b.getAttribute('data-c'); if (c === 'all') { area = null; if (lay && lay.area) { map.removeLayer(lay.area); lay.area = null; } plan(true); } else if (c === 'fail') listFails(); else if (c === 'route') { tab('map'); fit(); } else toast('נמסרו היום: ' + dn); };
   }
   function plan(reset) {
     var list = stops.filter(function (s) { return !s.fail && inArea(s); });
@@ -167,14 +200,15 @@
     b.innerHTML = '<div class="ar-sum"><div class="t"><b>' + route.length + ' עצירות · ' + s.L.toFixed(1) + ' ק"מ · ' + s.t + '</b><small>' + (pos ? 'מתחילים מהמיקום שלך' : 'בלי מיקום: מתחילים מהעצירה הראשונה') + (s.toEnd ? ' · +' + s.toEnd.toFixed(1) + ' ק"מ עד נקודת הסיום' : '') + '</small></div><button class="ar-go" id="arGo" type="button">➤ התחלת מסלול</button></div>' +
       '<div class="ar-opts" role="radiogroup" aria-label="נקודת סיום"><label><input type="radio" name="arEnd" value="none"' + (endMode === 'none' ? ' checked' : '') + '> סיום בעצירה האחרונה</label><label><input type="radio" name="arEnd" value="start"' + (endMode === 'start' ? ' checked' : '') + '> חזרה לנקודת ההתחלה</label><label><input type="radio" name="arEnd" value="pin"' + (endMode === 'pin' ? ' checked' : '') + '> נקודת סיום במפה</label></div>' +
       '<ol class="ar-list" id="arList">' + route.map(function (x, i) {
+        if (q && (x.addr + ' ' + x.who + ' ' + x.id).toLowerCase().indexOf(q.toLowerCase()) < 0) return '';
         return '<li data-i="' + i + '"><span class="ar-n' + (x.t === 'p' ? ' pk' : '') + '">' + (i + 1) + '</span><div class="ar-li"><b>' + (x.t === 'p' ? 'איסוף · ' : 'מסירה · ') + esc(x.addr) + '</b><small>' + esc(x.who) + ' · ' + esc(x.id) + (x.o.pkg && x.o.pkg.kind ? ' · ' + esc(x.o.pkg.kind) : '') + '</small></div><div class="ar-mv"><button type="button" data-up="' + i + '" aria-label="להקדים">▲</button><button type="button" data-dn="' + i + '" aria-label="לדחות">▼</button></div></li>';
       }).join('') + '</ol>';
-    d.getElementById('arGo').onclick = function () { cur = 0; nav(); };
+    d.getElementById('arGo').onclick = function () { cur = 0; tab('stop'); };
     [].forEach.call(b.querySelectorAll('input[name=arEnd]'), function (r) { r.onchange = function () { endMode = r.value; if (endMode === 'pin') { toast('לחצו על המפה כדי לבחור נקודת סיום'); pickEnd(); } else plan(false); }; });
     d.getElementById('arList').onclick = function (e) {
       var u = e.target.getAttribute('data-up'), dn = e.target.getAttribute('data-dn');
       if (u != null || dn != null) { var i = +(u != null ? u : dn), j = u != null ? i - 1 : i + 1; if (j < 0 || j >= route.length) return; var c = route.slice(), t = c[i]; c[i] = c[j]; c[j] = t; if (!valid(c)) { toast('אי אפשר: האיסוף צריך להיות לפני המסירה'); return; } route = c; saveOrder(); render(); draw(); return; }
-      var li = e.target.closest('li'); if (li) { cur = +li.getAttribute('data-i'); nav(); }
+      var li = e.target.closest('li'); if (li) { cur = +li.getAttribute('data-i'); tab('stop'); }
     };
     setSheet();
   }
@@ -183,7 +217,7 @@
   function draw(fitIt) {
     if (!map) return; lay.g.clearLayers();
     var pts = []; if (pos) { L.marker([pos.lat, pos.lng], { icon: pin('st', '▶'), zIndexOffset: 900 }).addTo(lay.g).bindTooltip('התחלה'); pts.push([pos.lat, pos.lng]); }
-    route.forEach(function (s, i) { var m = L.marker([s.lat, s.lng], { icon: pin((s.t === 'p' ? 'pk' : '') + (i === cur && d.getElementById('arCur') ? ' on' : ''), i + 1) }).addTo(lay.g); m.bindTooltip((s.t === 'p' ? 'איסוף: ' : 'מסירה: ') + s.addr); m.on('click', function () { cur = i; nav(); }); pts.push([s.lat, s.lng]); });
+    route.forEach(function (s, i) { var m = L.marker([s.lat, s.lng], { icon: pin((s.t === 'p' ? 'pk' : '') + (i === cur && d.getElementById('arCur') ? ' on' : ''), i + 1) }).addTo(lay.g); m.bindTooltip((s.t === 'p' ? 'איסוף: ' : 'מסירה: ') + s.addr); m.on('click', function () { cur = i; tab('stop'); }); pts.push([s.lat, s.lng]); });
     var ep = endPoint(); if (ep && route.length) { L.marker([ep.lat, ep.lng], { icon: pin('en', '⚑') }).addTo(lay.g).bindTooltip('נקודת סיום'); pts.push([ep.lat, ep.lng]); }
     if (pts.length > 1) L.polyline(pts, { color: '#2f6bff', weight: 5, opacity: .85 }).addTo(lay.g);
     if (fitIt && pts.length) fit(pts);
@@ -223,7 +257,7 @@
     d.getElementById('arFail').onclick = function () { var why = prompt('מה קרה? (לא היה בבית / כתובת שגויה / אחר)', 'לא היה בבית'); if (why == null) return; setFail(s.k, why || 'לא הצליח'); s.fail = why; route.splice(cur, 1); if (s.t === 'p') route = route.filter(function (x) { return x.dep !== s.k; }); saveOrder(); toast('סומן: לא הצליח · ' + (why || '')); nav(); };
     d.getElementById('arPrev').onclick = function () { if (cur) { cur--; nav(); } };
     d.getElementById('arNext').onclick = function () { cur++; nav(); };
-    d.getElementById('arList2').onclick = function () { render(); draw(true); };
+    d.getElementById('arList2').onclick = function () { tab('tasks'); draw(true); };
     draw(); if (map) map.setView([s.lat, s.lng], Math.max(map.getZoom(), 15)); setSheet();
   }
   function gAll() {
@@ -268,7 +302,7 @@
     var m = String(raw || '').toUpperCase().match(/L[A-Z0-9]{6,14}/); var id = m ? m[0] : String(raw || '').trim().toUpperCase();
     if (!id) return; stopScan();
     var i = -1; route.forEach(function (s, j) { if (i < 0 && s.id === id) i = j; });
-    if (i >= 0) { cur = i; nav(); if (navigator.vibrate) navigator.vibrate(60); return; }
+    if (i >= 0) { cur = i; tab('stop'); if (navigator.vibrate) navigator.vibrate(60); return; }
     var o = orders.filter(function (x) { return x.id === id; })[0];
     if (!o) { toast('המשלוח ' + id + ' לא נמצא אצלך'); return; }
     if (o.status === 'new') { toast(id + ': משלוח פנוי. קודם לוקחים אותו ברשימת המשלוחים'); return; }
@@ -277,14 +311,16 @@
 
   /* ---------- כפתור פתיחה בלשונית המסלול ---------- */
   function addBtn() {
-    var r = d.getElementById('cxRoute'); if (!r || r.hidden || d.getElementById('arOpenBtn')) return;
-    var b = d.createElement('button'); b.type = 'button'; b.id = 'arOpenBtn'; b.className = 'ar-btn-open'; b.setAttribute('data-autoroute', '');
-    b.innerHTML = '<span style="font-size:24px" aria-hidden="true">⚡</span><span>סידור קו אוטומטי<small>מסדר את כל המשלוחים שלך למסלול אחד, עם מפה וניווט</small></span>';
     if (!d.getElementById('arCss')) { var st = d.createElement('style'); st.id = 'arCss'; st.textContent = css; d.head.appendChild(st); }
-    r.insertBefore(b, r.firstChild);
+    [d.getElementById('cxRoute'), d.querySelector('.cx-pane[data-p="active"]')].forEach(function (r) {
+      if (!r || r.querySelector(':scope > .ar-btn-open')) return;
+      var b = d.createElement('button'); b.type = 'button'; b.className = 'ar-btn-open'; b.setAttribute('data-autoroute', '');
+      b.innerHTML = '<span style="font-size:24px" aria-hidden="true">🗺️</span><span>מצב מפה · סידור קו אוטומטי<small>כל המשלוחים שלך במסלול אחד, עם מפה, סורק וניווט</small></span>';
+      r.insertBefore(b, r.firstChild);
+    });
   }
   d.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-autoroute]'); if (t) { e.preventDefault(); open(); } });
-  function watch() { var r = d.getElementById('cxRoute'); if (!r) return setTimeout(watch, 800); new MutationObserver(function () { addBtn(); }).observe(r, { childList: true, attributes: true, attributeFilter: ['hidden'] }); addBtn(); }
+  function watch() { var r = d.getElementById('cxRoute'); if (!r) return setTimeout(watch, 800); var mo = new MutationObserver(function () { addBtn(); }); [r, d.querySelector('.cx-pane[data-p="active"]')].forEach(function (x) { if (x) mo.observe(x, { childList: true }); }); addBtn(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', watch); else watch();
   window.LironAutoRoute = { open: open, close: close };
 })();
