@@ -14,13 +14,13 @@
   "theme_color": "#f5f5f7",
   "categories": ["business", "shopping", "lifestyle"],
   "icons": [
-    { "src": "/IMG_4754.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/IMG_4753.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/IMG_4753.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/IMG_4754.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/IMG_4753.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/IMG_4753.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "הזמנת משלוח", "short_name": "הזמנה", "url": "/order.html", "icons": [{ "src": "/IMG_4754.png", "sizes": "192x192" }] },
-    { "name": "מעקב אחרי משלוח", "short_name": "מעקב", "url": "/app.html#/my", "icons": [{ "src": "/IMG_4754.png", "sizes": "192x192" }] },
-    { "name": "כניסת שליח", "short_name": "שליח", "url": "/app.html#/courier", "icons": [{ "src": "/IMG_4754.png", "sizes": "192x192" }] }
+    { "name": "הזמנת משלוח", "short_name": "הזמנה", "url": "/order.html", "icons": [{ "src": "/IMG_4754.png?v=2", "sizes": "192x192" }] },
+    { "name": "מעקב אחרי משלוח", "short_name": "מעקב", "url": "/app.html#/my", "icons": [{ "src": "/IMG_4754.png?v=2", "sizes": "192x192" }] },
+    { "name": "כניסת שליח", "short_name": "שליח", "url": "/app.html#/courier", "icons": [{ "src": "/IMG_4754.png?v=2", "sizes": "192x192" }] }
   ]
 }
