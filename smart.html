@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080a0d">
 <meta name="robots" content="noindex">
-<title>לירון משלוחים | ניהול חכם</title>
+<title>לירון מהיר והפצה | ניהול חכם</title>
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/IMG_4754.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +86,7 @@ h1{font-size:1.6rem;margin:6px 0 4px;font-weight:900}h2{font-size:1.15rem;margin
 </head>
 <body>
 <header class="top">
-  <div><b>🧠 ניהול חכם</b><small>לירון משלוחים · חבילות ואוכל</small></div>
+  <div><b>🧠 ניהול חכם</b><small>לירון מהיר והפצה · חבילות ואוכל</small></div>
   <div style="display:flex;gap:6px"><a class="who" href="/app.html#/dev">🔧 לוח רגיל</a><button class="who" id="outBtn" hidden>יציאה</button></div>
 </header>
 
@@ -304,8 +304,8 @@ function nextBtn(o){var N={new:['assigned','לקחתי'],assigned:['picked','✓
 function courierSel(o){return '<select class="inp" style="min-height:36px;flex:1 1 140px" data-asg="'+esc(o.id)+'"><option value="">🛵 שיבוץ ידני…</option>'+D.couriers.filter(function(c){return c.active||c.id===o.assignedTo}).map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===o.assignedTo?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select>'}
 function phoneLinks(o){var p=o.customer&&o.customer.phone||'';return p?'<a class="btn ghost sm" href="tel:'+esc(p.replace(/[^\d+]/g,''))+'">☎</a><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+waNum(p)+'?text='+encodeURIComponent(custMsg(o))+'">💬 עדכון</a>':''}
 function custMsg(o){var link=location.origin+'/app.html#/track/'+o.id+'.'+o.token;var n=o.customer&&o.customer.name||'';
-  if(isFood(o))return 'שלום '+n+', כאן לירון משלוחים 🍔\nההזמנה שלך '+({new:'התקבלה ✓',assigned:'בטיפול, השליח בדרך למסעדה',picked:'בדרך אליך 🛵',transit:'בדרך אליך 🛵',delivered:'נמסרה. בתיאבון!'}[o.status]||'')+'\nמעקב חי: '+link;
-  return 'שלום '+n+', כאן לירון משלוחים 📦\nמשלוח '+o.id+': '+ST[o.status]+'\nמעקב חי: '+link}
+  if(isFood(o))return 'שלום '+n+', כאן לירון מהיר והפצה 🍔\nההזמנה שלך '+({new:'התקבלה ✓',assigned:'בטיפול, השליח בדרך למסעדה',picked:'בדרך אליך 🛵',transit:'בדרך אליך 🛵',delivered:'נמסרה. בתיאבון!'}[o.status]||'')+'\nמעקב חי: '+link;
+  return 'שלום '+n+', כאן לירון מהיר והפצה 📦\nמשלוח '+o.id+': '+ST[o.status]+'\nמעקב חי: '+link}
 
 function renderBoard(){
   var os=D.orders,d0=dayStart(),live=os.filter(function(o){return ACTIVE.indexOf(o.status)>=0}),wait=os.filter(function(o){return o.status==='new'}).sort(function(a,b){return a.createdAt-b.createdAt});
@@ -382,7 +382,7 @@ function renderCust(){
   var list=all.filter(function(c){if(custF==='vip'&&c.n<3)return false;if(custF==='debt'&&!c.debt)return false;if(custF==='lost'&&!(c.n>1&&c.last<m30))return false;if(q&&!((c.name||'').toLowerCase().indexOf(q)>=0||(qd.length>=3&&normPhone(c.phone).indexOf(qd)>=0)))return false;return true})
     .sort(function(a,b){return custF==='debt'?b.debt-a.debt:b.n-a.n||b.last-a.last}).slice(0,150);
   $('custList').innerHTML=list.length?list.map(function(c){var lo=c.lo;
-    var msg=custF==='lost'?'שלום '+c.name+', כאן לירון משלוחים 📦 מזמן לא שמענו ממך! צריכים משלוח? אנחנו כאן: '+location.origin+'/order.html':custF==='debt'?'שלום '+c.name+', כאן לירון משלוחים. נשארה יתרה לתשלום על המשלוח: '+money(c.debt)+'. אפשר לשלם ב-bit או בהעברה. תודה!':'שלום '+c.name+', כאן לירון משלוחים 📦 ';
+    var msg=custF==='lost'?'שלום '+c.name+', כאן לירון מהיר והפצה 📦 מזמן לא שמענו ממך! צריכים משלוח? אנחנו כאן: '+location.origin+'/order.html':custF==='debt'?'שלום '+c.name+', כאן לירון מהיר והפצה. נשארה יתרה לתשלום על המשלוח: '+money(c.debt)+'. אפשר לשלם ב-bit או בהעברה. תודה!':'שלום '+c.name+', כאן לירון מהיר והפצה 📦 ';
     return '<div class="ord"><div class="ord-h"><b>'+esc(c.name||'ללא שם')+(c.n>=3?' ⭐':'')+'</b><span class="badge">'+c.n+' הזמנות'+(c.food?' · '+c.food+' 🍔':'')+'</span></div><div class="muted small">'+esc(c.phone)+' · סה"כ '+money(c.total)+' · אחרון '+new Date(c.last).toLocaleDateString('he-IL')+(lo?' · '+esc(lo.from.city)+' ← '+esc(lo.to.city):'')+(c.debt?' · <b style="color:var(--warn)">חוב '+money(c.debt)+'</b>':'')+'</div>'+
       '<div class="acts"><button class="btn primary sm" data-again="'+esc(lo.id)+'">+ הזמנה חוזרת</button><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+waNum(c.phone)+'?text='+encodeURIComponent(msg)+'">💬 '+(custF==='lost'?'החזרת לקוח':custF==='debt'?'תזכורת תשלום':'וואטסאפ')+'</a></div></div>'}).join(''):'<div class="empty">אין לקוחות להצגה</div>';
 }
@@ -508,7 +508,7 @@ function qSubmit(){
       return update(o,{adminNote:meta,total:price===''?(o.price&&o.price.total!=null?o.price.total:''):price}).then(function(){return j})});
   }).then(function(j){closeModal();toast('✓ נוצרה הזמנה '+j.id);load();
     var link=j.trackUrl||(location.origin+'/app.html#/track/'+j.id+'.'+j.token);
-    $('sheet').innerHTML='<button class="x" data-close>✕</button><h2>✓ ההזמנה נוצרה · '+esc(j.id)+'</h2><p class="muted">שלחו ללקוח את קישור המעקב החי:</p><div class="acts"><a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/'+waNum(phone)+'?text='+encodeURIComponent('שלום '+name+', כאן לירון משלוחים '+(food?'🍔':'📦')+'\nההזמנה התקבלה ✓\nמספר: '+j.id+(price!==''?'\nמחיר המשלוח: '+price+'₪':'')+(collect?'\nלתשלום לשליח במזומן: '+collect+'₪':'')+'\nמעקב חי אחרי השליח: '+link)+'">💬 שליחת קישור מעקב ללקוח</a></div>';$('modal').classList.add('on');
+    $('sheet').innerHTML='<button class="x" data-close>✕</button><h2>✓ ההזמנה נוצרה · '+esc(j.id)+'</h2><p class="muted">שלחו ללקוח את קישור המעקב החי:</p><div class="acts"><a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/'+waNum(phone)+'?text='+encodeURIComponent('שלום '+name+', כאן לירון מהיר והפצה '+(food?'🍔':'📦')+'\nההזמנה התקבלה ✓\nמספר: '+j.id+(price!==''?'\nמחיר המשלוח: '+price+'₪':'')+(collect?'\nלתשלום לשליח במזומן: '+collect+'₪':'')+'\nמעקב חי אחרי השליח: '+link)+'">💬 שליחת קישור מעקב ללקוח</a></div>';$('modal').classList.add('on');
   }).catch(function(e){$('qErr').textContent=e.message||'לא נוצר. נסו שוב';$('qSave').disabled=false});
 }
 
@@ -560,7 +560,7 @@ document.addEventListener('click',function(e){var t=e.target,c;
   if((c=t.closest('[data-stmt]'))){var r4=rests()[+c.getAttribute('data-stmt')],m0=new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime();
     var arr=D.orders.filter(function(o){return isFood(o)&&foodMeta(o).rest===r4.name&&o.status!=='cancelled'&&o.createdAt>=m0}).sort(function(a,b){return a.createdAt-b.createdAt});
     var tot=arr.reduce(function(s,o){return s+priceOf(o)},0),open=arr.filter(function(o){return !(o.pay&&o.pay.paid)}).reduce(function(s,o){return s+priceOf(o)},0);
-    var st='לירון משלוחים 🍔 חשבון '+new Date().toLocaleDateString('he-IL',{month:'long',year:'numeric'})+'\nלכבוד: '+r4.name+'\n\n'+arr.map(function(o){return new Date(o.createdAt).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'})+' · '+o.id+' · '+(o.to.city||'')+' · '+money(priceOf(o))+(o.pay&&o.pay.paid?' ✓':'')}).join('\n')+'\n\nסה"כ משלוחים: '+arr.length+'\nסה"כ: '+money(tot)+'\nיתרה לתשלום: '+money(open)+'\n\nתודה! 052-5068475';
+    var st='לירון מהיר והפצה 🍔 חשבון '+new Date().toLocaleDateString('he-IL',{month:'long',year:'numeric'})+'\nלכבוד: '+r4.name+'\n\n'+arr.map(function(o){return new Date(o.createdAt).toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'})+' · '+o.id+' · '+(o.to.city||'')+' · '+money(priceOf(o))+(o.pay&&o.pay.paid?' ✓':'')}).join('\n')+'\n\nסה"כ משלוחים: '+arr.length+'\nסה"כ: '+money(tot)+'\nיתרה לתשלום: '+money(open)+'\n\nתודה! 052-5068475';
     $('sheet').innerHTML='<button class="x" data-close>✕</button><h2>📄 חשבון חודשי · '+esc(r4.name)+'</h2><textarea class="copybox" id="rtBox" readonly>'+esc(st)+'</textarea><div class="acts">'+(r4.phone?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+waNum(r4.phone)+'?text='+encodeURIComponent(st)+'">💬 שליחה</a>':'')+'<button class="btn primary" id="rtCopy">העתקה</button></div>';$('modal').classList.add('on');return}
 });
 $('custQ').addEventListener('input',renderCust);

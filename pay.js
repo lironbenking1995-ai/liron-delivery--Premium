@@ -115,7 +115,7 @@ export default async (req) => {
   const site = process.env.URL || new URL(req.url).origin;
   const ref = saved ? saved.id : 'P' + Date.now().toString(36).toUpperCase();
   console.log('pay link', ref, p.total, agreed ? 'agreed-by-customer' : 'fixed');
-  const desc = saved && saved.kind === 'SHOP' ? `הזמנה מהחנות · ${(saved.pkg && saved.pkg.mix || '').slice(0, 90)} · לירון משלוחים` : `${saved && saved.vip ? 'משלוח VIP · ' : ''}${saved && saved.price && saved.price.custom ? 'מחיר מוסכם · ' : ''}${agreed ? 'סכום מתואם · ' : ''}משלוח ${o.size || ''} · ${norm(o.fromCity)} ← ${norm(o.toCity)} · כולל מע"מ ${VAT_RATE}%`.slice(0, 200);
+  const desc = saved && saved.kind === 'SHOP' ? `הזמנה מהחנות · ${(saved.pkg && saved.pkg.mix || '').slice(0, 90)} · לירון מהיר והפצה` : `${saved && saved.vip ? 'משלוח VIP · ' : ''}${saved && saved.price && saved.price.custom ? 'מחיר מוסכם · ' : ''}${agreed ? 'סכום מתואם · ' : ''}משלוח ${o.size || ''} · ${norm(o.fromCity)} ← ${norm(o.toCity)} · כולל מע"מ ${VAT_RATE}%`.slice(0, 200);
 
   const body = {
     TerminalNumber: terminal,

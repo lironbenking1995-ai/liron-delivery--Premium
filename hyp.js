@@ -33,7 +33,7 @@ async function sign(o, amount) {
     ['action', 'APISign'], ['What', 'SIGN'], ['Sign', 'True'],
     ['Masof', MASOF()], ['KEY', process.env.HYP_KEY], ['PassP', process.env.HYP_PASSP],
     ['Amount', amount.toFixed(2)], ['Coin', '1'], ['Order', o.id],
-    ['Info', 'משלוח ' + o.id + ' · לירון משלוחים'], ['PageLang', 'HEB'], ['UTF8', 'True'], ['UTF8out', 'True'],
+    ['Info', 'משלוח ' + o.id + ' · לירון מהיר והפצה'], ['PageLang', 'HEB'], ['UTF8', 'True'], ['UTF8out', 'True'],
     ['ClientName', String(c.name || '').slice(0, 40)], ['cell', String(c.phone || '').replace(/\D/g, '').slice(0, 12)],
     ['Tash', '1'], ['sendemail', 'False']
   ].map(([k, v]) => k + '=' + enc(v)).join('&');

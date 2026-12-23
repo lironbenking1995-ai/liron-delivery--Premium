@@ -1,4 +1,4 @@
-/* תפריט נגישות – לירון משלוחים. קובץ משותף לכל הדפים. */
+/* תפריט נגישות – לירון מהיר והפצה. קובץ משותף לכל הדפים. */
 (function(){
 if(window.__lironA11y)return;window.__lironA11y=1;
 var d=document,R=d.documentElement,K='lironA11y',S={};

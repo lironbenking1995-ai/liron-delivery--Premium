@@ -34,7 +34,7 @@ var css='#hub{position:relative;padding:34px 0 26px}#hub .hw{width:min(1100px,ca
 var st=d.createElement('style');st.id='hubCss';st.textContent=css;d.head.appendChild(st);
 var CH='<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 var hub=d.createElement('section');hub.id='hub';hub.setAttribute('aria-labelledby','hubT');
-var h='<div class="hw"><div class="hh"><h2 id="hubT">עוד על לירון משלוחים</h2><span class="hs">בחרו נושא כדי לפתוח</span></div><div class="hg">';
+var h='<div class="hw"><div class="hh"><h2 id="hubT">עוד על לירון מהיר והפצה</h2><span class="hs">בחרו נושא כדי לפתוח</span></div><div class="hg">';
 CATS.forEach(function(c){h+='<button type="button" class="hc" id="hubB'+c.k+'" aria-expanded="false" aria-controls="hubP'+c.k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+c.ic+'</svg><span class="tx"><b>'+c.t+'</b><small>'+c.s+'</small></span>'+CH+'</button>'});
 var AR='<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 LINKS.forEach(function(l){h+='<a class="hc" href="'+l.h+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+l.ic+'</svg><span class="tx"><b>'+l.t+'</b><small>'+l.s+'</small></span>'+AR+'</a>'});

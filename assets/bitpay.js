@@ -1,4 +1,4 @@
-/* תשלום ב-bit למספר הטלפון של לירון משלוחים.
+/* תשלום ב-bit למספר הטלפון של לירון מהיר והפצה.
    כל כפתור/קישור של bit באתר פותח חלון עם המספר, כפתור העתקה וכפתור לפתיחת אפליקציית bit. */
 (function(){
 if(window.LironBit)return;
@@ -14,7 +14,7 @@ var css='#bitSheet{position:fixed;inset:0;z-index:2147483604;display:flex;align-
 var el,last;
 function build(){if(el)return;var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
  el=d.createElement('div');el.id='bitSheet';el.hidden=true;el.setAttribute('data-keep','');el.setAttribute('data-rbw','');
- el.innerHTML='<div class="bs" role="dialog" aria-modal="true" aria-labelledby="bitT"><h2 id="bitT">תשלום ב-bit</h2><p>לוחצים על "פתיחת bit" ו-bit נפתח ישר לתשלום ללירון משלוחים. אפשר גם להעביר ב-bit למספר:</p><b class="bn" id="bitN">'+SHOW+'</b><div class="bam" id="bitAm" hidden></div>'+
+ el.innerHTML='<div class="bs" role="dialog" aria-modal="true" aria-labelledby="bitT"><h2 id="bitT">תשלום ב-bit</h2><p>לוחצים על "פתיחת bit" ו-bit נפתח ישר לתשלום ללירון מהיר והפצה. אפשר גם להעביר ב-bit למספר:</p><b class="bn" id="bitN">'+SHOW+'</b><div class="bam" id="bitAm" hidden></div>'+
  
  '<div class="ba"><a class="bo" id="bitGo" href="'+APP+'" target="_blank" rel="noopener noreferrer">פתיחת bit</a><button type="button" class="bc" id="bitCp">העתקת המספר</button></div><button type="button" class="bx" id="bitX">סגירה</button></div>';
  d.body.appendChild(el);
