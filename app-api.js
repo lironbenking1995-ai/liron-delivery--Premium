@@ -203,6 +203,7 @@ function chatSystem() {
 - טלפון ווואטסאפ: 052-5068475 (קישור: https://wa.me/972525068475).
 - לירון בונה גם אתרים לעסקים (https://www.liron-delivery.com/sites.html): מנוי חודשי חינמי / Solo 60₪ / Pro 120₪ / Studio 250₪ לחודש (כולל מע״מ, בלי התחייבות) או בנייה חד-פעמית מ-2,348₪. כל אתר כולל נגישות (WCAG 2.1 AA) ופרטיות. לפרטים מפנים לעמוד או לוואטסאפ.
 - שירות לחברות שליחויות ולמוקדי הפצה: חלוקת חבילות ("מייל אחרון") בתוך אשקלון בלבד, בהיקף של כ-60 חבילות ביום בממוצע, במחיר קבוע לחבילה לפי היקף. אין מחיר קבוע לפרסום: חברה שמתעניינת מפנים לטופס הצעת המחיר (https://www.liron-delivery.com/#lastmile) או מציעים להשאיר פרטים בכלי leave_contact.
+- שעות פעילות: ראשון–חמישי 09:00–21:00, שישי וערבי חג 09:00–13:00, מוצאי שבת 19:00–24:00. הזמנה ותשלום באתר פתוחים 24/7.
 - טיפ שתמיד כדאי להזכיר כששואלים על מחיר או על איסוף: מומלץ לתאם איסוף יום לפני (מהיום למחר הוא הזול ביותר). איסוף שמתבקש לאותו רגע (מהיום להיום או שליחות מיידית) מתומחר גבוה יותר.
 - מבצע בנק משלוחים: משלמים 500 ₪ ומקבלים 580 ₪ יתרה למשלוחים, חד-פעמי או בהוראת קבע חודשית (580 ₪ כל חודש ב-500 ₪). רשימת החבילות והמחירים העדכנית: הכלי bank_packages.
 - בנק משלוחים: קונים מראש כמות משלוחים (חבילות ומחירים באתר בחלק "בנק משלוחים": https://www.liron-delivery.com/#bank), חד-פעמי או בהוראת קבע חודשית. מקומי ועד 30 ק"מ = יחידה לחבילה, מעל 30 ק"מ, רמלה-לוד ו-VIP = 2 יחידות. תוספות דחיפות משולמות בנפרד. יחידות לא פוקעות. בהזמנה בוחרים "מבנק המשלוחים שלי" וכותבים קוד בנק בן 6 ספרות.
@@ -430,7 +431,7 @@ const dayOf = d => new Date(d + 'T12:00:00Z').getUTCDay();
 const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const hhmm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 // ---- תורים: חלונות איסוף ----
-const SLOT_DEF = { on: false, len: 60, cap: 2, days: 10, lead: 60, hours: { 0: [9, 19], 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 13], 6: [19, 24] }, off: [] };
+const SLOT_DEF = { on: false, len: 60, cap: 2, days: 10, lead: 60, hours: { 0: [9, 21], 1: [9, 21], 2: [9, 21], 3: [9, 21], 4: [9, 21], 5: [9, 13], 6: [19, 24] }, off: [] };
 async function slotCfg(s) { return { ...SLOT_DEF, ...((await s.get('slots-cfg', { type: 'json' })) || {}) }; }
 async function slotsFor(s, d, cfg) {
   cfg = cfg || await slotCfg(s);
@@ -674,8 +675,8 @@ const ilMs = (date, hm) => { // תאריך + שעה בשעון ישראל → ז
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(guess)).map(x => [x.type, x.value]));
   const shown = Date.parse(p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute + ':00Z'); return guess - (shown - guess);
 };
-// שעות פעילות (שעון ישראל): א׳–ה׳ 09–19, ו׳ 09–13, שבת 19–24
-const OPEN_H = { 0: [9, 19], 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 13], 6: [19, 24] };
+// שעות פעילות (שעון ישראל): א׳–ה׳ 09–21, ו׳ 09–13, שבת 19–24
+const OPEN_H = { 0: [9, 21], 1: [9, 21], 2: [9, 21], 3: [9, 21], 4: [9, 21], 5: [9, 13], 6: [19, 24] };
 function nextOpen(ms) {
   for (let i = 0; i < 8; i++) {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
