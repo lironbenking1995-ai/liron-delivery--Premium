@@ -1,4 +1,4 @@
-/* ליה – נציגת ה-AI של לירון מהיר והפצה: צ'אט, הקלטה קולית, הקראת תשובות, שיחה קולית רציפה והעברה לוואטסאפ */
+/* ליה – נציגת ה-AI של לירון מהיר לי והפצה: צ'אט, הקלטה קולית, הקראת תשובות, שיחה קולית רציפה והעברה לוואטסאפ */
 (function () {
   'use strict';
   if (window.__lia) return; window.__lia = 1;
@@ -62,9 +62,9 @@
   };
 
   var root = d.createElement('div'); root.id = 'lia';
-  root.innerHTML = '<span id="liaTip" role="button" tabindex="-1">✨ ליה · נציגת AI</span><button id="liaBtn" type="button" aria-label="צ\'אט עם ליה, נציגת ה-AI של לירון מהיר והפצה" aria-haspopup="dialog">' + AV + '<span class="ai">AI</span><span class="dot"></span></button>';
+  root.innerHTML = '<span id="liaTip" role="button" tabindex="-1">✨ ליה · נציגת AI</span><button id="liaBtn" type="button" aria-label="צ\'אט עם ליה, נציגת ה-AI של לירון מהיר לי והפצה" aria-haspopup="dialog">' + AV + '<span class="ai">AI</span><span class="dot"></span></button>';
   var P = d.createElement('div'); P.id = 'liaP'; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'צ\'אט עם ליה, נציגת AI'); P.setAttribute('data-keep', '');
-  P.innerHTML = '<div class="lia-h"><span class="lia-av" id="liaAv">' + AV + '</span><div class="lia-t"><b>ליה · נציגת AI</b><small><i></i>לירון מהיר והפצה · זמינה 24/7</small></div>' +
+  P.innerHTML = '<div class="lia-h"><span class="lia-av" id="liaAv">' + AV + '</span><div class="lia-t"><b>ליה · נציגת AI</b><small><i></i>לירון מהיר לי והפצה · זמינה 24/7</small></div>' +
     (SR && TTS ? '<button class="lia-ib" id="liaCall" type="button" aria-label="שיחה קולית עם ליה" title="שיחה קולית">' + I.call + '</button>' : '') +
     (TTS ? '<button class="lia-ib" id="liaSpk" type="button" aria-pressed="' + speakOn + '" aria-label="הקראת התשובות בקול" title="הקראה בקול">' + I.spk + '</button>' : '') +
     '<button class="lia-ib" id="liaNew" type="button" aria-label="שיחה חדשה" title="שיחה חדשה">' + I.new + '</button><button class="lia-ib" id="liaX" type="button" aria-label="סגירה">' + I.x + '</button></div>' +
@@ -79,7 +79,7 @@
 
   var B, In, Go, Ch, Mic, Av;
   var CHIPS = [['💰 כמה עולה משלוח?', 'כמה עולה משלוח?'], ['📦 איפה המשלוח שלי?', 'אני רוצה לבדוק איפה המשלוח שלי'], ['🏦 בנק משלוחים ומבצעים', 'מה יש בבנק המשלוחים ומה המבצע?'], ['🚚 איך מזמינים?', 'איך מזמינים משלוח?'], ['📞 שיחזרו אליי', 'אני רוצה שלירון יחזור אליי']];
-  var HELLO = 'היי! אני ליה, הנציגה הדיגיטלית (AI) של לירון מהיר והפצה 💜\nאפשר לשאול אותי על מחירים, אזורי חלוקה, מעקב אחרי משלוח, בנק משלוחים ואיך מזמינים. אפשר גם לדבר איתי בקול 🎙️';
+  var HELLO = 'היי! אני ליה, הנציגה הדיגיטלית (AI) של לירון מהיר לי והפצה 💜\nאפשר לשאול אותי על מחירים, אזורי חלוקה, מעקב אחרי משלוח, בנק משלוחים ואיך מזמינים. אפשר גם לדבר איתי בקול 🎙️';
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fmt(t) {
