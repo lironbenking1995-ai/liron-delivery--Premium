@@ -382,6 +382,45 @@ function frame(now){var T=(now-t0)/1000;if(gl){gl.viewport(0,0,600,600);gl.clear
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}).observe(dc);else{vis=true;requestAnimationFrame(frame)}
 frame(t0+4000);})();</script>
 </section>
+<section class="pag" id="aiagent" aria-labelledby="paT"><style>
+.pag{padding:80px 0}.pag .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.pag-g{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center}
+.pag-k{display:inline-block;font:800 .85rem Heebo,Arial,sans-serif;color:#5fe3ff;letter-spacing:.04em;margin-bottom:8px}
+.pag h2{margin:0 0 14px;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;color:#fff}
+.pag h2 span{background:linear-gradient(100deg,#8b5cf6,#3b9bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pag-t p{color:#b8c3e3;line-height:1.75;font-size:1.05rem;margin:0 0 14px}
+.pag-t ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;color:#dfe6ff}
+.pag-t li::before{content:"✦";color:#8b9dff;margin-inline-end:10px}
+.pag-st{position:relative;min-height:560px;border-radius:28px;overflow:hidden;background:#000;border:1px solid #ffffff1a;box-shadow:0 30px 80px #000a,0 0 0 1px #5b5bff22;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px}
+.pag-st.pa-nogl::before{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:120px;color:#ffffff22}
+.pag-cap{position:absolute;top:16px;inset-inline:16px;display:flex;justify-content:space-between;align-items:center;font:700 .85rem Heebo,Arial,sans-serif;color:#cfd8ff;pointer-events:none;z-index:1}
+.pag-cap b{color:#fff;font-size:1rem}.pag-cap i{font-style:normal;color:#ffffff80}
+.pag-ch{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%;padding:6px;border-radius:18px;border:1px solid #ffffff1a;background:#ffffff0d;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pag-ch button{border:0;background:transparent;color:#ffffffa0!important;font:700 .82rem Heebo,Arial,sans-serif;padding:7px 12px;border-radius:12px;cursor:pointer;transition:background .2s,color .2s}
+.pag-ch button:hover{color:#fff!important}.pag-ch button[aria-checked=true]{background:#ffffff26;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff33}
+.pag-ch button:focus-visible{outline:2px solid #5fe3ff;outline-offset:1px}
+@media(max-width:900px){.pag-g{grid-template-columns:1fr}.pag-st{min-height:480px}}
+</style><div class="wrap"><div class="pag-g">
+ <div class="pag-t rv">
+  <span class="pag-k">נציג AI לאתר</span>
+  <h2 id="paT">נציג שעובד<br><span>גם כשאתם לא</span></h2>
+  <p>אפשר להוסיף לאתר שלכם נציג AI שעונה ללקוחות, נותן הצעת מחיר, מקבל פרטים ומעביר אליכם. הדמות מראה ללקוח מה הנציג עושה ברגע זה: מקשיב, חושב, מחפש או עונה.</p>
+  <ul><li>צ׳אט וגם שיחה קולית בעברית</li><li>מחובר למחירים ולשירותים של העסק</li><li>מעביר לידים לוואטסאפ או לניהול</li></ul>
+  <a class="btn pri" href="#contact" data-go-topic="נציג AI לאתר">אני רוצה נציג AI</a>
+ </div>
+ <div class="pag-st" id="paStage">
+  <div class="pag-cap"><b id="paL">מנוחה</b><i id="paN">עוקב אחרי העכבר</i></div>
+  <div class="pag-ch" role="radiogroup" aria-label="מצב הנציג" id="paCh"></div>
+ </div>
+</div></div>
+<script>(function(){var S=[['idle','מנוחה','עוקב אחרי העכבר'],['listening','מקשיב','הלקוח מקליד'],['thinking','חושב','מכין תשובה'],['voice','שיחה קולית','שומע את הלקוח'],['research','מחפש','מחפש מידע'],['review','סורק','קורא מסמך'],['analyse','מנתח','מחשב מחיר'],['reading','קורא','קורא את ההודעה'],['speaking','מדבר','עונה בקול'],['streaming','שולח','שולח את הפרטים'],['error','שגיאה','משהו השתבש'],['asleep','ממתין','מחוץ לשעות']];
+var d=document,st=d.getElementById('paStage'),ch=d.getElementById('paCh'),L=d.getElementById('paL'),N=d.getElementById('paN'),ag=null,cur='idle',auto=true,ti=0,i=0;
+S.forEach(function(s){var b=d.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.s=s[0];b.textContent=s[1];b.setAttribute('aria-checked',s[0]==='idle');b.onclick=function(){auto=false;clearInterval(ti);set(s[0])};ch.appendChild(b)});
+function set(id){cur=id;var s=S.filter(function(x){return x[0]===id})[0];L.textContent=s[1];N.textContent=s[2];[].forEach.call(ch.children,function(b){b.setAttribute('aria-checked',b.dataset.s===id)});if(ag)ag.setState(id)}
+function go(){if(ag||!window.ParticleAgent)return;ag=window.ParticleAgent.mount(st,{state:cur});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ti=setInterval(function(){if(!auto)return;i=(i+1)%S.length;if(S[i][0]==='error')i++;set(S[i][0])},4200)}
+function load(){if(window.ParticleAgent)return go();var s=d.createElement('script');s.src='/assets/particle-agent.js?v=1';s.onload=go;d.body.appendChild(s)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'400px'});io.observe(st)}else load()})();</script>
+</section>
 <section class="wk" id="work" aria-labelledby="wkT">
  <div class="wk-head"><span class="wk-k">Selected Work</span><h2 id="wkT">פרויקטים שבנינו</h2></div>
  <div class="wk-stage" id="wkStage" aria-roledescription="קרוסלה" aria-label="פרויקטים">
