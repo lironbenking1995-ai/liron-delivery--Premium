@@ -1786,6 +1786,20 @@ export default async (req, context) => {
       const loc = o.assignedTo ? await locOf(s, o.assignedTo) : null;
       return json(200, { order: o, courier: c ? { ...pubCourier(c), loc } : null });
     }
+    if (a === 'admin-board') {
+      // מסך הזמנות חי: רק מה שפעיל + מה שנמסר/בוטל היום, ורשימת שליחים קלה
+      const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+      const today = t => t && new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date(t)) === day;
+      const last = o => (o.history || []).slice(-1)[0] || {};
+      const orders = (await readOrders(s, 400)).filter(o => ['new', 'assigned', 'picked', 'transit'].includes(o.status) || today(last(o).at)).map(o => ({
+        id: o.id, status: o.status, createdAt: o.createdAt, at: last(o).at || o.createdAt, kind: (o.pkg && o.pkg.kind) || '', qty: (o.pkg && o.pkg.qty) || 1, size: (o.pkg && o.pkg.size) || '',
+        from: { city: o.from && o.from.city, street: o.from && o.from.street }, to: { city: o.to && o.to.city, street: o.to && o.to.street },
+        name: (o.customer && o.customer.name) || '', phone: (o.customer && o.customer.phone) || '', total: o.price && o.price.total, paid: !!(o.pay && o.pay.paid), method: o.pay && o.pay.method,
+        assignedTo: o.assignedTo || null, courierName: o.courierName || null, slot: o.slot || null, rushAck: !!o.rushAck, note: o.adminNote || '', src: o.src || '' }));
+      const all = [MAIN(), ...(await envCouriersLive(s)).map(pubCourier), ...(await getCouriers(s)).filter(c => c.active !== false).map(pubCourier)];
+      const couriers = await Promise.all(all.map(async c => { const l = await locOf(s, c.id); return { id: c.id, name: c.name, live: !!(l && Date.now() - l.at < 10 * 60e3) }; }));
+      return json(200, { orders, couriers, at: Date.now() });
+    }
     if (a === 'admin-list') {
       const orders = (await readOrders(s, 1000)).map(slim);
       const list = await getCouriers(s);
