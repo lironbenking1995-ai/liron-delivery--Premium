@@ -149,12 +149,27 @@ h1 span{color:#7e6200}
 .cpm{min-height:20px;margin:6px 2px 0;font-size:.9rem;font-weight:700}.cpm.ok{color:#1a7f45}.cpm.bad{color:#c62828}
 #pList li.disc span:last-child{color:#1a7f45;font-weight:800}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.slday,.sltm{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
-.slday button,.sltm button{flex:none;min-height:46px;min-width:70px;padding:6px 12px;border-radius:14px;border:1.5px solid #0000001a;background:#fff;color:#1d1d1f;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;line-height:1.2}
-.slday button small,.sltm button small{display:block;font-weight:600;font-size:.75rem;color:#6e6e73}
-.slday button[aria-checked=true],.sltm button[aria-checked=true]{background:#fff7d6;border-color:#e3a700}
-.sltm button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
-.slday button:focus-visible,.sltm button:focus-visible{outline:3px solid #1d1d1f;outline-offset:2px}
+.slc{display:grid;grid-template-columns:1fr 190px;border:1.5px solid #e5e5ea;border-radius:18px;overflow:hidden;background:#fff}
+.slcal{padding:16px}.slcap{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.slcap b{font-size:1.05rem}
+.slnav{width:38px;height:38px;border-radius:12px;border:1.5px solid #e5e5ea;background:#fff;font:800 1.3rem/1 Heebo,Arial,sans-serif;cursor:pointer;color:#1d1d1f}.slnav:disabled{opacity:.3;cursor:default}
+.slgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.slgrid .wd{font-size:.78rem;color:#6e6e73;font-weight:700;padding:4px 0}
+.slgrid button{aspect-ratio:1;max-height:48px;width:100%;border-radius:12px;border:0;background:transparent;font:700 1rem Heebo,Arial,sans-serif;color:#1d1d1f;cursor:pointer}
+.slgrid button:hover:not(:disabled){background:#f2f2f7}.slgrid button.td{box-shadow:inset 0 0 0 1.5px #c7c7cc}
+.slgrid button[aria-selected=true]{background:#1d1d1f;color:#fff}
+.slgrid button:disabled{color:#c7c7cc;cursor:default}.slgrid button.full{text-decoration:line-through;color:#aeaeb2}
+.sltm{display:flex;flex-direction:column;gap:8px;padding:16px;border-inline-start:1.5px solid #e5e5ea;max-height:380px;overflow-y:auto;scrollbar-width:none}.sltm::-webkit-scrollbar{display:none}
+.sltm button{min-height:44px;border-radius:12px;border:1.5px solid #e5e5ea;background:#fff;font:700 .95rem Heebo,Arial,sans-serif;cursor:pointer;color:#1d1d1f;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.sltm button small{font-weight:600;font-size:.72rem;color:#6e6e73}
+.sltm button[aria-checked=true]{background:#1d1d1f;border-color:#1d1d1f;color:#fff}.sltm button[aria-checked=true] small{color:#d1d1d6}
+.sltm button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}.sltm .emp{color:#6e6e73;font-size:.88rem;margin:6px 0}
+.slft{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}.slft p{flex:1;margin:0;font-size:.95rem;min-width:200px}.slft p b{font-weight:800}
+.slfast{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #e5e5ea;background:#fff;font:800 .9rem Heebo,Arial,sans-serif;cursor:pointer;color:#1d1d1f}.slfast[aria-pressed=true]{background:#fff7d6;border-color:#e3a700}
+.slgrid button:focus-visible,.sltm button:focus-visible,.slnav:focus-visible,.slfast:focus-visible{outline:3px solid #1d1d1f;outline-offset:2px}
+#sSlot .slgrid button:disabled{color:#8e8e9380!important;opacity:.55}#sSlot .slgrid button.full{color:#ff8a8a!important;opacity:.7}
+#sSlot .slgrid button[aria-selected=true],#sSlot .sltm button[aria-checked=true]{background:linear-gradient(135deg,#5b5bff,#3b9bff)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 18px #5b5bff55}
+#sSlot .sltm button[aria-checked=true] small{color:#e6ecff!important}#sSlot .slgrid button.td{box-shadow:inset 0 0 0 1.5px #5fa8ff}
+@media(max-width:640px){.slc{grid-template-columns:1fr}.sltm{border-inline-start:0;border-top:1.5px solid #e5e5ea;max-height:260px}}
 </style>
 <style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><style id="colorful">:root{--a1:#0a84ff;--a2:#9b51e0;--t1:#0055c4;--t2:#6a1fc4;--tint:#f2f6ff}
 body{background:radial-gradient(70% 40% at 95% 0%,color-mix(in srgb,var(--a1) 16%,transparent),transparent 70%) no-repeat,radial-gradient(60% 35% at 0% 60%,color-mix(in srgb,var(--a2) 12%,transparent),transparent 70%) no-repeat,var(--tint)!important}
@@ -248,8 +263,14 @@ section.hero,.stage{overflow-x:clip}
 
   <section class="card" id="sSlot" data-name="שעת איסוף" hidden>
     <h2><span class="n">🕒</span>מתי לאסוף?<small>(לא חובה)</small></h2>
-    <div class="slday" id="slDays" role="radiogroup" aria-label="יום איסוף"></div>
-    <div class="sltm" id="slTimes" role="radiogroup" aria-label="שעת איסוף"></div>
+    <div class="slc">
+      <div class="slcal">
+        <div class="slcap"><button type="button" class="slnav" id="slPrev" aria-label="חודש קודם">›</button><b id="slMon"></b><button type="button" class="slnav" id="slNext" aria-label="חודש הבא">‹</button></div>
+        <div class="slgrid" id="slDays" role="grid" aria-label="יום איסוף"></div>
+      </div>
+      <div class="sltm" id="slTimes" role="radiogroup" aria-label="שעת איסוף"></div>
+    </div>
+    <div class="slft"><p id="slSum"></p><button type="button" class="slfast" id="slFast" aria-pressed="true">⚡ כמה שיותר מהר</button></div>
     <p class="note" id="slNote">בלי בחירה, נאסוף כמה שיותר מהר לפי סוג המשלוח.</p>
   </section>
 
@@ -458,17 +479,29 @@ $('cpBtn').addEventListener('click',function(){var code=$('cpIn').value.trim(),b
   .catch(function(e){S.cp=null;m.textContent=e.message||'הקופון לא תקין';m.className='cpm bad';render()}).then(function(){b.disabled=false})});
 $('cpIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('cpBtn').click()}});
 // --- תורים: שעת איסוף
-var SL={date:null};var DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+var SL={date:null,days:[],m:null,j:null};var DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],DL=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 function dLabel(d){var x=new Date(d+'T12:00:00'),t=new Date();t.setHours(12,0,0,0);var diff=Math.round((x-t)/864e5);return {top:diff===0?'היום':diff===1?'מחר':'יום '+DN[x.getDay()],sub:d.slice(8)+'/'+d.slice(5,7)}}
+function dLong(d){var x=new Date(d+'T12:00:00');return 'יום '+DL[x.getDay()]+', '+x.getDate()+' ב'+MN[x.getMonth()]}
+function iso(y,m,dd){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0')}
+function drawCal(){var G=$('slDays');G.textContent='';var m=SL.m,y=+m.slice(0,4),mo=+m.slice(5,7)-1;$('slMon').textContent=MN[mo]+' '+y;
+  DN.forEach(function(n){var w=document.createElement('span');w.className='wd';w.textContent=n.replace('׳','');w.setAttribute('aria-hidden','true');G.appendChild(w)});
+  var first=new Date(y,mo,1).getDay(),len=new Date(y,mo+1,0).getDate(),today=new Date(),td=iso(today.getFullYear(),today.getMonth(),today.getDate()),last=SL.days[SL.days.length-1]||td;
+  for(var i=0;i<first;i++)G.appendChild(document.createElement('span'));
+  for(var dd=1;dd<=len;dd++){var d=iso(y,mo,dd),b=document.createElement('button');b.type='button';b.textContent=dd;var ok=SL.days.indexOf(d)>-1;b.disabled=!ok;if(!ok&&d>=td&&d<=last)b.classList.add('full');if(d===td)b.classList.add('td');
+    b.setAttribute('aria-label',dLong(d)+(ok?'':' · לא זמין'));b.setAttribute('aria-selected',String(d===SL.date));(function(d){b.onclick=function(){loadSlots(d)}})(d);G.appendChild(b)}
+  var mins=(SL.days[0]||td).slice(0,7),maxs=last.slice(0,7);$('slPrev').disabled=m<=mins;$('slNext').disabled=m>=maxs}
+function shiftM(k){var y=+SL.m.slice(0,4),mo=+SL.m.slice(5,7)-1+k;var x=new Date(y,mo,1);SL.m=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');drawCal()}
+$('slPrev').onclick=function(){shiftM(-1)};$('slNext').onclick=function(){shiftM(1)};
+$('slFast').onclick=function(){S.slot=null;loadSlots(SL.date);render()};
+function slSum(){var P=$('slSum');P.textContent='';if(S.slot){P.appendChild(document.createTextNode('✓ האיסוף נקבע ל'));var b=document.createElement('b');b.textContent=dLong(S.slot.d);P.appendChild(b);P.appendChild(document.createTextNode(' בין השעות '));var t=document.createElement('b');t.innerHTML='<bdi dir="ltr">'+S.slot.t+'–'+S.slot.end+'</bdi>';P.appendChild(t);P.appendChild(document.createTextNode('.'))}else P.textContent='בחרו יום ושעה לאיסוף, או השאירו "כמה שיותר מהר".';$('slFast').setAttribute('aria-pressed',String(!S.slot));$('slNote').textContent=S.slot?'':'בלי בחירה, נאסוף כמה שיותר מהר לפי סוג המשלוח.';$('slNote').hidden=!!S.slot}
 function loadSlots(d){fetch(API+'?a=slots'+(d?'&d='+d:''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j.on||!j.days||!j.days.length){$('sSlot').hidden=true;S.slot=null;return}
-  $('sSlot').hidden=false;SL.date=j.date;var D=$('slDays');D.textContent='';
-  j.days.forEach(function(d){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');var l=dLabel(d);b.innerHTML=l.top+'<small>'+l.sub+'</small>';b.setAttribute('aria-checked',String(d===j.date));b.onclick=function(){loadSlots(d)};D.appendChild(b)});
-  var T=$('slTimes');T.textContent='';var any=0;
-  var f=document.createElement('button');f.type='button';f.setAttribute('role','radio');f.innerHTML='כמה שיותר<small>מהר</small>';f.setAttribute('aria-checked',String(!S.slot));f.onclick=function(){S.slot=null;loadSlots(SL.date);render()};T.appendChild(f);
-  j.slots.forEach(function(s){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.innerHTML='<bdi dir="ltr">'+s.t+'–'+s.end+'</bdi><small>'+(s.left>0?(s.left<=1?'מקום אחרון':'פנוי'):'מלא')+'</small>';b.disabled=s.left<1;if(s.left>0)any++;
+  $('sSlot').hidden=false;SL.date=j.date;SL.days=j.days;if(!SL.m||d)SL.m=(j.date||j.days[0]).slice(0,7);drawCal();
+  var T=$('slTimes');T.textContent='';
+  if(!j.slots.length){var e=document.createElement('p');e.className='emp';e.textContent='אין שעות פנויות ביום הזה';T.appendChild(e)}
+  j.slots.forEach(function(s){var b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.innerHTML='<bdi dir="ltr">'+s.t+'–'+s.end+'</bdi><small>'+(s.left>0?(s.left<=1?'מקום אחרון':'פנוי'):'מלא')+'</small>';b.disabled=s.left<1;
     var on=S.slot&&S.slot.d===j.date&&S.slot.t===s.t;b.setAttribute('aria-checked',String(!!on));
-    b.onclick=function(){var l=dLabel(j.date);S.slot={d:j.date,t:s.t,label:l.top+' '+l.sub+' · '+s.t+'–'+s.end};loadSlots(j.date);render()};T.appendChild(b)});
-  $('slNote').textContent=S.slot?'✓ נאסוף '+S.slot.label.replace(/(\d\d:\d\d)–(\d\d:\d\d)/,'\u2066$1–$2\u2069'):'בלי בחירה, נאסוף כמה שיותר מהר לפי סוג המשלוח.';
+    b.onclick=function(){var l=dLabel(j.date);S.slot={d:j.date,t:s.t,end:s.end,label:l.top+' '+l.sub+' · '+s.t+'–'+s.end};loadSlots(j.date);render()};T.appendChild(b)});
+  slSum();
 }).catch(function(){$('sSlot').hidden=true})}
 loadSlots();
 if(/[?&]pay=failed/.test(location.search))err('התשלום באשראי לא הושלם ולא חויבתם. אפשר לנסות שוב, או לבחור bit או וואטסאפ.');
