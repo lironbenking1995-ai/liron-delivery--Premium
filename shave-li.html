@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>שווה לי: האפליקציה שעושה חיים קלים לשליח | לירון מהיר לי והפצה</title>
-<meta name="description" content="חדש! שווה לי, אפליקציה לשליחים: מסלול מכל המשלוחים בלחיצה, ציור אזור, סורק ברקודים וניווט. 50 ₪ חד-פעמי. השאירו פרטים או שלחו וואטסאפ.">
+<title>שווה לי: האפליקציה לשליחי וולט שאומרת אם המשלוח שווה | לירון מהיר לי והפצה</title>
+<meta name="description" content="חדש! שווה לי, אפליקציה לשליחי וולט בלבד: מזהה כל משלוח ואומרת אם שווה לקחת אותו או לא. 50 ₪ חד-פעמי. השאירו פרטים או שלחו וואטסאפ.">
 <link rel="canonical" href="https://www.liron-delivery.com/shave-li.html">
-<meta property="og:title" content="שווה לי: האפליקציה שעושה חיים קלים לשליח"><meta property="og:description" content="מסלול חכם, סורק, ניווט וסטטוסים במקום אחד. 50 ₪ חד-פעמי."><meta property="og:image" content="https://www.liron-delivery.com/lm-proof-2.webp"><meta property="og:type" content="website">
+<meta property="og:title" content="שווה לי: שווה לקחת את המשלוח או לא?"><meta property="og:description" content="אפליקציה לשליחי וולט שמזהה משלוחים ואומרת אם הם שווים. 50 ₪ חד-פעמי."><meta property="og:image" content="https://www.liron-delivery.com/liron-logo.webp?v=2"><meta property="og:type" content="website">
 <meta name="theme-color" content="#070d1f"><link rel="icon" href="/liron-logo.webp?v=2"><link rel="manifest" href="/manifest.json">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070d1f;color:#e7ecff;font:400 17px/1.7 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
@@ -30,6 +30,15 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#ffe066,#f6b800);-webk
 .ph{position:relative;justify-self:center;width:min(330px,82vw);aspect-ratio:600/1100;border-radius:42px;padding:10px;background:linear-gradient(160deg,#2a3d6b,#0b1430);box-shadow:0 40px 90px #000c,0 0 0 1px #ffffff1a;transform:rotate(-3deg)}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:32px}
 .ph2{position:absolute;width:62%;bottom:-6%;left:-28%;transform:rotate(8deg);border-radius:28px;padding:7px;background:#0b1430;box-shadow:0 30px 60px #000c,0 0 0 1px #ffffff1a}.ph2 img{border-radius:22px;aspect-ratio:600/1100;height:auto}
+.mk{position:relative;justify-self:center;width:min(380px,90vw);display:grid;gap:16px}
+.oc{padding:18px 18px 16px;border-radius:22px;background:#0f1a38;border:1px solid #2a3d6b;box-shadow:0 26px 60px #000a;animation:fl 5s ease-in-out infinite}
+.oc.no{transform:rotate(2deg) translateX(-14px);animation-delay:-2.5s;opacity:.92}.oc.yes{transform:rotate(-2deg) translateX(10px)}
+@keyframes fl{50%{translate:0 -6px}}
+.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.oh span{font-weight:800;color:#fff}.oh em{font-style:normal;font-weight:900;padding:6px 12px;border-radius:99px;font-size:.92rem}
+.yes .oh em{background:#34c38f22;color:#4ee0a6;box-shadow:inset 0 0 0 1.5px #34c38f88}.no .oh em{background:#ff5c5c1f;color:#ff8a8a;box-shadow:inset 0 0 0 1.5px #ff5c5c77}
+.od{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.od small{display:block;color:#8ea2d3;font-size:.75rem}.od b{color:#fff;font-size:1.05rem}
+.ob{height:7px;border-radius:9px;background:#ffffff14;margin-top:14px;overflow:hidden}.ob i{display:block;height:100%;border-radius:9px;margin-inline-start:auto}.yes .ob i{background:linear-gradient(270deg,#34c38f,#7af0c0)}.no .ob i{background:linear-gradient(270deg,#ff5c5c,#ff9a7a)}
+.mk-n{margin:0;text-align:center;color:#8ea2d3;font-size:.8rem}
 section{padding:56px 0}h2{margin:0 0 8px;font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:900;color:#fff;line-height:1.15}.k{display:block;color:#f6d24a;font-weight:800;font-size:.9rem;margin-bottom:6px}.sec-p{color:#a9b7da;margin:0 0 26px;max-width:640px}
 .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .f{padding:22px;border-radius:22px;background:linear-gradient(170deg,#0f1a38,#0a1229);border:1px solid #22345e;transition:transform .25s,border-color .25s}.f:hover{transform:translateY(-4px);border-color:#3b5bff88}
@@ -59,33 +68,31 @@ footer{padding:30px 0 110px;color:#8ea2d3;font-size:.88rem;border-top:1px solid 
   <span class="new">חדש!! <span aria-hidden="true">✦</span></span>
   <h1>אפליקציה<br><em>שווה לי</em></h1>
   <p class="sub">האפליקציה שעושה חיים קלים לוולטר</p>
-  <p class="lead">כל המשלוחים של היום על מפה אחת, מסלול מסודר בלחיצה אחת, ניווט לכל כתובת וסורק ברקודים. פחות סיבובים, יותר משלוחים, יותר כסף בסוף היום.</p>
+  <p class="lead">מגיע משלוח? האפליקציה מזהה אותו ואומרת לכם מיד אם שווה לקחת אותו או לא. בלי לחשב בראש, בלי לקחת משלוחים שלא משתלמים. מיועדת לשליחי וולט בלבד.</p>
   <div class="cta"><a class="btn y" href="#lead">השאירו פרטים ונחזור</a><a class="btn g wa" href="https://wa.me/972525068475" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>הודעה בוואטסאפ</a></div>
   <div class="price"><b><bdi dir="ltr">50 <small>₪</small></bdi></b><div><span>חד-פעמי. בלי מנוי ובלי חיובים חודשיים</span><i>כרגע לאנדרואיד. בהמשך גם ב-App Store וב-Google Play, לפי הביקוש</i></div></div>
  </div>
- <div class="ph"><img src="/lm-proof-2.webp" alt="מסך האפליקציה: מסלול ממוספר של 22 עצירות על מפת אשקלון" width="600" height="1100" fetchpriority="high"><div class="ph2"><img src="/lm-proof-1.webp" alt="מסך האפליקציה: עשרות נקודות מסירה, 46 נמסרו" width="600" height="1100" loading="lazy"></div></div>
-</div></section>
-
-<section id="features"><div class="w">
- <span class="k">מה יש באפליקציה</span><h2>כל מה שצריך ליום חלוקה, במסך אחד</h2><p class="sec-p">נבנתה מתוך ימי עבודה אמיתיים בשטח, בשביל שליחים שרוצים לסיים מהר ובלי בלגן.</p>
- <div class="fg">
-  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>מסלול מהכל בלחיצה</h3><p>האפליקציה מסדרת את כל העצירות במסלול הכי קצר, עם נקודת התחלה ונקודת סיום.</p></article>
-  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>ציור אזור</h3><p>מסמנים אזור על המפה עם האצבע, ומקבלים מסלול רק למשלוחים שבתוכו.</p></article>
-  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></div><h3>סורק ברקודים</h3><p>סורקים את החבילה במצלמה, והיא נכנסת לרשימה בלי להקליד.</p></article>
-  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8z"/></svg></div><h3>ניווט לכל עצירה</h3><p>לחיצה אחת פותחת ניווט ב-Waze או ב-Google Maps לעצירה הבאה.</p></article>
-  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>סטטוסים ברורים</h3><p>פעילים, במסלול, נכשלו ונמסרו. רואים בכל רגע כמה נשאר וכמה כבר סיימתם.</p></article>
-  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>חיפוש משלוחים</h3><p>מוצאים כל כתובת או חבילה ברשימה תוך שנייה, גם באמצע הקו.</p></article>
+ <div class="mk" aria-label="המחשה של האפליקציה" role="img">
+  <div class="oc yes"><div class="oh"><span>משלוח חדש</span><em>✓ שווה לקחת</em></div><div class="od"><div><small>מרחק</small><b>2.4 ק"מ</b></div><div><small>תשלום</small><b dir="ltr">₪26</b></div><div><small>זמן משוער</small><b>14 דק׳</b></div></div><div class="ob"><i style="width:86%"></i></div></div>
+  <div class="oc no"><div class="oh"><span>משלוח חדש</span><em>✗ לא שווה</em></div><div class="od"><div><small>מרחק</small><b>8.1 ק"מ</b></div><div><small>תשלום</small><b dir="ltr">₪19</b></div><div><small>זמן משוער</small><b>38 דק׳</b></div></div><div class="ob"><i style="width:24%"></i></div></div>
+  <p class="mk-n">המחשה בלבד. המספרים לדוגמה.</p>
  </div>
 </div></section>
 
-<section id="shots"><div class="w">
- <span class="k">ככה זה נראה</span><h2>צילומי מסך מהשטח</h2><p class="sec-p">צילומים אמיתיים מימי חלוקה באשקלון.</p>
- <div class="shots"><figure><img src="/lm-proof-1.webp" alt="מפת אשקלון עם נקודות מסירה ירוקות, 46 נמסרו" width="600" height="1100" loading="lazy"><figcaption>46 נמסרו ביום אחד</figcaption></figure><figure><img src="/lm-proof-2.webp" alt="מסלול ממוספר של 22 עצירות" width="600" height="1100" loading="lazy"><figcaption>מסלול של 22 עצירות בלחיצה</figcaption></figure></div>
+<section id="features"><div class="w">
+ <span class="k">מה האפליקציה עושה</span><h2>יודעים תוך שנייה אם שווה לקחת</h2><p class="sec-p">נבנתה על ידי שליח, בשביל שליחי וולט שרוצים להרוויח יותר מכל שעה על הכביש.</p>
+ <div class="fg">
+  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>מזהה כל משלוח</h3><p>כשמגיעה הצעת משלוח, האפליקציה מזהה אותה לבד.</p></article>
+  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>שווה או לא שווה</h3><p>תשובה ברורה על המסך: שווה לקחת, או עדיף לוותר ולחכות למשלוח הבא.</p></article>
+  <article class="f"><div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>יותר כסף לשעה</h3><p>פחות משלוחים ארוכים שלא משתלמים, יותר זמן למשלוחים ששווים.</p></article>
+ </div>
 </div></section>
+
+
 
 <section id="how"><div class="w">
  <span class="k">איך מקבלים</span><h2>3 צעדים ואתם בפנים</h2>
- <div class="steps"><div class="st"><h3>פונים אלינו</h3><p>משאירים פרטים בטופס למטה או שולחים הודעה בוואטסאפ.</p></div><div class="st"><h3>משלמים 50 ₪</h3><p>תשלום חד-פעמי אחד. בלי מנוי ובלי הפתעות.</p></div><div class="st"><h3>מתקינים ויוצאים לקו</h3><p>מקבלים קישור להתקנה בטלפון, ואם צריך נעזור בהתקנה.</p></div></div>
+ <div class="steps"><div class="st"><h3>פונים אלינו</h3><p>משאירים פרטים בטופס למטה או שולחים הודעה בוואטסאפ.</p></div><div class="st"><h3>משלמים 50 ₪</h3><p>תשלום חד-פעמי אחד. בלי מנוי ובלי הפתעות.</p></div><div class="st"><h3>מתקינים ויוצאים לקו</h3><p>מקבלים קישור להתקנה בטלפון, ואם צריך נעזור בהתקנה. מהמשלוח הבא כבר יודעים אם הוא שווה.</p></div></div>
  <div class="soon"><span>📱 עכשיו: אנדרואיד</span><span>🍎 בהמשך: App Store</span><span>▶️ בהמשך: Google Play</span></div>
 </div></section>
 
@@ -93,7 +100,7 @@ footer{padding:30px 0 110px;color:#8ea2d3;font-size:.88rem;border-top:1px solid 
  <form class="lf" id="lf" novalidate>
   <span class="k">ממליצים בחום</span><h2>רוצים את האפליקציה?</h2><p class="sec-p">השאירו פרטים ונחזור אליכם, או שלחו הודעה בוואטסאפ.</p>
   <div class="row"><label><span>שם</span><input id="fN" maxlength="60" autocomplete="name" required></label><label><span>נייד</span><input id="fP" type="tel" inputmode="tel" maxlength="14" autocomplete="tel" dir="ltr" required></label></div>
-  <label><span>הודעה <small>(לא חובה)</small></span><textarea id="fM" maxlength="500" placeholder="למשל: אני שליח וולט בבאר שבע, כמה משלוחים ביום…"></textarea></label>
+  <label><span>הודעה <small>(לא חובה)</small></span><textarea id="fM" maxlength="500" placeholder="למשל: אני שליח וולט באשקלון, רוצה לשמוע עוד…"></textarea></label>
   <input id="fH" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn y" type="submit" id="fGo" style="width:100%">שליחת פרטים</button>
   <p class="msg" id="fMsg" role="status" aria-live="polite"></p>
@@ -106,11 +113,11 @@ footer{padding:30px 0 110px;color:#8ea2d3;font-size:.88rem;border-top:1px solid 
  <h2>שאלות נפוצות</h2>
  <details><summary>כמה זה עולה?</summary><p>50 ₪ בתשלום חד-פעמי. אין מנוי חודשי.</p></details>
  <details><summary>יש גרסה לאייפון?</summary><p>כרגע האפליקציה זמינה לאנדרואיד. גרסה ל-App Store ול-Google Play תגיע בהמשך, לפי הביקוש. השאירו פרטים ונעדכן אתכם.</p></details>
- <details><summary>זה מתאים רק לשליחי וולט?</summary><p>היא נבנתה בשביל שליחים שמחלקים הרבה עצירות ביום, ומתאימה לכל שליח שרוצה לסדר את הקו שלו.</p></details>
+ <details><summary>זה מתאים רק לשליחי וולט?</summary><p>כן. האפליקציה בנויה לשליחי וולט בלבד, ולא מתאימה לחברות משלוחים אחרות.</p></details><details><summary>מה האפליקציה עושה בדיוק?</summary><p>היא מזהה משלוחים שמגיעים אליכם ואומרת אם שווה לקחת אותם או לא, כדי שתחליטו מהר ותרוויחו יותר.</p></details>
  <details><summary>איך מקבלים את האפליקציה אחרי התשלום?</summary><p>שולחים לכם קישור להתקנה ישירות לטלפון. אם משהו לא מסתדר, נעזור בוואטסאפ.</p></details>
 </div></section>
 </main>
-<footer><div class="w"><p>שווה לי היא אפליקציה של לירון מהיר לי והפצה. האפליקציה אינה של Wolt ואינה קשורה לחברת Wolt. השם Wolt מוזכר רק כדי לתאר למי היא מתאימה.</p><p><a href="/">לאתר הראשי</a> · <a href="/terms.html">תקנון</a> · <a href="/privacy.html">פרטיות</a> · <a href="/accessibility.html">נגישות</a></p></div></footer>
+<footer><div class="w"><p>שווה לי היא אפליקציה של לירון מהיר לי והפצה. האפליקציה אינה של Wolt ואינה קשורה לחברת Wolt. השם Wolt מוזכר רק כדי לתאר למי היא מתאימה. ההחלטה אם לקחת משלוח נשארת שלכם.</p><p><a href="/">לאתר הראשי</a> · <a href="/terms.html">תקנון</a> · <a href="/privacy.html">פרטיות</a> · <a href="/accessibility.html">נגישות</a></p></div></footer>
 <div class="fab"><a class="btn y" href="#lead">השארת פרטים</a><a class="btn g wa" href="https://wa.me/972525068475" target="_blank" rel="noopener">וואטסאפ</a></div>
 <script>(function(){var T='שלום, אני רוצה לשמוע על אפליקציית "שווה לי" (50 ₪)';document.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/972525068475?text='+encodeURIComponent(T)});
 var f=document.getElementById('lf'),m=document.getElementById('fMsg'),g=document.getElementById('fGo');function say(t,ok){m.textContent=t;m.className='msg '+(ok?'ok':'er')}
