@@ -1668,6 +1668,52 @@ f.onsubmit=function(e){e.preventDefault();var n=d.getElementById('ldN').value.tr
 .fx-pay-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(30,144,255,.14);border:1px solid rgba(56,200,255,.5);color:#38c8ff;flex:none;box-shadow:0 0 20px rgba(30,144,255,.4)}.fx-pay-ic svg{width:34px;height:34px}
 .fx-pay-t{flex:1 1 260px;min-width:0}.fx-pay-t h2{margin:0 0 6px;font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900}.fx-pay-t h2 span{color:#38c8ff;text-shadow:0 0 16px rgba(56,200,255,.7)}.fx-pay-t p{margin:0;color:#a9bcd8}
 @media(max-width:600px){.fx-pay-go{flex:1 1 100%;justify-content:center}}</style>
+<section class="hm" id="howmuch" aria-labelledby="hmT"><style>
+.hm{padding:56px 0 20px}.hm-in{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:34px 34px 30px;border-radius:30px;background:#0b1733;border:1px solid #2a3d6b;box-shadow:0 30px 70px #0007}
+.hm h2{margin:0 0 26px;font-size:clamp(2rem,4.5vw,3rem);font-weight:900;color:#fff!important}
+.hm-ab{display:grid;grid-template-columns:1fr 1fr;gap:20px}.hm-ab label{display:block;font-size:1.15rem;font-weight:600;color:#fff!important;margin-bottom:10px}
+.hm-ab input{width:100%;box-sizing:border-box;height:66px;border-radius:14px;border:1.5px solid #34508a;background:#070e22!important;color:#fff!important;font:600 1.35rem Heebo,Arial,sans-serif;padding:0 20px}
+.hm-ab input:focus{outline:none;border-color:#f6d24a;box-shadow:0 0 0 3px #f6d24a33}.hm-ab input.bad{border-color:#ff6b6b}
+.hm-rt{position:relative;margin:34px 0 8px;padding:0 60px}.hm-car{position:relative;height:84px;margin-bottom:6px}
+.hm-car img{position:absolute;top:0;height:84px;width:auto;right:calc(var(--p,0)*1% - 34px);transform:translateX(50%);transition:right .9s cubic-bezier(.3,.8,.2,1);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 62%,transparent 100%)}
+.hm-bar{position:relative;height:10px;border-radius:9px;background:#2a3d6b;overflow:hidden}.hm-bar i{position:absolute;inset-block:0;right:0;width:calc(var(--p,0)*1%);border-radius:9px;background:linear-gradient(270deg,#f6d24a,#ffb300);transition:width .9s cubic-bezier(.3,.8,.2,1)}
+.hm-st{position:relative;height:78px;margin-top:14px}.hm-st span{position:absolute;transform:translateX(50%);white-space:nowrap;font-size:1.05rem;color:#9fb0d6!important;transition:color .3s}
+.hm-st span.on{color:#f6d24a!important;font-weight:800}.hm-st span.pass{color:#e7ecff!important}.hm-st span.lo{top:40px}
+.hm-k{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.hm-k button{text-align:right;padding:20px 22px;border-radius:20px;border:1.5px solid #34508a;background:transparent;cursor:pointer;font-family:Heebo,Arial,sans-serif}
+.hm-k b{display:block;font-size:1.35rem;font-weight:900;color:#fff!important}.hm-k small{display:block;margin-top:6px;font-size:.98rem;color:#a9b7da!important}
+.hm-k button[aria-pressed=true]{border:2.5px solid #f6d24a;padding:19px 21px}.hm-k button[aria-pressed=true] b{color:#f6d24a!important}
+.hm-k button:focus-visible,.hm-go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hm-pr{display:grid;grid-template-columns:1fr auto;gap:10px 40px;align-items:end;margin-top:34px}
+.hm-big{font-size:clamp(2.6rem,6vw,3.8rem);font-weight:900;color:#f6d24a!important;line-height:1}.hm-big small{font-size:.75em}.hm-vat{display:block;color:#a9b7da!important;font-size:1.05rem;margin:8px 0 14px}
+.hm-ln{list-style:none;margin:0;padding:0}.hm-ln li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2a3d6b;font-size:1.1rem;color:#e7ecff!important}
+.hm-go{display:inline-grid;place-items:center;min-width:200px;height:72px;padding:0 30px;border-radius:40px;background:#f6d24a;color:#0b1020!important;font:900 1.35rem Heebo,Arial,sans-serif;text-decoration:none;box-shadow:0 12px 30px #f6d24a33;align-self:center}
+.hm-go:hover{filter:brightness(1.05)}.hm-msg{color:#a9b7da!important;font-size:1rem;margin:6px 0 0}.hm-msg a{color:#f6d24a!important;font-weight:800}
+@media(max-width:760px){.hm-in{padding:24px 18px 22px;border-radius:24px}.hm-ab{grid-template-columns:1fr;gap:14px}.hm-ab input{height:56px;font-size:1.15rem}.hm-rt{padding:0 26px}.hm-car,.hm-car img{height:52px}.hm-car img{right:calc(var(--p,0)*1% - 24px)}.hm-st span{font-size:.85rem}.hm-st{height:64px}.hm-st span.lo{top:32px}.hm-k{grid-template-columns:1fr;gap:10px}.hm-k button{padding:14px 18px}.hm-k button[aria-pressed=true]{padding:13px 17px}.hm-pr{grid-template-columns:1fr}.hm-go{width:100%}}
+@media(prefers-reduced-motion:reduce){.hm-car img,.hm-bar i{transition:none}}
+</style><div class="hm-in">
+ <h2 id="hmT">כמה זה עולה?</h2>
+ <div class="hm-ab"><div><label for="hmF">מאיפה אוספים?</label><input id="hmF" list="lqCities" value="אשקלון" autocomplete="off"></div><div><label for="hmTo">לאן שולחים?</label><input id="hmTo" list="lqCities" value="אשקלון" autocomplete="off"></div></div>
+ <div class="hm-rt" aria-hidden="true"><div class="hm-car"><img src="/fx-car-m.webp?v=3" alt="" loading="lazy" decoding="async"></div><div class="hm-bar"><i></i></div><div class="hm-st" id="hmSt"></div></div>
+ <div class="hm-k" id="hmK"><button type="button" data-v="מהיום למחר" aria-pressed="true"><b>מהיום למחר</b><small>איסוף היום, מסירה עד 24 שעות</small></button><button type="button" data-v="מהיום להיום" aria-pressed="false"><b>מהיום להיום</b><small>מסירה עד 3 שעות מהאיסוף</small></button><button type="button" data-v="ספיישל / שליחות מיידית" aria-pressed="false"><b>שליחות מיידית</b><small>איסוף ומסירה מיד, לפי זמינות שליח</small></button></div>
+ <div class="hm-pr" aria-live="polite"><div><div class="hm-big" id="hmP"></div><span class="hm-vat" id="hmV">כולל מע״מ</span><ul class="hm-ln" id="hmL"></ul><p class="hm-msg" id="hmM" hidden></p></div><a class="hm-go" id="hmGo" href="/order.html">להזמנה</a></div>
+</div>
+<script>(function(){var d=document,$=function(i){return d.getElementById(i)},MAX=53,ST=[['אשקלון',0],['אשדוד',20],['גדרה',35],['רחובות',42],['ראשון לציון',48],['לוד',53]],kind='מהיום למחר',R=null;
+var sw=$('hmSt');ST.forEach(function(s,i){var e=d.createElement('span');e.textContent=s[0];e.style.right=(s[1]/MAX*100)+'%';if(i%2)e.className='lo';sw.appendChild(e)});
+function fmt(n){return (window.__vatM?__vatM(n):String(n))+' ₪'}
+function upd(){if(!window.__lqQuote)return;R=window.__lqQuote($('hmF').value,$('hmTo').value,kind);var C=window.__lqCities||{};
+ var far=R.fc&&R.tc?Math.max(C[R.fc]||0,C[R.tc]||0):0,p=Math.min(100,far/MAX*100);d.querySelector('.hm-rt').style.setProperty('--p',p);
+ [].forEach.call(sw.children,function(e,i){var km=ST[i][1];e.className=(i%2?'lo ':'')+(R.state!=='city'&&Math.abs(km-far)<3?'on':km<far?'pass':'')});
+ var L=$('hmL'),M=$('hmM');L.textContent='';M.hidden=true;['hmF','hmTo'].forEach(function(i){$(i).classList.remove('bad')});
+ if(R.state==='city'){$('hmP').textContent='—';$('hmV').textContent='בחרו יישוב מהרשימה';if(!R.fc&&$('hmF').value)$('hmF').classList.add('bad');if(!R.tc&&$('hmTo').value)$('hmTo').classList.add('bad');return}
+ if(R.state!=='ok'){$('hmP').textContent='בתיאום';$('hmV').textContent=R.why||'';M.innerHTML='שלחו לנו <a href="https://wa.me/972525068475" target="_blank" rel="noopener">בוואטסאפ</a> ונחזור עם מחיר.';M.hidden=false;return}
+ $('hmP').innerHTML='<bdi dir="ltr">'+fmt(R.total)+'</bdi>';$('hmV').textContent='כולל מע״מ';
+ (R.vlines||[]).forEach(function(l){var li=d.createElement('li'),a=d.createElement('span'),b=d.createElement('bdi');a.textContent=l[0];b.dir='ltr';b.textContent=fmt(l[1]);li.appendChild(a);li.appendChild(b);L.appendChild(li)})}
+[].forEach.call($('hmK').children,function(b){b.onclick=function(){kind=b.dataset.v;[].forEach.call($('hmK').children,function(x){x.setAttribute('aria-pressed',String(x===b))});upd()}});
+['hmF','hmTo'].forEach(function(i){$(i).addEventListener('input',upd);$(i).addEventListener('change',upd)});
+$('hmGo').addEventListener('click',function(){if(!R||!R.fc||!R.tc)return;try{sessionStorage.setItem('lironOrderDraft',JSON.stringify({pk:{s:1,m:0,l:0},kind:kind,payer:'',pay:'card'}));var x=JSON.parse(sessionStorage.getItem('lironOrderFields')||'{}');x.fromCity=R.fc;x.toCity=R.tc;sessionStorage.setItem('lironOrderFields',JSON.stringify(x))}catch(_){}});
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',upd);else setTimeout(upd,0);window.addEventListener('load',upd)})();</script>
+</section>
 <section class="lq lq-sec" id="calc" aria-labelledby="lqCalcT">
  <div class="lq-in">
   <h2 id="lqCalcT">מחשבון <span>עלות משלוח</span></h2>
@@ -1749,10 +1795,10 @@ function calc(){
   var extra=rl?extraFor(sm,md):0,lines=[[n+' '+(n===1?'חבילה':'חבילות')+' × '+VM(uN)+'₪'+(local?' (בתוך אשקלון)':''),VR2(uN*n)]];
   if(extra)lines.push(['תוספת אזור רמלה-לוד',extra]);if(rush)lines.push(['תוספת '+(k==='מהיום להיום'?'מהיום להיום':'שליחות מיידית'),ex(rush)]);
   var total=VR2(unit*n+extra*(1+VATP/100)+rush),net=VR2(total/(1+VATP/100)),vat=VR2(total-net);lines.push(['סה"כ לפני מע"מ',net,'sub']);lines.push(['מע"מ '+VATP+'%',vat,'vat']);
-  return{state:'ok',net:net,vat:vat,total:total,lines:lines,fc:fc,tc:tc};
+  var vl=[[n===1?'חבילה אחת':n+' חבילות',VR2(unit*n)]];if(extra)vl.push(['תוספת אזור רמלה-לוד',VR2(extra*(1+VATP/100))]);if(rush)vl.push(['תוספת '+(k==='מהיום להיום'?'מהיום להיום':'שליחות מיידית'),rush]);return{state:'ok',net:net,vat:vat,total:total,lines:lines,vlines:vl,fc:fc,tc:tc};
 }
 var R={};
-window.__lqQuote=function(f,t){var sv=[st.kind,st.size,st.n,$('lqFrom').value,$('lqTo').value];$('lqFrom').value=f;$('lqTo').value=t;st.kind='מהיום למחר';st.size='s';st.n=1;var r=calc();st.kind=sv[0];st.size=sv[1];st.n=sv[2];$('lqFrom').value=sv[3];$('lqTo').value=sv[4];return r};
+window.__lqCities=P.CITIES;window.__lqQuote=function(f,t,k){var sv=[st.kind,st.size,st.n,$('lqFrom').value,$('lqTo').value];$('lqFrom').value=f;$('lqTo').value=t;st.kind=k||'מהיום למחר';st.size='s';st.n=1;var r=calc();st.kind=sv[0];st.size=sv[1];st.n=sv[2];$('lqFrom').value=sv[3];$('lqTo').value=sv[4];return r};
 function upd(){
   $('lqN').textContent=st.n;$('lqMinus').disabled=st.n<=1;R=calc();
   if(!st.shown)return;
@@ -2269,13 +2315,13 @@ function lin(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}fun
 function bgOf(e){var stack=[];while(e&&e.nodeType===1){var cs=getComputedStyle(e),c=P(cs.backgroundColor);if(cs.backgroundImage&&cs.backgroundImage!=='none'&&cs.backgroundImage.indexOf('url(')<0&&!/text/.test(cs.webkitBackgroundClip||'')){var g=cs.backgroundImage.match(/rgba?\([^)]*\)/g);if(g&&g.length){var s=[0,0,0],a=0;g.forEach(function(x){var q=P(x);s[0]+=q[0];s[1]+=q[1];s[2]+=q[2];a+=q[3]});c=[s[0]/g.length,s[1]/g.length,s[2]/g.length,a/g.length]}}
  if(c&&c[3]>0){stack.push(c);if(c[3]>=.95)break}e=e.parentElement}var r=[5,11,24];for(var i=stack.length-1;i>=0;i--){var k=stack[i],a=k[3];r=[k[0]*a+r[0]*(1-a),k[1]*a+r[1]*(1-a),k[2]*a+r[2]*(1-a)]}return r}
 function ratio(a,b){var x=Y(a),y=Y(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
-function run(){var all=document.querySelectorAll('main *,footer *,header *');for(var i=0;i<all.length;i++){var e=all[i];if(e.closest('svg,img,picture,video,canvas,iframe,.fx-car,.fx-map,.leaflet-container,#lpill,#waw,#lia,#liaP,#why,#hours,#subs,#lastmile'))continue;var has=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim()){has=true;break}if(!has)continue;
+function run(){var all=document.querySelectorAll('main *,footer *,header *');for(var i=0;i<all.length;i++){var e=all[i];if(e.closest('svg,img,picture,video,canvas,iframe,.fx-car,.fx-map,.leaflet-container,#lpill,#waw,#lia,#liaP,#why,#hours,#howmuch,#subs,#lastmile'))continue;var has=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim()){has=true;break}if(!has)continue;
  var cs=getComputedStyle(e);if(/text/.test(cs.webkitBackgroundClip||''))continue;var fc=P(cs.color);if(!fc)continue;var bg=bgOf(e);var r=ratio(fc,bg);var big=parseFloat(cs.fontSize)>=24;if(r>=(big?3:4.5)&&fc[3]>.6)continue;
  e.setAttribute('data-fxc','');var dark=Y(bg)<.25;e.style.setProperty('color',dark?(big?'#ffffff':'#e6efff'):'#0b1220','important');if(dark&&fc[3]<.6)e.style.setProperty('opacity','1','important');}}
  function icons(){document.querySelectorAll('main svg,footer svg,header svg').forEach(function(s){if(s.closest('.fx-car,.fx-map,.lmap'))return;var cs=getComputedStyle(s);if(cs.stroke==='none'&&cs.fill==='none')return;var fc=P(cs.color);if(!fc)return;var bg=bgOf(s.parentElement);if(Y(bg)<.25&&Y(fc)<.2&&(s.getAttribute('stroke')==='currentColor'||s.getAttribute('fill')==='currentColor'||cs.stroke.indexOf('rgb(8')===0))s.style.setProperty('color','#38c8ff','important')})}
  function go(){run();icons();setTimeout(function(){run();icons()},1500);setTimeout(function(){run();icons()},3200);setTimeout(run,6000)}if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)});})();</script><script id="fxJs">/* ממיר רקעים בהירים וטקסט כהה שנשארו בדף לגרסה הכהה */
 (function(){function lum(c){var m=c.match(/[\d.]+/g);if(!m)return null;var a=m.length>3?+m[3]:1;return{l:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255,a:a,s:Math.max(m[0],m[1],m[2])-Math.min(m[0],m[1],m[2])}}
-function run(){var all=document.querySelectorAll('body *');for(var i=0;i<all.length;i++){var e=all[i];if(e.closest('svg,img,video,canvas,.leaflet-container,#topBanner,.fx-car,.fx-map,iframe,.fxfoot,[data-rbw]'))continue;var cs=getComputedStyle(e);
+function run(){var all=document.querySelectorAll('body *');for(var i=0;i<all.length;i++){var e=all[i];if(e.closest('svg,img,video,canvas,.leaflet-container,#topBanner,.fx-car,.fx-map,iframe,#howmuch,.fxfoot,[data-rbw]'))continue;var cs=getComputedStyle(e);
  var bg=lum(cs.backgroundColor);if(bg&&bg.a>.25&&bg.l>.72&&bg.s<70)e.style.setProperty('background-color','rgba(12,26,51,'+Math.min(.92,bg.a)+')','important');
  if(cs.webkitBackgroundClip==='text'||cs.backgroundClip==='text'){e.style.setProperty('background-image','linear-gradient(90deg,#38c8ff,#1e90ff)','important');e.style.setProperty('-webkit-text-fill-color','transparent','important');continue;}
  var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>-1){var cols=bi.match(/rgba?\([^)]*\)/g)||[],light=0;cols.forEach(function(c){var o=lum(c);if(o&&o.l>.75&&o.a>.3&&o.s<70)light++});if(light&&light>=cols.length/2)e.style.setProperty('background-image','linear-gradient(160deg,rgba(14,32,64,.8),rgba(8,18,38,.9))','important');}
