@@ -2,6 +2,7 @@
 (function(){
 var d=document;
 var CATS=[
+ {k:'shaveli',t:'אפליקציה שווה לי',s:'חדש!! לשליחי וולט · שווה לקחת או לא',ids:['shaveli'],ic:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="m9.5 10 2 2 3.5-3.5"/>'},
  {k:'lastmile',t:'לחברות שליחויות',s:'חדש: חלוקה באשקלון · כ-60 חבילות ביום',ids:['lastmile'],ic:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/><path d="M16 5.5l-9 4"/>'},
  {k:'subs',t:'מנוי משלוחים',s:'חדש: מכסה חודשית · חודשי או שנתי',ids:['subs'],ic:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M9 15l2 2 4-4"/>'},
  {k:'bank',t:'בנק משלוחים',s:'🔥 מבצע: 580₪ ב-500₪',ids:['bank'],ic:'<rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10.5h19M16 15h2.5"/><path d="M6 6V4.5h12V6"/>'},
