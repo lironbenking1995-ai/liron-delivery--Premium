@@ -68,7 +68,7 @@ section.hero,.stage{overflow-x:clip}
 <p class="ah">הגדרת שם המשתמש והסיסמה להורדה. נדרש קוד המנהל של האפליקציה.</p>
 <label for="ac">קוד מנהל</label><input id="ac" type="password" autocomplete="off" maxlength="64" inputmode="text">
 <label for="nu">שם משתמש חדש להורדה</label><input id="nu" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64">
-<label for="np">סיסמה חדשה (לפחות 6 תווים)</label><input id="np" type="password" autocomplete="new-password" maxlength="128">
+<label for="np">סיסמה חדשה (לפחות 6 תווים)</label><input id="np" data-pwmeter type="password" autocomplete="new-password" maxlength="128">
 <div class="msg" id="smsg" role="alert" aria-live="assertive"></div>
 <button class="sv" id="sgo" type="submit">שמירה</button>
 </form></details>
@@ -110,4 +110,5 @@ sf.onsubmit=function(e){e.preventDefault();
 <script src="/assets/bitpay.js" defer></script>
 <script src="/assets/a11y.js" defer></script>
 <script src="/assets/lang.js" defer></script><script src="/assets/aiagent.js" defer></script>
+<script src="/assets/pwmeter.js?v=1" defer></script>
 </body></html>

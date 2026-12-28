@@ -104,12 +104,21 @@ h1 span{color:#7e6200}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-weight:900;text-decoration:none;cursor:pointer;margin-top:10px}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#0a0a0a}
 .btn.wa{background:#25d366;border-color:#25d366;color:#06140c}
-.sent{text-align:center}
-.sent img{width:100%;max-width:400px;height:auto;border-radius:14px;display:block;margin:0 auto}
-.sent .fb{display:none;padding:26px 0 8px}
-.sent .fb .ck{width:84px;height:84px;border-radius:50%;background:#2f8f5b;margin:0 auto 12px;display:grid;place-items:center;font-size:44px;color:#ffffff;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+.sent{text-align:center;position:relative;z-index:1}
+#cfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.tk{position:relative;background:#fff!important;color:#16161a!important;border-radius:20px;padding:22px 22px 18px;margin:4px auto 8px;max-width:380px;box-shadow:0 20px 50px #0008;text-align:right;animation:tkIn .6s cubic-bezier(.2,1.2,.3,1)}
+@keyframes tkIn{from{transform:translateY(24px) scale(.96);opacity:0}}
+.tk *{color:inherit}#sentModal .tk h3,#sentModal .tk b{color:#16161a!important}#sentModal .tk small,#sentModal .tk-top p,#sentModal .tk-bc span{color:#6b6f78!important}#sentModal .tk-ck{background:#eceef1!important;color:#16161a!important}#sentModal .tk-pay{background:#f5f6f8!important}#sentModal .tk-ic{color:#fff!important}.tk-top{text-align:center}
+.tk-ck{width:58px;height:58px;border-radius:50%;background:#eceef1;color:#16161a;display:grid;place-items:center;margin:0 auto 10px;animation:pop .5s .15s cubic-bezier(.2,1.5,.4,1) both}
+.tk h3{margin:0;font-size:1.35rem;font-weight:900;color:#16161a}.tk-top p{margin:4px 0 0;color:#6b6f78;font-size:.92rem}
+.tk-cut{position:relative;height:0;border-top:2px dashed #e1e3e8;margin:18px -4px}
+.tk-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.tk-g small{display:block;font-size:.7rem;letter-spacing:.04em;color:#8a8f99;margin-bottom:3px}
+.tk-g b{font-size:.98rem;font-weight:700;color:#16161a;word-break:break-word}.tk-g .e{text-align:left}.tk-g #tkAmt{font-weight:900;font-size:1.08rem}
+.tk-pay{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;background:#f5f6f8}
+.tk-pay b{display:block;font-size:.95rem;color:#16161a}.tk-pay small{display:block;font-size:.78rem;color:#7b808a;margin-top:2px}
+.tk-ic{flex:0 0 auto;min-width:34px;height:24px;border-radius:6px;display:grid;place-items:center;font:900 .72rem/1 Heebo,Arial,sans-serif;color:#fff;background:#16161a;padding:0 6px}
+.tk-bc{text-align:center}.tk-bc svg{width:100%;max-width:260px;height:64px;display:block;margin:0 auto}.tk-bc span{display:block;margin-top:6px;font:600 .8rem/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#6b6f78}
 @keyframes pop{from{transform:scale(0)}}
-.sent .id{font-weight:900;margin:10px 0 0}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:120;background:#f1f1f1;border:1px solid var(--gold);color:#000000;padding:10px 16px;border-radius:12px;font-weight:700;display:none;max-width:90vw;text-align:center}
 .formerr{background:#f8ecec;border:1px solid var(--bad);color:#ffd4d4;border-radius:14px;padding:12px 14px;margin:0 0 14px;display:none}
 @media (max-width:380px){.row2,.opts2{grid-template-columns:1fr}.go{padding:0 14px;font-size:.95rem}}
@@ -137,7 +146,6 @@ h1 span{color:#7e6200}
 .bref{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:#0000000d;border:1px solid #0000001c;font-size:.88rem;color:#0f1629}
 .bref b{color:#000000;font-weight:900;letter-spacing:.02em;white-space:nowrap;unicode-bidi:isolate}
 .bitc .bx p{margin:0;color:#4b6ab0;font-size:.84rem;line-height:1.55}
-#sentModal.isbit #sentGif{max-height:120px;width:auto;margin-inline:auto}
 @media(max-width:480px){.bitc .bb{grid-template-columns:1fr}.bitc .bq{order:2}.qrw{width:130px;height:130px}}#pList li.sub{border-top:1px dashed #00000022;margin-top:6px;padding-top:8px;color:#2d3036}
 #pList li.vat{color:#7e6200;font-weight:800}
 .vatln{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#ffd12c12;border:1px solid #ffd12c40;color:#766729;font-size:.9rem}
@@ -308,10 +316,17 @@ section.hero,.stage{overflow-x:clip}
 
 <div class="modal" id="payModal" role="dialog" aria-modal="true" aria-label="תשלום מאובטח"><div class="sheet"><button type="button" class="x" data-close aria-label="סגירה">✕</button><h3>תשלום מאובטח באשראי</h3><p class="note" id="payAmt" style="margin:0 0 10px"></p><div class="paybox"><iframe id="payFrame" title="טופס תשלום מאובטח" allow="payment"></iframe></div></div></div>
 
-<div class="modal" id="sentModal" role="dialog" aria-modal="true" aria-label="ההזמנה נשלחה"><div class="sheet sent">
-  <img id="sentGif" alt="המשלוח נשלח" width="400" height="293">
-  <div class="fb" id="sentFb"><div class="ck">✓</div><h3>המשלוח נשלח!</h3></div>
-  <p class="id" id="sentId"></p>
+<div class="modal" id="sentModal" role="dialog" aria-modal="true" aria-label="ההזמנה התקבלה"><canvas id="cfx" aria-hidden="true"></canvas><div class="sheet sent">
+  <div class="tk" id="tk" data-keep>
+    <div class="tk-top"><div class="tk-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.1V12a9 9 0 1 1-5.3-8.2"/><path d="M21 4.5 12 13.5l-3-3"/></svg></div>
+      <h3>תודה רבה!</h3><p id="tkSub">ההזמנה התקבלה בהצלחה</p></div>
+    <div class="tk-cut" aria-hidden="true"></div>
+    <div class="tk-g"><div><small>מספר הזמנה</small><b id="sentId" dir="ltr"></b></div><div class="e"><small>סכום</small><b id="tkAmt" dir="ltr"></b></div>
+      <div><small>תאריך ושעה</small><b id="tkAt"></b></div><div class="e"><small>מסלול</small><b id="tkRt"></b></div></div>
+    <div class="tk-pay"><span class="tk-ic" id="tkIc" aria-hidden="true"></span><div><b id="tkPay"></b><small id="tkPay2"></small></div></div>
+    <div class="tk-cut" aria-hidden="true"></div>
+    <div class="tk-bc"><svg id="tkBc" role="img" aria-label="ברקוד מספר ההזמנה"></svg><span id="tkBcT" dir="ltr"></span></div>
+  </div>
   <p class="note" id="sentTxt" style="font-size:.95rem"></p>
   <div id="sentBtns"></div>
   <a class="btn" id="sentTrack" target="_blank" rel="noopener">📍 מעקב אחרי המשלוח</a>
@@ -435,9 +450,20 @@ function bitCard(amt,ref){
     try{navigator.clipboard.writeText(v).then(done,function(){fallback(v);done()})}catch(_){fallback(v);done()}});
   function fallback(v){var t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
   return c}
+var PAYN={card:['אשראי','תשלום באשראי בדף מאובטח','💳'],link:['אשראי · HYP','תשלום בדף המאובטח','💳'],bit:['bit','העברה בביט','bit'],bank:['בנק משלוחים','ירד מהיתרה שלכם','🏦'],wa:['תשלום לשליח','מזומן או העברה באיסוף','₪']};
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=$('cfx'),x=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.scale(dpr,dpr);
+  var C=['#f6d24a','#5b8cff','#8b5cf6','#34c38f','#ff7a59','#ff5c8a'],N=W<600?90:150,ps=[];for(var i=0;i<N;i++)ps.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:5+Math.random()*5,h:8+Math.random()*7,c:C[i%C.length]});
+  var t0=performance.now();(function f(now){var t=(now-t0)/1000;x.clearRect(0,0,W,H);ps.forEach(function(p){p.vy+=.35;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-Math.max(0,t-2.6)/1.2);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*1.7)));x.restore()});if(t<3.9&&$('sentModal').classList.contains('on'))requestAnimationFrame(f);else x.clearRect(0,0,W,H)})(t0)}
+function barcode(id){var sv=$('tkBc');$('tkBcT').textContent=id;var go=function(){try{JsBarcode(sv,String(id),{format:'CODE128',displayValue:false,margin:0,height:64,width:2,background:'transparent',lineColor:'#16161a'})}catch(e){sv.style.display='none'}};if(window.JsBarcode)return go();var sc=document.createElement('script');sc.src='/assets/jsbarcode-code128.min.js?v=1';sc.onload=go;sc.onerror=function(){sv.style.display='none'};document.head.appendChild(sc)}
 function showSent(j,msg){
-  var g=$('sentGif');g.style.display='';$('sentModal').classList.toggle('isbit',S.pay==='bit');$('sentFb').style.display='none';g.onerror=function(){g.style.display='none';$('sentFb').style.display='block'};g.src='/delivery-sent.gif?v=1&t='+Date.now();
-  $('sentId').textContent='מספר הזמנה: '+j.id;var t=$('sentTrack');t.href=j.trackUrl;
+  $('sentId').textContent=j.id;
+  var amt=(S.pay==='bank'&&j.price)?(j.price.total||0):FT();if(!isFinite(amt))amt=j.price&&j.price.total||0;$('tkAmt').textContent=money(amt);
+  var now=new Date();$('tkAt').textContent=now.toLocaleDateString('he-IL',{day:'numeric',month:'short'})+' · '+now.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  var fc=canon(val('fromCity'))||val('fromCity'),tc=canon(val('toCity'))||val('toCity');$('tkRt').textContent=fc&&tc?(fc===tc?fc:fc+' ← '+tc):(S.kind||'');
+  var pn=PAYN[S.pay]||PAYN.wa;$('tkPay').textContent=pn[0];$('tkPay2').textContent=(S.slot&&S.slot.label?'איסוף: '+S.slot.label+' · ':'')+pn[1];var ic=$('tkIc');ic.textContent=pn[2];ic.style.background=S.pay==='bit'?'#0b8ed8':S.pay==='bank'?'#2f8f5b':'#16161a';
+  $('tkSub').textContent=(S.pay==='bit'||S.pay==='link')?'ההזמנה נשמרה, נשאר רק לשלם':'ההזמנה התקבלה בהצלחה';
+  barcode(j.id);
+  var t=$('sentTrack');t.href=j.trackUrl;
   var bb=$('sentBtns');bb.textContent='';
   if(S.pay==='bank'){var rest=j.price&&j.price.total||0,bk=j.bank||{};$('sentTxt').textContent=bk.money?('ההזמנה נשמרה ושולמה מיתרת הבנק: ירדו '+money(bk.money)+', ונשארו '+money(bk.leftMoney||0)+'.'):'ההזמנה נשמרה. ירדו מהבנק '+(bk.units||'')+' משלוחים, ונשארו '+(bk.left!=null?bk.left:'')+'.'+(rest>0?' נשאר לשלם '+money(rest)+' על תוספת הדחיפות או רמלה-לוד:':' הכול שולם.');if(rest>0){var l2=document.createElement('a');l2.className='btn gold';l2.href=LINK;l2.target='_blank';l2.rel='noopener';l2.textContent='לתשלום התוספת · '+money(rest);l2.addEventListener('click',function(ev){ev.preventDefault();var fb=function(){try{navigator.clipboard.writeText(String(rest))}catch(e){}toast('הסכום '+money(rest)+' הועתק, מדביקים אותו בדף התשלום');setTimeout(function(){location.href=LINK},900)};fetch('/.netlify/functions/hyp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orderId:j.id})}).then(function(r){return r.json()}).then(function(d){if(d&&d.url)location.href=d.url;else fb()}).catch(fb)});bb.appendChild(l2)}} else if(S.pay==='bit'){$('sentTxt').textContent='ההזמנה נשמרה. נשאר רק לשלם ב-bit:';bb.appendChild(bitCard(FT().toFixed(FT()%1?2:0),'LIR-'+j.id))}
   else if(S.pay==='link'){$('sentTxt').textContent='ההזמנה נשמרה. עכשיו משלמים בדף המאובטח של HYP: מדביקים שם את הסכום '+money(FT())+' (כולל מע"מ). הסכום מועתק כשלוחצים על הכפתור.';var l=document.createElement('a');l.className='btn gold';l.href=LINK;l.target='_blank';l.rel='noopener';l.textContent='לתשלום מאובטח · '+money(FT());l.addEventListener('click',function(ev){ev.preventDefault();var amt=FT(),fb=function(){try{navigator.clipboard.writeText(String(amt))}catch(e){}toast('הסכום '+money(amt)+' הועתק, מדביקים אותו בדף התשלום');setTimeout(function(){location.href=LINK},900)};fetch('/.netlify/functions/hyp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orderId:j.id})}).then(function(r){return r.json()}).then(function(d){if(d&&d.url)location.href=d.url;else if(d&&d.error)toast(d.error);else fb()}).catch(fb)});bb.appendChild(l)}

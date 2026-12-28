@@ -88,7 +88,7 @@ input::placeholder,textarea::placeholder{color:#7f8db3}
     </div>
     <label><span>שם העסק <small>(לא חובה)</small></span><input id="sB" autocomplete="organization" maxlength="80"></label>
     <label><span>כתובת אימייל</span><input id="sE" type="email" autocomplete="email" dir="ltr" maxlength="120" required placeholder="name@example.com"></label>
-    <label class="pw"><span>סיסמה</span><input id="sW" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="לפחות 8 תווים" dir="ltr"><button type="button" data-eye="sW">הצג</button></label>
+    <label class="pw"><span>סיסמה</span><input id="sW" data-pwmeter type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="לפחות 8 תווים" dir="ltr"><button type="button" data-eye="sW">הצג</button></label>
     <input id="sH" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="ok"><input type="checkbox" id="sOk"><span>אני מסכים/ה ל<a href="/terms.html" target="_blank" rel="noopener">תנאי השימוש</a> ול<a href="/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
     <button class="go" id="sGo" type="submit">צור חשבון חינם</button>
@@ -190,5 +190,6 @@ input::placeholder,textarea::placeholder{color:#7f8db3}
   if(tok)call('sa-me',null,'GET').then(function(j){dash(j.user)}).catch(function(){setTok('')});
 })();
 </script>
+<script src="/assets/pwmeter.js?v=1" defer></script>
 </body>
 </html>
