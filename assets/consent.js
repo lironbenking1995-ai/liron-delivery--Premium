@@ -2,7 +2,7 @@
    חוק הגנת הפרטיות (סעיף 11, תיקון 13) · חוק התקשורת (סעיף 30א) */
 (function () {
   'use strict';
-  var BIZ = { name: 'לירון מהיר לי והפצה', id: 'ח.פ 206085441', city: 'אשקלון', phone: '052-5068475', email: 'lironbenking1995@gmail.com' };
+  var BIZ = { name: 'לירון מהיר לי והפצה', id: 'ח.פ 206085441', city: 'אשקלון', phone: '052-5068475', email: 'liron@liron-delivery.com' };
   var API = '/.netlify/functions/app-api';
   var KINDS = {
     order: ['כדי לבצע את המשלוח, לחשב מחיר, לגבות תשלום ולעדכן אתכם ואת הנמען', 'לשליח שמבצע את המשלוח, לספק הסליקה HYP (אם משלמים באשראי) ולשירותי האחסון של האתר'],

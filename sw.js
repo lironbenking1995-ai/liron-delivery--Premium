@@ -1,6 +1,6 @@
 // Service Worker של לירון מהיר לי והפצה: האפליקציה והאתר נפתחים מהר ועובדים גם בלי אינטרנט.
 // הקובץ הזה הוא פונקציה של Netlify שמחזירה את קוד ה-Service Worker בכתובת /sw.js
-const VERSION = 'liron-v119-2026-12-31';
+const VERSION = 'liron-v120-2027-01-02';
 const SW = `
 const C='${VERSION}';
 const PRE=['/app.html','/index.html','/liron-logo.webp?v=2','/manifest.json','/IMG_4754.png?v=2','/IMG_4753.png?v=2'];
