@@ -491,8 +491,35 @@ const ordClosed = msg => json(503, { error: msg || ORD_MSG, closed: true });
 // ---- קופונים ----
 // קופונים שמוגדרים מראש. כל אחד נוסף פעם אחת בלבד, ואחר כך אפשר לערוך או למחוק אותו מהניהול.
 const SEED_COUPONS = [
-  { code: 'VIP120', type: 'pct', value: 5, title: 'קופון הצטרפות: 5% הנחה בהזמנה מ-150 ₪', min: 150, maxUses: 0, expires: '2028-05-31', scope: 'all', onePerPhone: true, active: true }
+  { code: 'VIP120', type: 'pct', value: 5, title: 'קופון הצטרפות: 5% הנחה בהזמנה מ-150 ₪', min: 150, maxUses: 0, expires: '2028-05-31', scope: 'all', onePerPhone: true, active: true },
+  { code: 'NEW10', type: 'fixed', value: 10, title: 'הזמנה ראשונה: 10 ₪ הנחה', min: 0, maxUses: 0, expires: '', scope: 'delivery', onePerPhone: true, firstOnly: true, active: true }
 ];
+// ---- חבר מביא חבר והזמנה ראשונה ----
+// הסכומים בשקלים, כולל מע"מ. חבר חדש מקבל REF_OFF הנחה, והממליץ מקבל REF_CREDIT זיכוי להזמנה הבאה.
+const REF_OFF = 10, REF_CREDIT = 10;
+const phKey = async ph => (await sha('oph:' + ph)).slice(0, 16);
+async function orderedPhones(s) {
+  let L = await s.get('ordPhones', { type: 'json' });
+  if (!Array.isArray(L)) {
+    L = [];
+    for (const o of await readOrders(s, 1000)) { const p = ilPhone(o && o.customer && o.customer.phone); if (p) { const k = await phKey(p); if (!L.includes(k)) L.push(k); } }
+    await s.setJSON('ordPhones', L);
+  }
+  return L;
+}
+async function hasOrdered(s, ph) { return (await orderedPhones(s)).includes(await phKey(ph)); }
+async function markOrdered(s, ph) { if (!ph) return; const L = await orderedPhones(s), k = await phKey(ph); if (!L.includes(k)) { L.push(k); await s.setJSON('ordPhones', L.slice(-50000)); } }
+async function refCodeFor(s, ph) {
+  const h = await sha('ref:' + ph), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c = 'R'; for (let i = 0; i < 5; i++) c += A[parseInt(h.slice(i * 2, i * 2 + 2), 16) % A.length];
+  if (!(await s.get('ref:' + c, { type: 'json' }))) await s.setJSON('ref:' + c, { k: await phKey(ph), ph, at: Date.now() });
+  return c;
+}
+async function refCredit(s, k, orderId) {
+  const r = (await s.get('refCr:' + k, { type: 'json' })) || { bal: 0, log: [] };
+  r.bal = r2(r.bal + REF_CREDIT); r.log.unshift({ at: Date.now(), d: REF_CREDIT, why: 'חבר הזמין: ' + orderId }); r.log = r.log.slice(0, 50);
+  await s.setJSON('refCr:' + k, r);
+}
 async function getCoupons(s) {
   const list = (await s.get('coupons', { type: 'json' })) || [];
   const done = (await s.get('coupon-seeds', { type: 'json' })) || [];
@@ -508,6 +535,18 @@ async function getCoupons(s) {
 const normCode = c => String(c || '').trim().toUpperCase().replace(/[^A-Z0-9א-ת_-]/g, '').slice(0, 24);
 async function couponFor(s, code, amount, scope, phone) {
   code = normCode(code); if (!code) return null;
+  if (/^R[A-Z2-9]{5}$/.test(code)) {
+    const ref = await s.get('ref:' + code, { type: 'json' });
+    if (ref) {
+      const p0 = ilPhone(phone);
+      if (!p0) return { error: 'כדי להשתמש בקוד חבר, מלאו קודם את מספר הנייד' };
+      if (ref.k === await phKey(p0)) return { error: 'אי אפשר להשתמש בקוד החבר של עצמכם' };
+      if (await hasOrdered(s, p0)) return { error: 'קוד חבר מיועד להזמנה הראשונה בלבד' };
+      if (!(amount > 1)) return { error: 'אי אפשר להחיל קוד חבר על מחיר בתיאום' };
+      const off = Math.min(REF_OFF, r2s(amount - 1));
+      return { ok: true, code, off, label: moneyTxt(REF_OFF) + ' הנחת חבר', title: 'חבר מביא חבר: הנחה להזמנה הראשונה', ref: ref.k };
+    }
+  }
   const list = (await getCoupons(s));
   const c = list.find(x => x.code === code);
   if (!c || c.active === false) return { error: 'קוד הקופון לא קיים או לא פעיל' };
@@ -518,6 +557,7 @@ async function couponFor(s, code, amount, scope, phone) {
   if (c.min && amount < c.min) return { error: 'הקופון תקף מהזמנה של ' + moneyTxt(c.min) + ' ומעלה' };
   const ph = String(phone || '').replace(/\D/g, '').replace(/^972/, '0');
   if (c.onePerPhone && ph && (c.usedBy || []).includes((await sha('cp:' + ph)).slice(0, 16))) return { error: 'כבר השתמשתם בקופון הזה' };
+  if (c.firstOnly) { const p0 = ilPhone(phone); if (!p0) return { error: 'כדי להשתמש בקופון, מלאו קודם את מספר הנייד' }; if (await hasOrdered(s, p0)) return { error: 'הקופון מיועד להזמנה הראשונה בלבד' }; }
   let off = c.type === 'pct' ? r2s(amount * Math.min(100, c.value) / 100) : Math.min(c.value, amount);
   off = Math.min(off, r2s(amount - 1)); if (off <= 0) return { error: 'הקופון לא מתאים לסכום הזה' };
   return { ok: true, code: c.code, off: r2s(off), label: c.type === 'pct' ? c.value + '% הנחה' : moneyTxt(c.value) + ' הנחה', title: c.title || '' };
@@ -1020,6 +1060,20 @@ export default async (req, context) => {
     await waBg(['🧾 אישור תשלום חדש מהאתר', '👤 ' + name + ' · ' + phone, amt !== null ? '💰 ' + amt + '₪' : null, orderId ? '📦 הזמנה ' + orderId + (linked ? '' : ' (לא תואם לטלפון)') : null, note ? '💬 ' + note : null, '', 'הצילום נמצא באפליקציה: ניהול ← אישורי תשלום'].filter(x => x !== null).join('\n'), s);
     return json(200, { ok: true, id, linked });
   }
+  // ---------- מונה משלוחים ציבורי (נתונים אמיתיים, בלי פרטים אישיים) ----------
+  if (a === 'stats') {
+    const c = await s.get('statsCache', { type: 'json' });
+    if (c && Date.now() - c.at < 5 * 60 * 1000) return json(200, c);
+    const fmt = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date(t));
+    const day = fmt(Date.now()), mon = day.slice(0, 7); let today = 0, month = 0;
+    for (const o of await readOrders(s, 1000)) {
+      if (!o || o.status !== 'delivered') continue;
+      const h = (o.history || []).filter(x => x.s === 'delivered').slice(-1)[0], t = h ? h.at : o.createdAt; if (!t) continue;
+      const d = fmt(t); if (d === day) today++; if (d.slice(0, 7) === mon) month++;
+    }
+    const out = { today, month, at: Date.now() }; await s.setJSON('statsCache', out);
+    return json(200, out);
+  }
   // ---------- קופון: בדיקה ----------
   if (a === 'coupon-check' && req.method === 'POST') {
     const rk = await ipKey('cc:', ip); const rr = await rlGet(s, rk, 3600e3);
@@ -1029,7 +1083,7 @@ export default async (req, context) => {
     const r = await couponFor(s, body.code, amount, scope, body.phone);
     if (!r) return json(400, { error: 'נא להקליד קוד קופון' });
     if (r.error) return json(400, r);
-    return json(200, { ...r, total: r2s(amount - r.off) });
+    return json(200, { ...r, ref: undefined, total: r2s(amount - r.off) });
   }
   // ---------- תורים: זמנים פנויים ----------
   if (a === 'ordering') { const c = await ordCfg(s); return json(200, { open: !c.off, shop: !(c.off && c.shop), msg: c.off ? (c.msg || ORD_MSG) : '' }); }
@@ -1243,7 +1297,16 @@ export default async (req, context) => {
     if (o.coupon && order.price && order.price.total > 0) {
       const cp = await couponFor(s, o.coupon, order.price.total, 'delivery', phone);
       if (cp && cp.error) return json(400, cp);
-      if (cp) { order.price = applyOff(order.price, cp); await couponUse(s, cp.code, phone); }
+      if (cp) { order.price = applyOff(order.price, cp); if (cp.ref) { order.ref = { code: cp.code, by: cp.ref }; await refCredit(s, cp.ref, order.id); } else await couponUse(s, cp.code, phone); }
+    }
+    // זיכוי מחבר מביא חבר: יורד אוטומטית מההזמנה הבאה (לא בתשלום מהבנק ולא יחד עם קופון)
+    if (!o.coupon && o.payMethod !== 'bank' && order.price && order.price.total > 1 && ilPhone(phone)) {
+      const rk = await phKey(ilPhone(phone)), rc = await s.get('refCr:' + rk, { type: 'json' });
+      if (rc && rc.bal > 0) {
+        const off = Math.min(rc.bal, r2s(order.price.total - 1));
+        order.price = applyOff(order.price, { code: 'זיכוי-חבר', off, label: 'זיכוי חבר מביא חבר' }); order.price.text = moneyTxt(order.price.total) + ' כולל מע"מ · זיכוי חבר מביא חבר (−' + moneyTxt(off) + ')';
+        rc.bal = r2(rc.bal - off); rc.log.unshift({ at: Date.now(), d: -off, why: 'נוצל בהזמנה ' + order.id }); rc.log = rc.log.slice(0, 50); await s.setJSON('refCr:' + rk, rc);
+      }
     }
     if (o.slot && typeof o.slot === 'object') {
       const sl = await slotTake(s, String(o.slot.d || ''), String(o.slot.t || ''));
@@ -1277,10 +1340,12 @@ export default async (req, context) => {
     }
     const autoC = await autoAssign(s, order);
     await s.setJSON('o:' + order.id, order);
+    const phN = ilPhone(phone); let refCode = null;
+    if (phN) { try { await markOrdered(s, phN); refCode = await refCodeFor(s, phN); } catch (e) { console.warn('[ref]', e && e.message); } }
     const idx = await readIdx(s); idx.unshift(order.id); await s.setJSON('idx', idx.slice(0, 1000));
     const site = process.env.URL || url.origin;
     await waBg(waOrderText(order, '🆕 הזמנה חדשה באתר', site) + (autoC ? '\n🛵 שובץ אוטומטית: ' + autoC.name : ''), s);
-    return json(200, { id: order.id, token: order.token, trackUrl: `${site}/app.html#/track/${order.id}.${order.token}`, price: order.price, bank: order.bank ? { units: order.bank.units, left: order.bank.left, money: order.bank.money || 0, leftMoney: order.bank.leftMoney } : null });
+    return json(200, { id: order.id, token: order.token, ref: refCode ? { code: refCode, off: REF_OFF, credit: REF_CREDIT } : null, trackUrl: `${site}/app.html#/track/${order.id}.${order.token}`, price: order.price, bank: order.bank ? { units: order.bank.units, left: order.bank.left, money: order.bank.money || 0, leftMoney: order.bank.leftMoney } : null });
   }
 
   // ---------- לקוח: מעקב ----------

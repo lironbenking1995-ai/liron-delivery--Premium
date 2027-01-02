@@ -117,6 +117,11 @@ h1 span{color:#7e6200}
 .tk-pay{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;background:#f5f6f8}
 .tk-pay b{display:block;font-size:.95rem;color:#16161a}.tk-pay small{display:block;font-size:.78rem;color:#7b808a;margin-top:2px}
 .tk-ic{flex:0 0 auto;min-width:34px;height:24px;border-radius:6px;display:grid;place-items:center;font:900 .72rem/1 Heebo,Arial,sans-serif;color:#fff;background:#16161a;padding:0 6px}
+.cpHint{margin:6px 0 0;font-size:.88rem;color:#c9d3f2}.cpHint button{border:1px dashed #f6d24a;background:#f6d24a1a;color:#f6d24a;font:800 .85rem ui-monospace,Menlo,monospace;padding:2px 8px;border-radius:8px;cursor:pointer}
+.tk-ref{margin:14px auto 6px;max-width:380px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#1c2a5a,#0f1a38);border:1px solid #f6d24a55;text-align:center}
+.tk-ref h4{margin:0 0 4px;font-size:1.05rem;color:#fff}.tk-ref p{margin:0 0 10px;font-size:.88rem;color:#c9d3f2}.tk-ref code{display:inline-block;font:900 1.3rem ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#f6d24a;padding:6px 14px;border:1.5px dashed #f6d24a;border-radius:12px;margin-bottom:10px}
+.tk-ref .rb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tk-ref .rb a,.tk-ref .rb button{min-height:42px;padding:0 14px;border-radius:99px;border:0;font:800 .9rem Heebo,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tk-ref .rw{background:#25d366;color:#04210f!important}.tk-ref .rc{background:#ffffff1a;color:#fff!important}
 .tk-bc{text-align:center}.tk-bc svg{width:100%;max-width:260px;height:64px;display:block;margin:0 auto}.tk-bc span{display:block;margin-top:6px;font:600 .8rem/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#6b6f78}
 @keyframes pop{from{transform:scale(0)}}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:120;background:#f1f1f1;border:1px solid var(--gold);color:#000000;padding:10px 16px;border-radius:12px;font-weight:700;display:none;max-width:90vw;text-align:center}
@@ -289,6 +294,7 @@ section.hero,.stage{overflow-x:clip}
     <p class="note" style="margin:6px 0">⏱️ <b>דמי המתנה:</b> השליח ממתין עד 10 דקות בחינם. המתנה מעבר לזה שלא תואמה מראש: 7₪ לכל 10 דקות נוספות. <a href="/terms.html#wait" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">פרטים</a></p><p class="vatln" id="vatLn">🧾 כל המחירים כוללים מע"מ <b>18%</b></p>
     <div class="cpn"><label for="cpIn" class="sr">קוד קופון</label><input id="cpIn" maxlength="24" placeholder="יש לכם קוד קופון?" autocomplete="off" autocapitalize="characters" dir="ltr"><button type="button" id="cpBtn">החלה</button></div>
     <p class="cpm" id="cpMsg" role="status"></p>
+    <p class="cpHint" id="cpHint">🎁 הזמנה ראשונה אצלנו? הקלידו <button type="button" id="cpNew" dir="ltr">NEW10</button> וקבלו 10 ₪ הנחה.</p>
   </div>
 
   <section class="card" id="s8" data-name="תשלום">
@@ -327,6 +333,7 @@ section.hero,.stage{overflow-x:clip}
     <div class="tk-cut" aria-hidden="true"></div>
     <div class="tk-bc"><svg id="tkBc" role="img" aria-label="ברקוד מספר ההזמנה"></svg><span id="tkBcT" dir="ltr"></span></div>
   </div>
+  <div class="tk-ref" id="tkRef" hidden><h4>🎁 חבר מביא חבר</h4><p id="tkRefP"></p><code id="tkRefC" dir="ltr"></code><div class="rb"><a class="rw" id="tkRefW" target="_blank" rel="noopener">שליחה לחבר בוואטסאפ</a><button type="button" class="rc" id="tkRefCp">העתקת קישור</button></div></div>
   <p class="note" id="sentTxt" style="font-size:.95rem"></p>
   <div id="sentBtns"></div>
   <a class="btn" id="sentTrack" target="_blank" rel="noopener">📍 מעקב אחרי המשלוח</a>
@@ -463,6 +470,10 @@ function showSent(j,msg){
   var pn=PAYN[S.pay]||PAYN.wa;$('tkPay').textContent=pn[0];$('tkPay2').textContent=(S.slot&&S.slot.label?'איסוף: '+S.slot.label+' · ':'')+pn[1];var ic=$('tkIc');ic.textContent=pn[2];ic.style.background=S.pay==='bit'?'#0b8ed8':S.pay==='bank'?'#2f8f5b':'#16161a';
   $('tkSub').textContent=(S.pay==='bit'||S.pay==='link')?'ההזמנה נשמרה, נשאר רק לשלם':'ההזמנה התקבלה בהצלחה';
   barcode(j.id);
+  var rf=$('tkRef');if(j.ref&&j.ref.code){var link='https://www.liron-delivery.com/order.html?ref='+j.ref.code;$('tkRefC').textContent=j.ref.code;
+    $('tkRefP').textContent='שלחו לחבר את הקוד שלכם: הוא מקבל '+j.ref.off+' ₪ הנחה בהזמנה הראשונה, ואתם מקבלים '+j.ref.credit+' ₪ זיכוי שיורד אוטומטית מההזמנה הבאה.';
+    $('tkRefW').href='https://wa.me/?text='+encodeURIComponent('מזמין אותך ללירון מהיר לי והפצה 🚚 עם הקוד '+j.ref.code+' מקבלים '+j.ref.off+' ₪ הנחה בהזמנה הראשונה: '+link);
+    $('tkRefCp').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){b.textContent='✓ הועתק'},function(){prompt('העתיקו את הקישור:',link)})};rf.hidden=false}else rf.hidden=true;
   var t=$('sentTrack');t.href=j.trackUrl;
   var bb=$('sentBtns');bb.textContent='';
   if(S.pay==='bank'){var rest=j.price&&j.price.total||0,bk=j.bank||{};$('sentTxt').textContent=bk.money?('ההזמנה נשמרה ושולמה מיתרת הבנק: ירדו '+money(bk.money)+', ונשארו '+money(bk.leftMoney||0)+'.'):'ההזמנה נשמרה. ירדו מהבנק '+(bk.units||'')+' משלוחים, ונשארו '+(bk.left!=null?bk.left:'')+'.'+(rest>0?' נשאר לשלם '+money(rest)+' על תוספת הדחיפות או רמלה-לוד:':' הכול שולם.');if(rest>0){var l2=document.createElement('a');l2.className='btn gold';l2.href=LINK;l2.target='_blank';l2.rel='noopener';l2.textContent='לתשלום התוספת · '+money(rest);l2.addEventListener('click',function(ev){ev.preventDefault();var fb=function(){try{navigator.clipboard.writeText(String(rest))}catch(e){}toast('הסכום '+money(rest)+' הועתק, מדביקים אותו בדף התשלום');setTimeout(function(){location.href=LINK},900)};fetch('/.netlify/functions/hyp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({orderId:j.id})}).then(function(r){return r.json()}).then(function(d){if(d&&d.url)location.href=d.url;else fb()}).catch(fb)});bb.appendChild(l2)}} else if(S.pay==='bit'){$('sentTxt').textContent='ההזמנה נשמרה. נשאר רק לשלם ב-bit:';bb.appendChild(bitCard(FT().toFixed(FT()%1?2:0),'LIR-'+j.id))}
@@ -504,6 +515,9 @@ $('cpBtn').addEventListener('click',function(){var code=$('cpIn').value.trim(),b
   post('coupon-check',{code:code,amount:PR.total,scope:'delivery',phone:val('sPhone')||val('rPhone')}).then(function(j){S.cp={code:j.code,off:j.off,label:j.label,base:PR.total};m.textContent='✓ הקופון הוחל: '+j.label+(j.title?' · '+j.title:'');m.className='cpm ok';render()})
   .catch(function(e){S.cp=null;m.textContent=e.message||'הקופון לא תקין';m.className='cpm bad';render()}).then(function(){b.disabled=false})});
 $('cpIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('cpBtn').click()}});
+$('cpNew').onclick=function(){$('cpIn').value='NEW10';$('cpIn').focus();if(PR.state==='ok')$('cpBtn').click()};
+(function(){var q=new URLSearchParams(location.search),c=(q.get('ref')||q.get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,24);if(!c)return;try{sessionStorage.setItem('lironRef',c)}catch(_){}
+ $('cpIn').value=c;$('cpHint').textContent=/^R[A-Z2-9]{5}$/.test(c)?'🎁 הגעתם דרך חבר! קוד החבר כבר מולא. מלאו טלפון, בחרו משלוח ולחצו "החלה" לקבלת 10 ₪ הנחה.':'🎁 הקוד מולא. בחרו משלוח ולחצו "החלה".'})();
 // --- תורים: שעת איסוף
 var SL={date:null,days:[],m:null,j:null};var DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],DL=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 function dLabel(d){var x=new Date(d+'T12:00:00'),t=new Date();t.setHours(12,0,0,0);var diff=Math.round((x-t)/864e5);return {top:diff===0?'היום':diff===1?'מחר':'יום '+DN[x.getDay()],sub:d.slice(8)+'/'+d.slice(5,7)}}
